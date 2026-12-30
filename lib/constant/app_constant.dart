@@ -1,0 +1,111 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:get/get.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../services/ad_service/ad_services.dart';
+
+const String appFontFamily = 'Roboto';
+const String appName = 'Blood Sugar Tracker';
+
+String appVersion = '1.0.0';
+String dynamicAppVersion = '1.0.0';
+
+Future<void> loadAppVersion() async {
+  try {
+    final info = await PackageInfo.fromPlatform();
+    if (info.version.isNotEmpty) {
+      appVersion = info.version;
+      dynamicAppVersion = info.version;
+    }
+  } catch (_) {}
+}
+
+String _currentAppVersion() => appVersion;
+
+// Navigation Transition
+const Transition appDefaultTransition = Transition.noTransition;
+
+/// Centralized static constants (no backend required).
+class AppConstant {
+  AppConstant._();
+
+  static const String appName = 'Blood Sugar Tracker';
+  static String get appVersion => _currentAppVersion();
+
+  static const String livePackageName = 'com.bloodsugar.tracker';
+  static const String playStoreWebUrl =
+      'https://play.google.com/store/apps/details?id=$livePackageName';
+  static const String playStoreMarketUrl =
+      'market://details?id=$livePackageName';
+  static const String appStoreUrl = 'https://apps.apple.com/app/id0000000000';
+  static const String appShareLink = playStoreWebUrl;
+
+  static const String privacyPolicyUrl = 'https://example.com/privacy-policy';
+  static const String termsAndConditionsUrl =
+      'https://example.com/terms-of-use';
+
+  // Blood Sugar conversion factor: 1 mmol/L = 18.0182 mg/dL
+  static const double mmolToMgDlFactor = 18.0182;
+
+  static const double minMgDl = 20.0;
+  static const double maxMgDl = 600.0;
+  static const double minMmol = 1.1;
+  static const double maxMmol = 33.3;
+
+  // Standard unit keys
+  static const String unitMgDl = 'mg/dL';
+  static const String unitMmol = 'mmol/l';
+}
+
+const String appShareLink = AppConstant.playStoreWebUrl;
+const String privacyPolicyUrl = AppConstant.privacyPolicyUrl;
+const String termsAndConditionsUrl = AppConstant.termsAndConditionsUrl;
+
+String shareTextWithLink([String? message]) {
+  final base = (message == null || message.trim().isEmpty)
+      ? 'Track your blood sugar levels easily with $appName!'
+      : message.trim();
+  return base.contains(appShareLink) ? base : '$base\n\n$appShareLink';
+}
+
+Future<bool> openStoreListing({String? url}) async {
+  ADService.suppressBackgroundOpenAdFor();
+  final custom = url?.trim() ?? '';
+  try {
+    if (Platform.isIOS) {
+      final target = custom.isNotEmpty ? custom : AppConstant.appStoreUrl;
+      final uri = Uri.tryParse(target);
+      if (uri == null) return false;
+      return await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+    if (custom.isNotEmpty) {
+      final uri = Uri.tryParse(custom);
+      if (uri == null) return false;
+      return await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+    try {
+      final opened = await launchUrl(
+        Uri.parse(AppConstant.playStoreMarketUrl),
+        mode: LaunchMode.externalNonBrowserApplication,
+      );
+      if (opened) return true;
+    } catch (_) {}
+    return await launchUrl(
+      Uri.parse(AppConstant.playStoreWebUrl),
+      mode: LaunchMode.externalApplication,
+    );
+  } catch (e) {
+    if (kDebugMode) debugPrint('[Store] open listing failed: $e');
+    return false;
+  }
+}
+
+Future<void> openExternalUrl(String url) async {
+  final uri = Uri.tryParse(url);
+  if (uri == null) return;
+  ADService.suppressBackgroundOpenAdFor();
+  await launchUrl(uri, mode: LaunchMode.externalApplication);
+}
