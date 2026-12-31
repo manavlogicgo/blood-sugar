@@ -31,16 +31,14 @@ class _UnitScreenState extends State<UnitScreen>
       backgroundColor: AppColors.appBackground,
       appBar: CommonAppBar(
         title: AppStrings.unit.tr,
-        onBack: () {
-          logBackClick();
-          Get.back();
-        },
+        onBack: goBack,
+        backAdKey: backAdKey,
       ),
       body: ListView.separated(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         itemCount: units.length,
         separatorBuilder: (_, _) =>
-            const Divider(color: AppColors.dividerColor, height: 1),
+            Divider(color: AppColors.dividerColor, height: 1),
         itemBuilder: (context, index) {
           final u = units[index];
           return Obx(() {
@@ -60,7 +58,7 @@ class _UnitScreenState extends State<UnitScreen>
                         u,
                         style: TextStyle(
                           color: selected
-                              ? AppColors.whiteText
+                              ? AppColors.primaryText
                               : AppColors.secondaryText,
                           fontSize: FontSizes.text17,
                           fontWeight:
@@ -69,9 +67,9 @@ class _UnitScreenState extends State<UnitScreen>
                       ),
                     ),
                     if (selected)
-                      const Icon(
+                      Icon(
                         Icons.check_rounded,
-                        color: AppColors.accentMint,
+                        color: AppColors.accent,
                         size: 24,
                       ),
                   ],

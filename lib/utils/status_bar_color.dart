@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import '../theme/app_colors.dart';
 
-final ValueNotifier<Color> statusBarBgColor =
-    ValueNotifier<Color>(AppColors.appBackground);
+/// Status bar color requested by the open screen; null means the app background.
+final ValueNotifier<Color?> statusBarBgColor = ValueNotifier<Color?>(null);
 
 class StatusBarColor extends StatefulWidget {
   const StatusBarColor({super.key, required this.color, required this.child});
@@ -28,11 +27,9 @@ class _StatusBarColorState extends State<StatusBarColor> {
   @override
   void dispose() {
     final prev = _previous;
-    if (prev != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        statusBarBgColor.value = prev;
-      });
-    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      statusBarBgColor.value = prev;
+    });
     super.dispose();
   }
 

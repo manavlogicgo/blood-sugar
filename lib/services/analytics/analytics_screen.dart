@@ -6,7 +6,9 @@ abstract final class AnalyticsScreen {
   static const String splash = 'splash';
   static const String firstTimeLanguage = 'first_time_language';
   static const String settingsLanguage = 'settings_language';
-  static const String onboardingUnit = 'onboarding_unit';
+
+  /// Pages are numbered, so every page has its own events and ad placement.
+  static const String onboarding1 = 'onboarding_1';
 
   // ── Home & tabs ─────────────────────────────────────────────────────────
   static const String home = 'home';
@@ -18,10 +20,17 @@ abstract final class AnalyticsScreen {
   static const String history = 'history';
   static const String addRecord = 'add_record';
   static const String editRecord = 'edit_record';
+  static const String editTags = 'edit_tags';
   static const String editTargetRange = 'edit_target_range';
 
   // ── Info & Settings ─────────────────────────────────────────────────────
   static const String articleDetail = 'article_detail';
   static const String unit = 'unit';
   static const String feedback = 'feedback';
+  static const String paywall = 'paywall';
+
+  // ── Uninstall ───────────────────────────────────────────────────────────
+  static const String uninstallRetention = 'uninstall_retention';
+  static const String uninstallReason = 'uninstall_reason';
+  static const String uninstallThankYou = 'uninstall_thank_you';
 }

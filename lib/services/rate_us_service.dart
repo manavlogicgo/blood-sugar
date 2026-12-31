@@ -1,36 +1,48 @@
-import 'package:in_app_review/in_app_review.dart';
-import '../constant/app_constant.dart';
+import '../data/models/rate_us_config_model.dart';
 import '../utils/pref_service.dart';
+import 'remote_config_service.dart';
 
+/// Decides by Remote Config `rate_us_config` when to ask for a rating and what
+/// a rating opens. `RateUsPrompt` shows the sheet.
 class RateUsService {
   RateUsService._();
 
-  static final InAppReview _inAppReview = InAppReview.instance;
+  static RateUsConfig get config => RemoteConfigService.rateUs;
 
-  static bool get hasRated =>
-      PrefService.getBool(PrefService.rateUsHasHighRated);
+  static bool isHighRating(int stars) => stars >= config.highRatingThreshold;
 
-  static bool shouldShowAfterSave() {
-    if (hasRated) return false;
-    final count = PrefService.getInt(PrefService.rateUsSaveCount);
-    return count == 1;
-  }
+  static RateUsAction actionFor(int stars) => isHighRating(stars)
+      ? config.highRatingAction
+      : config.lowRatingAction;
 
-  static Future<void> incrementSaveCount() async {
-    final current = PrefService.getInt(PrefService.rateUsSaveCount);
-    await PrefService.setValue(PrefService.rateUsSaveCount, current + 1);
-  }
-
-  static Future<void> requestReview() async {
-    await PrefService.setValue(PrefService.rateUsHasHighRated, true);
-    try {
-      if (await _inAppReview.isAvailable()) {
-        await _inAppReview.requestReview();
-      } else {
-        await openStoreListing();
-      }
-    } catch (_) {
-      await openStoreListing();
+  /// Not after a rating that ends it.
+  static bool get canAsk {
+    if (!config.enabled) return false;
+    if (PrefService.getBool(PrefService.rateUsHasHighRated)) {
+      return config.repeatAfterHighRating;
     }
+    if (PrefService.getBool(PrefService.rateUsHasLowRated)) {
+      return config.repeatAfterLowRating;
+    }
+    return true;
   }
+
+  static bool get isSessionDue =>
+      canAsk &&
+      config.session.matches(PrefService.getInt(PrefService.appOpenCount));
+
+  /// Counts a new record and returns whether it is time to ask. It counts also
+  /// while asking is off, so the number is right when it is turned on.
+  static Future<bool> countSave() async {
+    final count = PrefService.getInt(PrefService.rateUsSaveCount) + 1;
+    await PrefService.setValue(PrefService.rateUsSaveCount, count);
+    return canAsk && config.save.matches(count);
+  }
+
+  static Future<void> saveRating(int stars) => PrefService.setValue(
+        isHighRating(stars)
+            ? PrefService.rateUsHasHighRated
+            : PrefService.rateUsHasLowRated,
+        true,
+      );
 }

@@ -10,7 +10,7 @@ class DefaultArticles {
     BloodSugarArticleModel(
       id: 'normal_levels',
       title: 'Know Normal Blood\nSugar Levels',
-      cardColor: AppColors.yellowCard,
+      cardColor: AppColors.articleAmber,
       darkTitleText: true,
       icon: Icons.bloodtype_rounded,
       intro:
@@ -49,7 +49,7 @@ class DefaultArticles {
     BloodSugarArticleModel(
       id: 'learn_diabetes',
       title: 'Learn about\nDiabetes',
-      cardColor: AppColors.tealCard,
+      cardColor: AppColors.articleBrand,
       icon: Icons.medical_services_rounded,
       intro:
           'Diabetes mellitus is a chronic metabolic condition that affects how your body turns food into energy. Most food you eat is broken down into glucose and released into your bloodstream.',
@@ -69,7 +69,7 @@ class DefaultArticles {
     BloodSugarArticleModel(
       id: 'signs_diabetes',
       title: 'Main Signs of\nDiabetes',
-      cardColor: AppColors.redCard,
+      cardColor: AppColors.articleOrange,
       icon: Icons.warning_amber_rounded,
       intro:
           'Recognizing the early warning signs of diabetes helps you seek timely medical advice and prevent complications.',
@@ -94,7 +94,7 @@ class DefaultArticles {
     BloodSugarArticleModel(
       id: 'types_diabetes',
       title: 'Common Types of\nDiabetes',
-      cardColor: AppColors.greenCard,
+      cardColor: AppColors.articleGreen,
       icon: Icons.assignment_rounded,
       intro:
           'Understanding the different types of diabetes is essential for choosing the right monitoring and care plan.',
@@ -119,7 +119,7 @@ class DefaultArticles {
     BloodSugarArticleModel(
       id: 'dietary_advice',
       title: 'Dietary Advice for\nDiabetes',
-      cardColor: AppColors.blueCard,
+      cardColor: AppColors.articleTeal,
       icon: Icons.restaurant_rounded,
       intro:
           'A balanced diet is one of the strongest tools for keeping blood sugar steady throughout the day.',
@@ -142,7 +142,7 @@ class DefaultArticles {
     BloodSugarArticleModel(
       id: 'test_at_home',
       title: 'Test Blood Sugar at\nHome',
-      cardColor: AppColors.yellowCard,
+      cardColor: AppColors.articleAmber,
       darkTitleText: true,
       icon: Icons.home_repair_service_rounded,
       intro:
@@ -165,7 +165,7 @@ class DefaultArticles {
     BloodSugarArticleModel(
       id: 'prediabetes',
       title: 'Learn about\nPrediabetes',
-      cardColor: AppColors.greenCard,
+      cardColor: AppColors.articleGreen,
       icon: Icons.health_and_safety_rounded,
       intro:
           'Prediabetes means blood sugar levels are higher than normal but not yet high enough to be diagnosed as Type 2 diabetes.',
@@ -180,7 +180,7 @@ class DefaultArticles {
     BloodSugarArticleModel(
       id: 'covid_diabetes',
       title: 'COVID-19 and\nDiabetes',
-      cardColor: AppColors.blueCard,
+      cardColor: AppColors.articleTeal,
       icon: Icons.coronavirus_rounded,
       intro:
           'Viral infections can raise stress hormones and make blood sugar harder to control, especially for people living with diabetes.',
@@ -195,7 +195,7 @@ class DefaultArticles {
     BloodSugarArticleModel(
       id: 'complications',
       title: 'Complications of\nDiabetes',
-      cardColor: AppColors.yellowCard,
+      cardColor: AppColors.articleAmber,
       darkTitleText: true,
       icon: Icons.monitor_heart_rounded,
       intro:
@@ -211,7 +211,7 @@ class DefaultArticles {
     BloodSugarArticleModel(
       id: 'break_myths',
       title: 'Break Myths about\nDiabetes',
-      cardColor: AppColors.tealCard,
+      cardColor: AppColors.articleBrand,
       icon: Icons.fact_check_rounded,
       intro:
           'Misinformation about diabetes is widespread. Knowing the facts helps you make confident daily choices.',
@@ -229,7 +229,7 @@ class DefaultArticles {
     BloodSugarArticleModel(
       id: 'carb_intake',
       title: 'Diabetes and\nCarbohydrate Intake',
-      cardColor: AppColors.redCard,
+      cardColor: AppColors.articleOrange,
       icon: Icons.bakery_dining_rounded,
       intro:
           'Carbohydrates have the most immediate effect on blood sugar levels because they break down into glucose during digestion.',
@@ -244,7 +244,7 @@ class DefaultArticles {
     BloodSugarArticleModel(
       id: 'medicines',
       title: 'Typical Medicines\nfor Diabetes',
-      cardColor: AppColors.greenCard,
+      cardColor: AppColors.articleGreen,
       icon: Icons.medication_rounded,
       intro:
           'Medications help lower blood sugar through different pathways when lifestyle changes alone are not enough.',

@@ -1,0 +1,216 @@
+import 'package:blood_sugar_tracker/constant/app_strings.dart';
+import 'package:blood_sugar_tracker/controllers/home/home_controller.dart';
+import 'package:blood_sugar_tracker/data/models/uninstall_reason.dart';
+import 'package:blood_sugar_tracker/localization/app_translations.dart';
+import 'package:blood_sugar_tracker/routes/app_routes.dart';
+import 'package:blood_sugar_tracker/services/feedback_service.dart';
+import 'package:blood_sugar_tracker/services/log_event_manager.dart';
+import 'package:blood_sugar_tracker/utils/rate_us_sheet.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:get/get.dart';
+
+import 'app_harness.dart';
+
+void main() {
+  late List<(String, Map<String, Object>)> saved;
+  late List<MethodCall> native;
+  String? launchShortcut;
+
+  void mockChannels(WidgetTester tester) {
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('PonnamKarthik/fluttertoast'),
+      (_) async => true,
+    );
+    shortcutHandler = (call) async {
+      native.add(call);
+      if (call.method == 'openAppInfo') return true;
+      if (call.method != 'takeShortcut') return null;
+      final shortcut = launchShortcut;
+      launchShortcut = null;
+      return shortcut;
+    };
+  }
+
+  setUp(() {
+    saved = [];
+    native = [];
+    launchShortcut = null;
+    FeedbackService.testSaver =
+        (collection, data) async => saved.add((collection, data));
+  });
+  tearDown(() {
+    FeedbackService.testSaver = null;
+    resetApp();
+  });
+
+  testWidgets('shortcut: reason is saved in English, then system page',
+      (tester) async {
+    mockChannels(tester);
+    launchShortcut = 'uninstall';
+    await startApp(tester, {...homePrefs, 'selected_language_code': 'hi'});
+    expect(Get.currentRoute, AppRoutes.uninstallRetention);
+    expect(AppStrings.uninstallContinue.tr, 'अनइंस्टॉल जारी रखें');
+
+    await tester.tap(find.text(AppStrings.uninstallContinue.tr));
+    await tester.pumpAndSettle();
+    expect(Get.currentRoute, AppRoutes.uninstallReason);
+
+    // Nothing picked yet.
+    await tester.tap(find.text(AppStrings.submitUninstall.tr));
+    await tester.pumpAndSettle();
+    expect(Get.currentRoute, AppRoutes.uninstallReason);
+
+    // "Other" needs a note.
+    await tester.scrollUntilVisible(
+        find.text(AppStrings.reasonOther.tr), 100,
+        scrollable: find.byType(Scrollable).first);
+    await tester.tap(find.text(AppStrings.reasonOther.tr));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppStrings.submitUninstall.tr));
+    await tester.pumpAndSettle();
+    expect(saved, isEmpty);
+
+    await tester.tap(find.text(AppStrings.reasonNotNeeded.tr));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), ' ok ');
+    await tester.pump();
+    await tester.tap(find.text(AppStrings.submitUninstall.tr));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(Get.currentRoute, AppRoutes.uninstallThankYou);
+    final (collection, data) = saved.single;
+    expect(collection, 'uninstall_reasons');
+    expect(data['reason'], 'I do not need it anymore');
+    expect(data['reason_id'], 'not_needed');
+    expect(data['note'], 'ok');
+
+    await tester.pump(const Duration(seconds: 2));
+    expect(native.map((c) => c.method), contains('openAppInfo'));
+
+    // Came back without uninstalling.
+    for (final state in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await tester.pumpAndSettle();
+    expect(Get.currentRoute, AppRoutes.home);
+    expect(native.map((c) => c.method), contains('setUninstallShortcut'));
+  });
+
+  testWidgets('back and perks lead to home', (tester) async {
+    mockChannels(tester);
+    launchShortcut = 'uninstall';
+    await startApp(tester, homePrefs);
+    // Started by the shortcut: there is no screen below.
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(Get.currentRoute, AppRoutes.home);
+
+    Get.toNamed(AppRoutes.uninstallRetention);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppStrings.perkGuide.tr));
+    await tester.pumpAndSettle();
+    expect(Get.currentRoute, AppRoutes.home);
+    expect(Get.find<HomeController>().currentIndex.value, 1);
+
+    Get.toNamed(AppRoutes.uninstallRetention);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppStrings.perkHistory.tr));
+    await tester.pumpAndSettle();
+    expect(Get.currentRoute, AppRoutes.history);
+    Get.back();
+    await tester.pumpAndSettle();
+    expect(Get.currentRoute, AppRoutes.home);
+  });
+
+  testWidgets('1 to 3 stars open feedback, 4 and 5 Google Play',
+      (tester) async {
+    mockChannels(tester);
+    final opened = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/url_launcher'),
+      (call) async {
+        opened.add((call.arguments as Map)['url'] as String);
+        return true;
+      },
+    );
+    await startApp(tester, homePrefs);
+    final events = <String>[];
+    LogEventManager.onEvent = (name, _) => events.add(name);
+
+    Future<void> openSheet() async {
+      showRateUsSheet(Get.context!);
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.rateOnPlay.tr), findsOneWidget);
+    }
+
+    for (final stars in [1, 2, 3]) {
+      await openSheet();
+      await tester.tap(find.byIcon(Icons.star_outline_rounded).at(stars - 1));
+      await tester.pumpAndSettle();
+      expect(find.text(AppStrings.rateOnPlay.tr), findsNothing);
+      await tester.tap(find.text(AppStrings.submit.tr));
+      await tester.pumpAndSettle();
+      expect(Get.currentRoute, AppRoutes.feedback);
+      if (stars < 3) {
+        Get.back();
+        await tester.pumpAndSettle();
+      }
+    }
+    expect(opened, isEmpty);
+
+    // An empty message is not saved.
+    await tester.tap(find.text(AppStrings.feedbackSubmit.tr));
+    await tester.pumpAndSettle();
+    expect(saved, isEmpty);
+    await tester.tap(find.text(AppStrings.topicAds.tr));
+    await tester.enterText(find.byType(TextField), 'Too many');
+    await tester.tap(find.text(AppStrings.feedbackSubmit.tr));
+    await tester.pumpAndSettle();
+    expect(saved.single.$1, 'user_feedback');
+    expect(saved.single.$2, containsPair('topic', 'Ads'));
+    expect(saved.single.$2, containsPair('message', 'Too many'));
+    expect(saved.single.$2, containsPair('stars', 3));
+    expect(Get.currentRoute, AppRoutes.home);
+
+    for (final stars in [4, 5]) {
+      await openSheet();
+      await tester.tap(find.byIcon(Icons.star_outline_rounded).at(stars - 1));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(AppStrings.rateOnPlay.tr));
+      await tester.pumpAndSettle();
+      expect(Get.currentRoute, AppRoutes.home);
+    }
+    expect(opened, hasLength(2));
+    expect(opened.first, startsWith('market://details?id='));
+    await tester.pump(const Duration(seconds: 2)); // Toast timer.
+  });
+
+  test('refused feedback is reported', () async {
+    FeedbackService.testSaver = (_, _) async => throw Exception('denied');
+    expect(
+      await FeedbackService.saveFeedback(FeedbackTopic.ads, message: 'x'),
+      isFalse,
+    );
+  });
+
+  test('every list text has an English text to save', () {
+    final keys = [
+      for (final reason in UninstallReason.values) reason.textKey,
+      for (final topic in FeedbackTopic.values) topic.textKey,
+    ];
+    for (final key in keys) {
+      expect(AppTranslations.englishOf(key), matches(RegExp(r'^[ -~]+$')));
+      expect(AppTranslations.englishOf(key), isNot(key));
+    }
+  });
+}

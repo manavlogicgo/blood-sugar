@@ -1,43 +1,46 @@
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+
+import 'ad_format.dart';
 import 'ad_helper.dart';
 import 'ad_managers/ad_manager_native.dart';
+import 'inline_ad_state.dart';
 
-class NativeAdWidget extends StatefulWidget {
-  const NativeAdWidget({super.key, required this.placement, this.height = 96});
-  final String placement;
-  final double height;
+/// Native ad in one of the [NativeAdVariant] designs, chosen in Remote Config.
+class NativeAdWidget extends InlineAdWidget {
+  const NativeAdWidget({super.key, required super.adLabel, super.padding});
 
   @override
   State<NativeAdWidget> createState() => _NativeAdWidgetState();
 }
 
-class _NativeAdWidgetState extends State<NativeAdWidget> {
-  NativeAd? _nativeAd;
-  bool _loaded = false;
+class _NativeAdWidgetState extends InlineAdState<NativeAdWidget> {
+  late final _variant = ADHelper.nativeVariant(widget.adLabel);
 
   @override
-  void initState() {
-    super.initState();
-    if (!ADHelper.isPlacementEnabled(widget.placement)) return;
-    _nativeAd = AdManagerNative.load(
-      placement: widget.placement,
-      onLoaded: (_) {
-        if (mounted) setState(() => _loaded = true);
-      },
-      onFailed: (_) {},
-    );
-  }
+  AdFormat get format => AdFormat.native;
 
   @override
-  void dispose() {
-    _nativeAd?.dispose();
-    super.dispose();
-  }
+  double get placeholderHeight => _variant.height;
 
   @override
-  Widget build(BuildContext context) {
-    if (!_loaded || _nativeAd == null) return const SizedBox.shrink();
-    return SizedBox(height: widget.height, child: AdWidget(ad: _nativeAd!));
-  }
+  double get radius => _variant.radius;
+
+  @override
+  Future<AdWithView> create(String unitId, InlineAdEvents events) async =>
+      AdManagerNative.create(
+        unitId,
+        _variant.factoryId,
+        NativeAdListener(
+          onAdLoaded: events.onLoaded,
+          onAdFailedToLoad: events.onFailed,
+          onAdImpression: events.onImpression,
+          onAdClicked: events.onClicked,
+          onPaidEvent: events.onPaid,
+        ),
+      );
+
+  @override
+  Widget wrapAd(AdWithView ad, Widget child) =>
+      SizedBox(height: _variant.height, child: child);
 }

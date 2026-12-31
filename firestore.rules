@@ -1,0 +1,43 @@
+rules_version = '2';
+
+// The app may only add feedback. Nobody can read, change or delete it from an
+// app; read it in the Firebase Console.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function shortText(field, max) {
+      return request.resource.data[field] is string
+        && request.resource.data[field].size() > 0
+        && request.resource.data[field].size() <= max;
+    }
+
+    function commonFields() {
+      return shortText('app_language', 10)
+        && shortText('app_version', 30)
+        && shortText('platform', 20)
+        && shortText('install_source', 20)
+        && request.resource.data.created_at == request.time;
+    }
+
+    match /uninstall_reasons/{id} {
+      allow create: if commonFields()
+        && request.resource.data.keys().hasOnly(['reason', 'reason_id', 'note',
+          'app_language', 'app_version', 'platform', 'install_source',
+          'created_at'])
+        && shortText('reason', 100)
+        && shortText('reason_id', 40)
+        && (!('note' in request.resource.data) || shortText('note', 1000));
+    }
+
+    match /user_feedback/{id} {
+      allow create: if commonFields()
+        && request.resource.data.keys().hasOnly(['topic', 'topic_id', 'message',
+          'stars', 'app_language', 'app_version', 'platform', 'install_source',
+          'created_at'])
+        && shortText('topic', 100)
+        && shortText('topic_id', 40)
+        && shortText('message', 2000)
+        && (!('stars' in request.resource.data)
+          || request.resource.data.stars in [1, 2, 3, 4, 5]);
+    }
+  }
+}

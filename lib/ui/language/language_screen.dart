@@ -10,8 +10,10 @@ import '../../services/ad_service/dynamic_ad_widget.dart';
 import '../../services/analytics/analytics_screen.dart';
 import '../../services/analytics/screen_analytics_mixin.dart';
 import '../../theme/app_colors.dart';
-import '../../utils/status_bar_color.dart';
+import '../../utils/common_appbar.dart';
+import '../../utils/common_button.dart';
 
+/// Language picker, used on first launch and from Settings.
 class LanguageScreen extends StatefulWidget {
   const LanguageScreen({super.key});
 
@@ -37,183 +39,195 @@ class _LanguageScreenState extends State<LanguageScreen>
   @override
   Widget build(BuildContext context) {
     final isFirstTime = controller.isFirstTime;
-    return isFirstTime ? _buildFirstTimeView() : _buildSettingsView();
-  }
-
-  /// Light-themed first-time language screen matching the reference video.
-  Widget _buildFirstTimeView() {
-    return StatusBarColor(
-      color: AppColors.tealCard,
-      child: Scaffold(
-        backgroundColor: AppColors.languageLightBg,
-        appBar: AppBar(
-          backgroundColor: AppColors.tealCard,
-          elevation: 0,
-          automaticallyImplyLeading: false,
-          title: Text(
-            AppStrings.language.tr,
-            style: TextStyle(
-              color: AppColors.whiteText,
-              fontSize: FontSizes.text20,
-              fontWeight: FontWeight.w700,
+    return Scaffold(
+      backgroundColor: AppColors.appBackground,
+      appBar: isFirstTime
+          ? null
+          : CommonAppBar(
+              title: AppStrings.language.tr,
+              onBack: goBack,
+              backAdKey: backAdKey,
+            ),
+      body: Column(
+        children: [
+          if (isFirstTime) const _Header(),
+          DynamicAdWidget(
+            adLabel: controller.adLabel,
+            position: AdPosition.top,
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+          ),
+          Expanded(
+            child: GridView.builder(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                mainAxisExtent: 72,
+              ),
+              itemCount: controller.languages.length,
+              itemBuilder: (context, index) {
+                final lang = controller.languages[index];
+                return Obx(
+                  () => _LanguageCard(
+                    language: lang,
+                    selected: controller.selectedCode.value == lang.code,
+                    onTap: () => controller.selectLanguage(lang.code),
+                  ),
+                );
+              },
             ),
           ),
-          actions: [
-            IconButton(
-              icon: const Icon(
-                Icons.check_rounded,
-                color: AppColors.whiteText,
-                size: 26,
-              ),
-              onPressed: controller.confirmLanguage,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+            child: CommonButton(
+              text: isFirstTime ? AppStrings.next.tr : AppStrings.save.tr,
+              height: 52,
+              borderRadius: 16,
+              onTap: controller.confirmLanguage,
             ),
-          ],
-        ),
-        body: Column(
-          children: [
-            Expanded(
-              child: ListView.separated(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-                itemCount: LanguageModel.supported.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 10),
-                itemBuilder: (context, index) {
-                  final lang = LanguageModel.supported[index];
-                  return Obx(() {
-                    final selected = controller.selectedCode.value == lang.code;
-                    return Material(
-                      color: selected
-                          ? AppColors.tealCard
-                          : AppColors.languageLightCard,
-                      borderRadius: BorderRadius.circular(12),
-                      elevation: selected ? 2 : 0.4,
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(12),
-                        onTap: () => controller.selectLanguage(lang.code),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 14,
-                          ),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: selected
-                                  ? AppColors.tealCard
-                                  : Colors.black.withValues(alpha: 0.06),
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              Text(
-                                lang.flag,
-                                style: const TextStyle(fontSize: 22),
-                              ),
-                              const SizedBox(width: 14),
-                              Expanded(
-                                child: Text(
-                                  lang.name,
-                                  style: TextStyle(
-                                    color: selected
-                                        ? AppColors.whiteText
-                                        : AppColors.darkText,
-                                    fontSize: FontSizes.text16,
-                                    fontWeight: selected
-                                        ? FontWeight.w600
-                                        : FontWeight.w500,
-                                  ),
-                                ),
-                              ),
-                              if (selected)
-                                const Icon(
-                                  Icons.check_circle_rounded,
-                                  color: AppColors.whiteText,
-                                  size: 20,
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    );
-                  });
-                },
-              ),
-            ),
-            const DynamicAdWidget(placement: ADLabelKey.languageScreen),
-          ],
-        ),
+          ),
+          DynamicAdWidget(
+            adLabel: controller.adLabel,
+            position: AdPosition.bottom,
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          ),
+        ],
       ),
     );
   }
+}
 
-  /// Dark-themed language screen opened from Settings (matching reference video).
-  Widget _buildSettingsView() {
-    return Scaffold(
-      backgroundColor: AppColors.appBackground,
-      appBar: AppBar(
-        backgroundColor: AppColors.appBackground,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded, color: AppColors.whiteText),
-          onPressed: () {
-            logBackClick();
-            Get.back();
-          },
-        ),
-        title: Text(
-          AppStrings.language.tr,
-          style: TextStyle(
-            color: AppColors.whiteText,
-            fontSize: FontSizes.text20,
-            fontWeight: FontWeight.w700,
+class _Header extends StatelessWidget {
+  const _Header();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
+      child: Row(
+        children: [
+          Container(
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(
+              gradient: AppColors.premiumGradient,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Icon(
+              Icons.translate_rounded,
+              color: AppColors.onAccent,
+              size: 26,
+            ),
           ),
-        ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  AppStrings.chooseLanguage.tr,
+                  style: TextStyle(
+                    color: AppColors.primaryText,
+                    fontSize: FontSizes.text20,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  AppStrings.chooseLanguageDesc.tr,
+                  style: TextStyle(
+                    color: AppColors.secondaryText,
+                    fontSize: FontSizes.text13,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
-      body: ListView.separated(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-        itemCount: LanguageModel.supported.length,
-        separatorBuilder: (_, _) =>
-            const Divider(color: AppColors.dividerColor, height: 1),
-        itemBuilder: (context, index) {
-          final lang = LanguageModel.supported[index];
-          return Obx(() {
-            final selected = controller.selectedCode.value == lang.code;
-            return InkWell(
-              onTap: () {
-                controller.selectLanguage(lang.code);
-                controller.confirmLanguage();
-              },
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 6, vertical: 16),
-                child: Row(
-                  children: [
-                    Text(lang.flag, style: const TextStyle(fontSize: 20)),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Text(
-                        lang.name,
+    );
+  }
+}
+
+class _LanguageCard extends StatelessWidget {
+  const _LanguageCard({
+    required this.language,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final LanguageModel language;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(16);
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: Material(
+        color: selected
+            ? Color.alphaBlend(
+                AppColors.accent.withValues(alpha: 0.14),
+                AppColors.cardSurface,
+              )
+            : AppColors.cardSurface,
+        borderRadius: radius,
+        child: InkWell(
+          borderRadius: radius,
+          onTap: onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              borderRadius: radius,
+              border: Border.all(
+                color: selected ? AppColors.accent : AppColors.dividerColor,
+                width: selected ? 1.8 : 1,
+              ),
+            ),
+            child: Row(
+              children: [
+                Text(language.flag, style: const TextStyle(fontSize: 26)),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        language.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: selected
-                              ? AppColors.whiteText
-                              : AppColors.secondaryText,
-                          fontSize: FontSizes.text16,
-                          fontWeight:
-                              selected ? FontWeight.w700 : FontWeight.w400,
+                          color: AppColors.primaryText,
+                          fontSize: FontSizes.text15,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                    ),
-                    if (selected)
-                      const Icon(
-                        Icons.check_rounded,
-                        color: AppColors.accentMint,
-                        size: 22,
+                      Text(
+                        language.englishName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppColors.secondaryText,
+                          fontSize: FontSizes.text12,
+                        ),
                       ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            );
-          });
-        },
+                if (selected)
+                  Icon(
+                    Icons.check_circle_rounded,
+                    color: AppColors.accent,
+                    size: 20,
+                  ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

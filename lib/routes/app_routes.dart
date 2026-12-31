@@ -11,4 +11,8 @@ class AppRoutes {
   static const String articleDetail = '/article_detail';
   static const String unit = '/unit';
   static const String feedback = '/feedback';
+  static const String paywall = '/paywall';
+  static const String uninstallRetention = '/uninstall_retention';
+  static const String uninstallReason = '/uninstall_reason';
+  static const String uninstallThankYou = '/uninstall_thank_you';
 }

@@ -1,61 +1,37 @@
-import 'dart:async';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import '../../log_event_manager.dart';
-import '../ad_helper.dart';
-import '../ads_logger.dart';
 
-class AdManagerInterstitial {
-  AdManagerInterstitial._();
+import '../ad_format.dart';
+import 'full_screen_ad_manager.dart';
 
-  static InterstitialAd? _ad;
-  static bool _isLoading = false;
+class AdManagerInterstitial extends FullScreenAdManager<InterstitialAd> {
+  @override
+  AdFormat get format => AdFormat.interstitial;
 
-  static void preload() {
-    if (_isLoading || _ad != null) return;
-    _isLoading = true;
-    InterstitialAd.load(
-      adUnitId: ADHelper.interAdID(),
-      request: const AdRequest(),
-      adLoadCallback: InterstitialAdLoadCallback(
-        onAdLoaded: (ad) {
-          _ad = ad;
-          _isLoading = false;
-          AdsLogger.log('Interstitial loaded', tag: 'AD LOADED');
-        },
-        onAdFailedToLoad: (error) {
-          _isLoading = false;
-          AdsLogger.log('Interstitial failed: ${error.message}');
-        },
-      ),
-    );
-  }
+  @override
+  Duration get maxAge => const Duration(minutes: 55);
 
-  static Future<bool> show(String placement) async {
-    if (_ad == null) {
-      preload();
-      return false;
-    }
-    final completer = Completer<bool>();
-    final ad = _ad!;
-    _ad = null;
-    ad.fullScreenContentCallback = FullScreenContentCallback(
-      onAdDismissedFullScreenContent: (ad) {
-        ad.dispose();
-        preload();
-        if (!completer.isCompleted) completer.complete(true);
-      },
-      onAdFailedToShowFullScreenContent: (ad, error) {
-        ad.dispose();
-        preload();
-        LogEventManager.logAdFailed(
-          placement: placement,
-          type: 'interstitial',
-          error: error.message,
-        );
-        if (!completer.isCompleted) completer.complete(false);
-      },
-    );
-    await ad.show();
-    return completer.future;
-  }
+  @override
+  void request(
+    String unitId, {
+    required void Function(InterstitialAd ad) onLoaded,
+    required void Function(LoadAdError error) onFailed,
+  }) =>
+      InterstitialAd.load(
+        adUnitId: unitId,
+        request: const AdRequest(),
+        adLoadCallback: InterstitialAdLoadCallback(
+          onAdLoaded: onLoaded,
+          onAdFailedToLoad: onFailed,
+        ),
+      );
+
+  @override
+  void setCallback(
+    InterstitialAd ad,
+    FullScreenContentCallback<InterstitialAd> callback,
+  ) =>
+      ad.fullScreenContentCallback = callback;
+
+  @override
+  Future<void> present(InterstitialAd ad) => ad.show();
 }

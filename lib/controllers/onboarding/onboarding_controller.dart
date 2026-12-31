@@ -1,7 +1,10 @@
 import 'package:get/get.dart';
 import '../../constant/app_constant.dart';
-import '../../routes/app_routes.dart';
+import '../../data/models/paywall_flow_model.dart';
+import '../../services/ad_service/ad_label_key.dart';
+import '../../services/ad_service/ad_services.dart';
 import '../../services/log_event_manager.dart';
+import '../../services/marketing/paywall_flow_service.dart';
 import '../../utils/pref_service.dart';
 
 class OnboardingController extends GetxController {
@@ -21,10 +24,17 @@ class OnboardingController extends GetxController {
     LogEventManager.logOnboardingUnitSelect(unit);
   }
 
+  bool _leaving = false;
+
   Future<void> completeOnboarding() async {
+    if (_leaving) return;
+    _leaving = true;
     await PrefService.setValue(PrefService.bloodSugarUnit, selectedUnit.value);
     await PrefService.setValue(PrefService.isIntroDone, true);
-    LogEventManager.logOnboardingNextClick(selectedUnit.value);
-    Get.offAllNamed(AppRoutes.home);
+    LogEventManager.logOnboardingNextClick(1, selectedUnit.value);
+    if (!await ADService.showCtaForceAd(ADLabelKey.onboarding1)) {
+      await ADService.showActionAd(ADLabelKey.onboarding1NextPage);
+    }
+    PaywallFlowService.openHome(PaywallEntry.onboarding);
   }
 }

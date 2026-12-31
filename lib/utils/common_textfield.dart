@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../theme/app_colors.dart';
 
 class CommonTextField extends StatelessWidget {
@@ -7,6 +8,7 @@ class CommonTextField extends StatelessWidget {
     required this.controller,
     this.hintText = '',
     this.maxLines = 1,
+    this.maxLength,
     this.keyboardType,
     this.onChanged,
   });
@@ -14,6 +16,7 @@ class CommonTextField extends StatelessWidget {
   final TextEditingController controller;
   final String hintText;
   final int maxLines;
+  final int? maxLength;
   final TextInputType? keyboardType;
   final ValueChanged<String>? onChanged;
 
@@ -22,12 +25,15 @@ class CommonTextField extends StatelessWidget {
     return TextField(
       controller: controller,
       maxLines: maxLines,
+      inputFormatters: [
+        if (maxLength != null) LengthLimitingTextInputFormatter(maxLength),
+      ],
       keyboardType: keyboardType,
       onChanged: onChanged,
-      style: const TextStyle(color: AppColors.whiteText, fontSize: 15),
+      style: TextStyle(color: AppColors.primaryText, fontSize: 15),
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: const TextStyle(color: AppColors.secondaryText, fontSize: 14),
+        hintStyle: TextStyle(color: AppColors.secondaryText, fontSize: 14),
         filled: true,
         fillColor: AppColors.deepSurface,
         contentPadding:
@@ -38,7 +44,7 @@ class CommonTextField extends StatelessWidget {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.accentMint, width: 1.4),
+          borderSide: BorderSide(color: AppColors.accent, width: 1.4),
         ),
       ),
     );

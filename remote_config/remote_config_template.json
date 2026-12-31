@@ -1,0 +1,244 @@
+{
+  "conditions": [
+    {
+      "name": "india_nepal",
+      "expression": "device.country in ['IN', 'NP']",
+      "tagColor": "BLUE"
+    },
+    {
+      "name": "usa",
+      "expression": "device.country in ['US']",
+      "tagColor": "BLUE"
+    },
+    {
+      "name": "canada",
+      "expression": "device.country in ['CA']",
+      "tagColor": "DEEP_ORANGE"
+    },
+    {
+      "name": "spanish",
+      "expression": "device.country in ['ES', 'MX', 'AR', 'CO', 'CL', 'PE', 'VE', 'EC', 'GT', 'BO', 'DO', 'HN', 'PY', 'SV', 'NI', 'CR', 'PA', 'UY', 'CU', 'PR']",
+      "tagColor": "INDIGO"
+    },
+    {
+      "name": "portuguese",
+      "expression": "device.country in ['BR', 'PT', 'AO', 'MZ']",
+      "tagColor": "GREEN"
+    },
+    {
+      "name": "french",
+      "expression": "device.country in ['FR', 'BE', 'LU', 'MC', 'SN', 'CI', 'CM']",
+      "tagColor": "INDIGO"
+    },
+    {
+      "name": "german",
+      "expression": "device.country in ['DE', 'AT', 'CH', 'LI']",
+      "tagColor": "ORANGE"
+    },
+    {
+      "name": "italian",
+      "expression": "device.country in ['IT', 'SM']",
+      "tagColor": "LIME"
+    },
+    {
+      "name": "arabic",
+      "expression": "device.country in ['SA', 'AE', 'EG', 'QA', 'KW', 'OM', 'BH', 'IQ', 'MA', 'DZ', 'TN', 'LY', 'JO', 'LB', 'SY', 'YE', 'SD', 'PS']",
+      "tagColor": "CYAN"
+    },
+    {
+      "name": "russian",
+      "expression": "device.country in ['RU', 'BY', 'KZ', 'KG']",
+      "tagColor": "DEEP_ORANGE"
+    },
+    {
+      "name": "turkish",
+      "expression": "device.country in ['TR', 'AZ']",
+      "tagColor": "TEAL"
+    },
+    {
+      "name": "polish",
+      "expression": "device.country in ['PL']",
+      "tagColor": "PINK"
+    },
+    {
+      "name": "korean",
+      "expression": "device.country in ['KR']",
+      "tagColor": "LIME"
+    },
+    {
+      "name": "japanese",
+      "expression": "device.country in ['JP']",
+      "tagColor": "PURPLE"
+    },
+    {
+      "name": "chinese",
+      "expression": "device.country in ['CN', 'TW', 'HK', 'MO', 'SG']",
+      "tagColor": "BROWN"
+    }
+  ],
+  "parameters": {
+    "list_language": {
+      "defaultValue": {
+        "value": "en, pt, fr, es, de, ja, ko, ru, tr, pl, it, ar, zh, hi"
+      },
+      "conditionalValues": {
+        "india_nepal": {
+          "value": "en, hi, pt, fr, es, de, ja, ko, ru, tr, pl, it, ar, zh"
+        },
+        "usa": {
+          "value": "en, es, pt, fr, de, ja, ko, ru, tr, pl, it, ar, zh, hi"
+        },
+        "canada": {
+          "value": "en, fr, pt, es, de, ja, ko, ru, tr, pl, it, ar, zh, hi"
+        },
+        "spanish": {
+          "value": "en, es, pt, fr, de, ja, ko, ru, tr, pl, it, ar, zh, hi"
+        },
+        "portuguese": {
+          "value": "en, pt, es, fr, de, ja, ko, ru, tr, pl, it, ar, zh, hi"
+        },
+        "french": {
+          "value": "en, fr, de, pt, es, ja, ko, ru, tr, pl, it, ar, zh, hi"
+        },
+        "german": {
+          "value": "en, de, fr, it, pt, es, ja, ko, ru, tr, pl, ar, zh, hi"
+        },
+        "italian": {
+          "value": "en, it, fr, de, pt, es, ja, ko, ru, tr, pl, ar, zh, hi"
+        },
+        "arabic": {
+          "value": "en, ar, fr, pt, es, de, ja, ko, ru, tr, pl, it, zh, hi"
+        },
+        "russian": {
+          "value": "en, ru, pt, fr, es, de, ja, ko, tr, pl, it, ar, zh, hi"
+        },
+        "turkish": {
+          "value": "en, tr, pt, fr, es, de, ja, ko, ru, pl, it, ar, zh, hi"
+        },
+        "polish": {
+          "value": "en, pl, de, pt, fr, es, ja, ko, ru, tr, it, ar, zh, hi"
+        },
+        "korean": {
+          "value": "en, ko, ja, pt, fr, es, de, ru, tr, pl, it, ar, zh, hi"
+        },
+        "japanese": {
+          "value": "en, ja, ko, pt, fr, es, de, ru, tr, pl, it, ar, zh, hi"
+        },
+        "chinese": {
+          "value": "en, zh, ja, pt, fr, es, de, ko, ru, tr, pl, it, ar, hi"
+        }
+      },
+      "valueType": "STRING"
+    },
+    "repeatable_lifetime_revenue_values": {
+      "defaultValue": {
+        "value": "0.01"
+      },
+      "valueType": "JSON"
+    },
+    "test_ads": {
+      "defaultValue": {
+        "value": "{\"show_ads\":true,\"is_inter_timer\":false,\"user_click_counter\":5,\"interstitial_min_gap_seconds\":30,\"interstitial_session_cap\":0,\"interstitial_daily_cap\":0,\"native_auto_refresh\":true,\"native_refresh_on_click_enabled\":true,\"first_time_user_open_count\":1,\"splash_inter_timeouts_sec\":[10],\"splash_inter_list\":[\"ca-app-pub-3940256099942544/1033173712\"],\"splash_open_app_ad_list\":[\"ca-app-pub-3940256099942544/9257395921\"],\"splash_native_ad_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"open_app_ad_list\":[\"ca-app-pub-3940256099942544/9257395921\"],\"language_native_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"onboarding_native_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"inter_ad_list\":[\"ca-app-pub-3940256099942544/1033173712\"],\"native_ad_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"banner_ad_list\":[\"ca-app-pub-3940256099942544/6300978111\"],\"ads_data\":{\"splash_start\":{\"adsName\":\"splash_start\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"fallbacks\":[{\"enable\":true,\"ads_type\":\"app_open\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"priority\":1},{\"enable\":true,\"ads_type\":\"full_native\",\"enable_ads_first_time\":true,\"enable_ads_returning\":false,\"priority\":2}]},\"background_open_app\":{\"adsName\":\"background_open_app\",\"adsType\":\"app_open\",\"enable_ads_first_time\":false,\"enable_ads_returning\":true},\"language_screen\":{\"adsName\":\"language_screen\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true,\"cta_force_ad\":false,\"cta_force_ad_type\":\"interstitial\"},\"setting_language\":{\"adsName\":\"setting_language\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true,\"cta_force_ad\":false,\"cta_force_ad_type\":\"interstitial\"},\"onboarding_1\":{\"adsName\":\"onboarding_1\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true,\"cta_force_ad\":false,\"cta_force_ad_type\":\"interstitial\",\"next_page\":{\"enabled\":true,\"adsName\":\"onboarding_1_next_page\",\"adsType\":\"full_native\"}},\"home_bottom\":{\"adsName\":\"home_bottom\",\"adsType\":\"banner\",\"layout\":\"adaptive\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"home_bottom_nav_tap\":{\"adsName\":\"home_bottom_nav_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"exit_sheet_ad\":{\"adsName\":\"exit_sheet_ad\",\"adsType\":\"native_exit\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"tracker_middle_ad\":{\"adsName\":\"tracker_middle_ad\",\"adsType\":\"native_medium\",\"position\":\"middle\",\"enable_ads_first_time\":false,\"enable_ads_returning\":false,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"tracker_add_tap\":{\"adsName\":\"tracker_add_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"tracker_history_tap\":{\"adsName\":\"tracker_history_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"history_bottom_ad\":{\"adsName\":\"history_bottom_ad\",\"adsType\":\"native_small\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"record_bottom_ad\":{\"adsName\":\"record_bottom_ad\",\"adsType\":\"native_small\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"record_save_ad\":{\"adsName\":\"record_save_ad\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"target_range_bottom_ad\":{\"adsName\":\"target_range_bottom_ad\",\"adsType\":\"native_medium\",\"position\":\"middle\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"info_middle_ad\":{\"adsName\":\"info_middle_ad\",\"adsType\":\"native_medium\",\"position\":\"middle\",\"enable_ads_first_time\":false,\"enable_ads_returning\":false,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"info_item_tap\":{\"adsName\":\"info_item_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"article_detail_bottom_ad\":{\"adsName\":\"article_detail_bottom_ad\",\"adsType\":\"native_medium\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"settings_middle_ad\":{\"adsName\":\"settings_middle_ad\",\"adsType\":\"native_small\",\"position\":\"middle\",\"enable_ads_first_time\":false,\"enable_ads_returning\":false,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"uninstall_retention_native\":{\"adsName\":\"uninstall_retention_native\",\"adsType\":\"native_medium\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":false},\"uninstall_reason_native\":{\"adsName\":\"uninstall_reason_native\",\"adsType\":\"native_medium\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":false},\"uninstall_thank_you_native\":{\"adsName\":\"uninstall_thank_you_native\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":false},\"back_home_button_ad\":{\"adsName\":\"back_home_button_ad\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"user_click_counter\":5,\"interstitial_min_gap_seconds\":30,\"force_ad\":false,\"buttons\":{\"history_back\":{\"enable\":false,\"force_ad\":false},\"article_detail_back\":{\"enable\":false,\"force_ad\":false},\"edit_target_range_back\":{\"enable\":false,\"force_ad\":false},\"add_record_back\":{\"enable\":false,\"force_ad\":false},\"edit_record_back\":{\"enable\":false,\"force_ad\":false},\"unit_back\":{\"enable\":false,\"force_ad\":false},\"feedback_back\":{\"enable\":false,\"force_ad\":false},\"settings_language_back\":{\"enable\":false,\"force_ad\":false}}}}}"
+      },
+      "valueType": "JSON"
+    },
+    "update_config": {
+      "defaultValue": {
+        "value": "{\"force_update\":false,\"force_version\":\"1.0.0\",\"soft_update\":false,\"soft_version\":\"1.0.0\"}"
+      },
+      "valueType": "JSON"
+    },
+    "rate_us_config": {
+      "defaultValue": {
+        "value": "{\"enabled\":true,\"session_trigger_counts_show\":true,\"session_trigger_counts\":[3,6],\"session_repeat_interval\":3,\"save_trigger_counts_show\":true,\"save_trigger_counts\":[3,6],\"save_repeat_interval\":3,\"show_on_home_delay_ms\":3000,\"show_on_result_delay_ms\":2000,\"high_rating_threshold\":4,\"high_rating_action\":\"store\",\"low_rating_action\":\"feedback\",\"repeat_after_high_rating\":false,\"repeat_after_low_rating\":true}"
+      },
+      "valueType": "JSON"
+    }
+  },
+  "parameterGroups": {
+    "Marketing": {
+      "parameters": {
+        "marketing_ads_v1_0_1": {
+          "defaultValue": {
+            "value": "{\"show_ads\":false,\"is_inter_timer\":false,\"user_click_counter\":5,\"interstitial_min_gap_seconds\":30,\"interstitial_session_cap\":0,\"interstitial_daily_cap\":0,\"native_auto_refresh\":true,\"native_refresh_on_click_enabled\":true,\"first_time_user_open_count\":1,\"splash_inter_timeouts_sec\":[10],\"splash_inter_list\":[\"ca-app-pub-3940256099942544/1033173712\"],\"splash_open_app_ad_list\":[\"ca-app-pub-3940256099942544/9257395921\"],\"splash_native_ad_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"open_app_ad_list\":[\"ca-app-pub-3940256099942544/9257395921\"],\"language_native_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"onboarding_native_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"inter_ad_list\":[\"ca-app-pub-3940256099942544/1033173712\"],\"native_ad_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"banner_ad_list\":[\"ca-app-pub-3940256099942544/6300978111\"],\"ads_data\":{\"splash_start\":{\"adsName\":\"splash_start\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"fallbacks\":[{\"enable\":true,\"ads_type\":\"app_open\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"priority\":1},{\"enable\":true,\"ads_type\":\"full_native\",\"enable_ads_first_time\":true,\"enable_ads_returning\":false,\"priority\":2}]},\"background_open_app\":{\"adsName\":\"background_open_app\",\"adsType\":\"app_open\",\"enable_ads_first_time\":false,\"enable_ads_returning\":true},\"language_screen\":{\"adsName\":\"language_screen\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true,\"cta_force_ad\":false,\"cta_force_ad_type\":\"interstitial\"},\"setting_language\":{\"adsName\":\"setting_language\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true,\"cta_force_ad\":false,\"cta_force_ad_type\":\"interstitial\"},\"onboarding_1\":{\"adsName\":\"onboarding_1\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true,\"cta_force_ad\":false,\"cta_force_ad_type\":\"interstitial\",\"next_page\":{\"enabled\":true,\"adsName\":\"onboarding_1_next_page\",\"adsType\":\"full_native\"}},\"home_bottom\":{\"adsName\":\"home_bottom\",\"adsType\":\"banner\",\"layout\":\"adaptive\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"home_bottom_nav_tap\":{\"adsName\":\"home_bottom_nav_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"exit_sheet_ad\":{\"adsName\":\"exit_sheet_ad\",\"adsType\":\"native_exit\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"tracker_middle_ad\":{\"adsName\":\"tracker_middle_ad\",\"adsType\":\"native_medium\",\"position\":\"middle\",\"enable_ads_first_time\":false,\"enable_ads_returning\":false,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"tracker_add_tap\":{\"adsName\":\"tracker_add_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"tracker_history_tap\":{\"adsName\":\"tracker_history_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"history_bottom_ad\":{\"adsName\":\"history_bottom_ad\",\"adsType\":\"native_small\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"record_bottom_ad\":{\"adsName\":\"record_bottom_ad\",\"adsType\":\"native_small\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"record_save_ad\":{\"adsName\":\"record_save_ad\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"target_range_bottom_ad\":{\"adsName\":\"target_range_bottom_ad\",\"adsType\":\"native_medium\",\"position\":\"middle\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"info_middle_ad\":{\"adsName\":\"info_middle_ad\",\"adsType\":\"native_medium\",\"position\":\"middle\",\"enable_ads_first_time\":false,\"enable_ads_returning\":false,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"info_item_tap\":{\"adsName\":\"info_item_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"article_detail_bottom_ad\":{\"adsName\":\"article_detail_bottom_ad\",\"adsType\":\"native_medium\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"settings_middle_ad\":{\"adsName\":\"settings_middle_ad\",\"adsType\":\"native_small\",\"position\":\"middle\",\"enable_ads_first_time\":false,\"enable_ads_returning\":false,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"uninstall_retention_native\":{\"adsName\":\"uninstall_retention_native\",\"adsType\":\"native_medium\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":false},\"uninstall_reason_native\":{\"adsName\":\"uninstall_reason_native\",\"adsType\":\"native_medium\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":false},\"uninstall_thank_you_native\":{\"adsName\":\"uninstall_thank_you_native\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":false},\"back_home_button_ad\":{\"adsName\":\"back_home_button_ad\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"user_click_counter\":5,\"interstitial_min_gap_seconds\":30,\"force_ad\":false,\"buttons\":{\"history_back\":{\"enable\":false,\"force_ad\":false},\"article_detail_back\":{\"enable\":false,\"force_ad\":false},\"edit_target_range_back\":{\"enable\":false,\"force_ad\":false},\"add_record_back\":{\"enable\":false,\"force_ad\":false},\"edit_record_back\":{\"enable\":false,\"force_ad\":false},\"unit_back\":{\"enable\":false,\"force_ad\":false},\"feedback_back\":{\"enable\":false,\"force_ad\":false},\"settings_language_back\":{\"enable\":false,\"force_ad\":false}}}}}"
+          },
+          "valueType": "JSON"
+        },
+        "marketing_offer_dialog_config_v1_0_1": {
+          "defaultValue": {
+            "value": "{\"enabled\":true,\"timer_duration_seconds\":3600}"
+          },
+          "valueType": "JSON"
+        },
+        "marketing_paywall_config_v1_0_1": {
+          "defaultValue": {
+            "value": "{\"plans\":[\"yearly\",\"monthly\",\"lifetime\"],\"default_selected_plan\":\"yearly\"}"
+          },
+          "valueType": "JSON"
+        },
+        "marketing_paywall_flow_v1_0_1": {
+          "defaultValue": {
+            "value": "{\"onboarding_flow\":{\"enabled\":true,\"paywall_type\":\"paywall1\",\"ads_on_close\":true,\"ad_type\":\"interstitial\",\"is_hard_paywall\":false,\"show_close_button\":true,\"close_button_delay_seconds\":2,\"block_system_back\":false,\"open_special_offer_on_close\":false,\"special_offer_show_close_button\":true,\"special_offer_close_button_delay_seconds\":2,\"on_close_redirect\":\"home\"},\"reopen_flow\":{\"enabled\":true,\"paywall_type\":\"paywall1\",\"ads_on_close\":true,\"ad_type\":\"interstitial\",\"is_hard_paywall\":false,\"show_close_button\":true,\"close_button_delay_seconds\":2,\"block_system_back\":false,\"open_special_offer_on_close\":false,\"special_offer_show_close_button\":true,\"special_offer_close_button_delay_seconds\":2,\"on_close_redirect\":\"home\"},\"inapp_flow\":{\"paywall_type\":\"paywall1\",\"ads_on_close\":true,\"ads_on_close_first_time\":true,\"ad_type\":\"interstitial\",\"is_hard_paywall\":false,\"show_close_button\":true,\"close_button_delay_seconds\":2,\"block_system_back\":false,\"open_special_offer_on_close\":false,\"special_offer_show_close_button\":true,\"special_offer_close_button_delay_seconds\":2}}"
+          },
+          "valueType": "JSON"
+        }
+      }
+    },
+    "Meta Marketing": {
+      "parameters": {
+        "meta_ads_v1_0_1": {
+          "defaultValue": {
+            "value": "{\"show_ads\":false,\"is_inter_timer\":false,\"user_click_counter\":5,\"interstitial_min_gap_seconds\":30,\"interstitial_session_cap\":0,\"interstitial_daily_cap\":0,\"native_auto_refresh\":true,\"native_refresh_on_click_enabled\":true,\"first_time_user_open_count\":1,\"splash_inter_timeouts_sec\":[10],\"splash_inter_list\":[\"ca-app-pub-3940256099942544/1033173712\"],\"splash_open_app_ad_list\":[\"ca-app-pub-3940256099942544/9257395921\"],\"splash_native_ad_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"open_app_ad_list\":[\"ca-app-pub-3940256099942544/9257395921\"],\"language_native_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"onboarding_native_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"inter_ad_list\":[\"ca-app-pub-3940256099942544/1033173712\"],\"native_ad_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"banner_ad_list\":[\"ca-app-pub-3940256099942544/6300978111\"],\"ads_data\":{\"splash_start\":{\"adsName\":\"splash_start\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"fallbacks\":[{\"enable\":true,\"ads_type\":\"app_open\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"priority\":1},{\"enable\":true,\"ads_type\":\"full_native\",\"enable_ads_first_time\":true,\"enable_ads_returning\":false,\"priority\":2}]},\"background_open_app\":{\"adsName\":\"background_open_app\",\"adsType\":\"app_open\",\"enable_ads_first_time\":false,\"enable_ads_returning\":true},\"language_screen\":{\"adsName\":\"language_screen\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true,\"cta_force_ad\":false,\"cta_force_ad_type\":\"interstitial\"},\"setting_language\":{\"adsName\":\"setting_language\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true,\"cta_force_ad\":false,\"cta_force_ad_type\":\"interstitial\"},\"onboarding_1\":{\"adsName\":\"onboarding_1\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true,\"cta_force_ad\":false,\"cta_force_ad_type\":\"interstitial\",\"next_page\":{\"enabled\":true,\"adsName\":\"onboarding_1_next_page\",\"adsType\":\"full_native\"}},\"home_bottom\":{\"adsName\":\"home_bottom\",\"adsType\":\"banner\",\"layout\":\"adaptive\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"home_bottom_nav_tap\":{\"adsName\":\"home_bottom_nav_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"exit_sheet_ad\":{\"adsName\":\"exit_sheet_ad\",\"adsType\":\"native_exit\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"tracker_middle_ad\":{\"adsName\":\"tracker_middle_ad\",\"adsType\":\"native_medium\",\"position\":\"middle\",\"enable_ads_first_time\":false,\"enable_ads_returning\":false,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"tracker_add_tap\":{\"adsName\":\"tracker_add_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"tracker_history_tap\":{\"adsName\":\"tracker_history_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"history_bottom_ad\":{\"adsName\":\"history_bottom_ad\",\"adsType\":\"native_small\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"record_bottom_ad\":{\"adsName\":\"record_bottom_ad\",\"adsType\":\"native_small\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"record_save_ad\":{\"adsName\":\"record_save_ad\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"target_range_bottom_ad\":{\"adsName\":\"target_range_bottom_ad\",\"adsType\":\"native_medium\",\"position\":\"middle\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"info_middle_ad\":{\"adsName\":\"info_middle_ad\",\"adsType\":\"native_medium\",\"position\":\"middle\",\"enable_ads_first_time\":false,\"enable_ads_returning\":false,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"info_item_tap\":{\"adsName\":\"info_item_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"article_detail_bottom_ad\":{\"adsName\":\"article_detail_bottom_ad\",\"adsType\":\"native_medium\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"settings_middle_ad\":{\"adsName\":\"settings_middle_ad\",\"adsType\":\"native_small\",\"position\":\"middle\",\"enable_ads_first_time\":false,\"enable_ads_returning\":false,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"uninstall_retention_native\":{\"adsName\":\"uninstall_retention_native\",\"adsType\":\"native_medium\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":false},\"uninstall_reason_native\":{\"adsName\":\"uninstall_reason_native\",\"adsType\":\"native_medium\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":false},\"uninstall_thank_you_native\":{\"adsName\":\"uninstall_thank_you_native\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":false},\"back_home_button_ad\":{\"adsName\":\"back_home_button_ad\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"user_click_counter\":5,\"interstitial_min_gap_seconds\":30,\"force_ad\":false,\"buttons\":{\"history_back\":{\"enable\":false,\"force_ad\":false},\"article_detail_back\":{\"enable\":false,\"force_ad\":false},\"edit_target_range_back\":{\"enable\":false,\"force_ad\":false},\"add_record_back\":{\"enable\":false,\"force_ad\":false},\"edit_record_back\":{\"enable\":false,\"force_ad\":false},\"unit_back\":{\"enable\":false,\"force_ad\":false},\"feedback_back\":{\"enable\":false,\"force_ad\":false},\"settings_language_back\":{\"enable\":false,\"force_ad\":false}}}}}"
+          },
+          "valueType": "JSON"
+        },
+        "meta_offer_dialog_config_v1_0_1": {
+          "defaultValue": {
+            "value": "{\"enabled\":true,\"timer_duration_seconds\":3600}"
+          },
+          "valueType": "JSON"
+        },
+        "meta_paywall_config_v1_0_1": {
+          "defaultValue": {
+            "value": "{\"plans\":[\"yearly\",\"monthly\",\"lifetime\"],\"default_selected_plan\":\"yearly\"}"
+          },
+          "valueType": "JSON"
+        },
+        "meta_paywall_flow_v1_0_1": {
+          "defaultValue": {
+            "value": "{\"onboarding_flow\":{\"enabled\":true,\"paywall_type\":\"paywall1\",\"ads_on_close\":true,\"ad_type\":\"interstitial\",\"is_hard_paywall\":false,\"show_close_button\":true,\"close_button_delay_seconds\":2,\"block_system_back\":false,\"open_special_offer_on_close\":false,\"special_offer_show_close_button\":true,\"special_offer_close_button_delay_seconds\":2,\"on_close_redirect\":\"home\"},\"reopen_flow\":{\"enabled\":true,\"paywall_type\":\"paywall1\",\"ads_on_close\":true,\"ad_type\":\"interstitial\",\"is_hard_paywall\":false,\"show_close_button\":true,\"close_button_delay_seconds\":2,\"block_system_back\":false,\"open_special_offer_on_close\":false,\"special_offer_show_close_button\":true,\"special_offer_close_button_delay_seconds\":2,\"on_close_redirect\":\"home\"},\"inapp_flow\":{\"paywall_type\":\"paywall1\",\"ads_on_close\":true,\"ads_on_close_first_time\":true,\"ad_type\":\"interstitial\",\"is_hard_paywall\":false,\"show_close_button\":true,\"close_button_delay_seconds\":2,\"block_system_back\":false,\"open_special_offer_on_close\":false,\"special_offer_show_close_button\":true,\"special_offer_close_button_delay_seconds\":2}}"
+          },
+          "valueType": "JSON"
+        }
+      }
+    },
+    "Organic": {
+      "parameters": {
+        "organic_ads_v1_0_1": {
+          "defaultValue": {
+            "value": "{\"show_ads\":false,\"is_inter_timer\":false,\"user_click_counter\":5,\"interstitial_min_gap_seconds\":30,\"interstitial_session_cap\":0,\"interstitial_daily_cap\":0,\"native_auto_refresh\":true,\"native_refresh_on_click_enabled\":true,\"first_time_user_open_count\":1,\"splash_inter_timeouts_sec\":[10],\"splash_inter_list\":[\"ca-app-pub-3940256099942544/1033173712\"],\"splash_open_app_ad_list\":[\"ca-app-pub-3940256099942544/9257395921\"],\"splash_native_ad_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"open_app_ad_list\":[\"ca-app-pub-3940256099942544/9257395921\"],\"language_native_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"onboarding_native_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"inter_ad_list\":[\"ca-app-pub-3940256099942544/1033173712\"],\"native_ad_list\":[\"ca-app-pub-3940256099942544/2247696110\"],\"banner_ad_list\":[\"ca-app-pub-3940256099942544/6300978111\"],\"ads_data\":{\"splash_start\":{\"adsName\":\"splash_start\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"fallbacks\":[{\"enable\":true,\"ads_type\":\"app_open\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"priority\":1},{\"enable\":true,\"ads_type\":\"full_native\",\"enable_ads_first_time\":true,\"enable_ads_returning\":false,\"priority\":2}]},\"background_open_app\":{\"adsName\":\"background_open_app\",\"adsType\":\"app_open\",\"enable_ads_first_time\":false,\"enable_ads_returning\":true},\"language_screen\":{\"adsName\":\"language_screen\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true,\"cta_force_ad\":false,\"cta_force_ad_type\":\"interstitial\"},\"setting_language\":{\"adsName\":\"setting_language\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true,\"cta_force_ad\":false,\"cta_force_ad_type\":\"interstitial\"},\"onboarding_1\":{\"adsName\":\"onboarding_1\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":false,\"enable_ads_returning\":false,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true,\"cta_force_ad\":false,\"cta_force_ad_type\":\"interstitial\",\"next_page\":{\"enabled\":false,\"adsName\":\"onboarding_1_next_page\",\"adsType\":\"full_native\"}},\"home_bottom\":{\"adsName\":\"home_bottom\",\"adsType\":\"banner\",\"layout\":\"adaptive\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"home_bottom_nav_tap\":{\"adsName\":\"home_bottom_nav_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"exit_sheet_ad\":{\"adsName\":\"exit_sheet_ad\",\"adsType\":\"native_exit\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"tracker_middle_ad\":{\"adsName\":\"tracker_middle_ad\",\"adsType\":\"native_medium\",\"position\":\"middle\",\"enable_ads_first_time\":false,\"enable_ads_returning\":false,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"tracker_add_tap\":{\"adsName\":\"tracker_add_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"tracker_history_tap\":{\"adsName\":\"tracker_history_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"history_bottom_ad\":{\"adsName\":\"history_bottom_ad\",\"adsType\":\"native_small\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"record_bottom_ad\":{\"adsName\":\"record_bottom_ad\",\"adsType\":\"native_small\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"record_save_ad\":{\"adsName\":\"record_save_ad\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"target_range_bottom_ad\":{\"adsName\":\"target_range_bottom_ad\",\"adsType\":\"native_medium\",\"position\":\"middle\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"info_middle_ad\":{\"adsName\":\"info_middle_ad\",\"adsType\":\"native_medium\",\"position\":\"middle\",\"enable_ads_first_time\":false,\"enable_ads_returning\":false,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"info_item_tap\":{\"adsName\":\"info_item_tap\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"force_ad\":false},\"article_detail_bottom_ad\":{\"adsName\":\"article_detail_bottom_ad\",\"adsType\":\"native_medium\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"settings_middle_ad\":{\"adsName\":\"settings_middle_ad\",\"adsType\":\"native_small\",\"position\":\"middle\",\"enable_ads_first_time\":false,\"enable_ads_returning\":false,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":true},\"uninstall_retention_native\":{\"adsName\":\"uninstall_retention_native\",\"adsType\":\"native_medium\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":false},\"uninstall_reason_native\":{\"adsName\":\"uninstall_reason_native\",\"adsType\":\"native_medium\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":false},\"uninstall_thank_you_native\":{\"adsName\":\"uninstall_thank_you_native\",\"adsType\":\"native_large\",\"position\":\"bottom\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"auto_refresh\":true,\"refresh_interval_sec\":30,\"click_after_refresh_enable\":false},\"back_home_button_ad\":{\"adsName\":\"back_home_button_ad\",\"adsType\":\"interstitial\",\"enable_ads_first_time\":true,\"enable_ads_returning\":true,\"user_click_counter\":5,\"interstitial_min_gap_seconds\":30,\"force_ad\":false,\"buttons\":{\"history_back\":{\"enable\":false,\"force_ad\":false},\"article_detail_back\":{\"enable\":false,\"force_ad\":false},\"edit_target_range_back\":{\"enable\":false,\"force_ad\":false},\"add_record_back\":{\"enable\":false,\"force_ad\":false},\"edit_record_back\":{\"enable\":false,\"force_ad\":false},\"unit_back\":{\"enable\":false,\"force_ad\":false},\"feedback_back\":{\"enable\":false,\"force_ad\":false},\"settings_language_back\":{\"enable\":false,\"force_ad\":false}}}}}"
+          },
+          "valueType": "JSON"
+        },
+        "organic_offer_dialog_config_v1_0_1": {
+          "defaultValue": {
+            "value": "{\"enabled\":true,\"timer_duration_seconds\":3600}"
+          },
+          "valueType": "JSON"
+        },
+        "organic_paywall_config_v1_0_1": {
+          "defaultValue": {
+            "value": "{\"plans\":[\"yearly\",\"monthly\",\"lifetime\"],\"default_selected_plan\":\"yearly\"}"
+          },
+          "valueType": "JSON"
+        },
+        "organic_paywall_flow_v1_0_1": {
+          "defaultValue": {
+            "value": "{\"onboarding_flow\":{\"enabled\":true,\"paywall_type\":\"paywall1\",\"ads_on_close\":true,\"ad_type\":\"interstitial\",\"is_hard_paywall\":false,\"show_close_button\":true,\"close_button_delay_seconds\":2,\"block_system_back\":false,\"open_special_offer_on_close\":false,\"special_offer_show_close_button\":true,\"special_offer_close_button_delay_seconds\":2,\"on_close_redirect\":\"home\"},\"reopen_flow\":{\"enabled\":true,\"paywall_type\":\"paywall1\",\"ads_on_close\":true,\"ad_type\":\"interstitial\",\"is_hard_paywall\":false,\"show_close_button\":true,\"close_button_delay_seconds\":2,\"block_system_back\":false,\"open_special_offer_on_close\":false,\"special_offer_show_close_button\":true,\"special_offer_close_button_delay_seconds\":2,\"on_close_redirect\":\"home\"},\"inapp_flow\":{\"paywall_type\":\"paywall1\",\"ads_on_close\":true,\"ads_on_close_first_time\":true,\"ad_type\":\"interstitial\",\"is_hard_paywall\":false,\"show_close_button\":true,\"close_button_delay_seconds\":2,\"block_system_back\":false,\"open_special_offer_on_close\":false,\"special_offer_show_close_button\":true,\"special_offer_close_button_delay_seconds\":2}}"
+          },
+          "valueType": "JSON"
+        }
+      }
+    }
+  }
+}

@@ -1,15 +1,23 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 
 import 'constant/app_constant.dart';
+import 'controllers/premium/premium_controller.dart';
 import 'controllers/target_range/target_range_controller.dart';
+import 'controllers/theme/theme_controller.dart';
 import 'controllers/tracker/tracker_controller.dart';
 import 'localization/app_translations.dart';
 import 'routes/app_pages.dart';
-import 'services/ad_service/ad_services.dart';
 import 'services/analytics/screen_analytics_mixin.dart';
+import 'services/firebase_service.dart';
+import 'services/marketing/meta_service.dart';
+import 'services/remote_config_service.dart';
+import 'services/shortcut_service.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'utils/pref_service.dart';
@@ -17,18 +25,31 @@ import 'utils/status_bar_color.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // First, so that errors during startup are reported too.
+  await FirebaseService.init();
+  await FirebaseService.trace('app_init', _initApp);
+  ShortcutService.init();
+  runApp(const BloodSugarApp());
+  unawaited(MetaService.init());
+}
+
+Future<void> _initApp() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
   await PrefService.init();
   await PrefService.recordAppOpen();
   await loadAppVersion();
-  await ADService.init();
+  await RemoteConfigService.init();
+
+  // Must exist before runApp: it selects the saved palette.
+  Get.put(ThemeController(), permanent: true);
+
+  // Checks the premium status with Google Play in the background.
+  Get.put(PremiumController(), permanent: true);
 
   // Core app-wide controllers (offline local persistence, no backend)
   Get.put(TargetRangeController(), permanent: true);
   Get.put(TrackerController(), permanent: true);
-
-  runApp(const BloodSugarApp());
 }
 
 class BloodSugarApp extends StatelessWidget {
@@ -44,49 +65,53 @@ class BloodSugarApp extends StatelessWidget {
         return GetMaterialApp(
           title: appName,
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.darkTheme,
-          themeMode: ThemeMode.dark,
+          // Never changes: the real theme is applied in the builder below.
+          theme: _rootTheme,
           defaultTransition: appDefaultTransition,
           transitionDuration: Duration.zero,
           translations: AppTranslations(),
           locale: _savedLocale(),
           fallbackLocale: const Locale('en'),
+          supportedLocales: AppTranslations.locales,
+          // Texts of Flutter itself, such as Copy and Paste.
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
           initialRoute: AppPages.initial,
           getPages: AppPages.pages,
           unknownRoute: AppPages.unknown,
           navigatorObservers: [analyticsRouteObserver],
           builder: (context, child) {
-            return ValueListenableBuilder<Color>(
-              valueListenable: statusBarBgColor,
-              child: SafeArea(
-                child: child ?? const SizedBox.shrink(),
-              ),
-              builder: (context, topColor, safeChild) {
-                return AnnotatedRegion<SystemUiOverlayStyle>(
-                  value: const SystemUiOverlayStyle(
-                    statusBarColor: AppColors.appBackground,
-                    statusBarIconBrightness: Brightness.light,
-                    statusBarBrightness: Brightness.dark,
-                    systemNavigationBarColor: AppColors.bottomNavBackground,
-                    systemNavigationBarIconBrightness: Brightness.light,
-                  ).copyWith(statusBarColor: topColor),
-                  child: ColoredBox(
-                    color: AppColors.appBackground,
-                    child: Stack(
-                      children: [
-                        Positioned(
-                          top: 0,
-                          left: 0,
-                          right: 0,
-                          height: MediaQuery.paddingOf(context).top,
-                          child: ColoredBox(color: topColor),
-                        ),
-                        Positioned.fill(child: safeChild!),
-                      ],
+            // GetMaterialApp animates changes of its own theme, which rebuilds
+            // the whole app on every frame for 200 ms. Applying the theme here
+            // instead makes the switch happen in a single frame.
+            return Theme(
+              data: AppTheme.current,
+              child: ValueListenableBuilder<Color?>(
+                valueListenable: statusBarBgColor,
+                child: SafeArea(
+                  child: child ?? const SizedBox.shrink(),
+                ),
+                builder: (context, requestedColor, safeChild) {
+                  final topColor = requestedColor ?? AppColors.appBackground;
+                  return AnnotatedRegion<SystemUiOverlayStyle>(
+                    value: AppTheme.overlayStyleFor(topColor),
+                    child: ColoredBox(
+                      color: AppColors.appBackground,
+                      child: Stack(
+                        children: [
+                          Positioned(
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            height: MediaQuery.paddingOf(context).top,
+                            child: ColoredBox(color: topColor),
+                          ),
+                          Positioned.fill(child: safeChild!),
+                        ],
+                      ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             );
           },
         );
@@ -94,6 +119,8 @@ class BloodSugarApp extends StatelessWidget {
     );
   }
 }
+
+final ThemeData _rootTheme = AppTheme.current;
 
 Locale _savedLocale() {
   final code = PrefService.getString(PrefService.selectedLanguageCode);

@@ -5,12 +5,16 @@ import '../ui/home/home_screen.dart';
 import '../ui/info/article_detail_screen.dart';
 import '../ui/language/language_screen.dart';
 import '../ui/onboarding/onboarding_screen.dart';
+import '../ui/premium/paywall_screen.dart';
 import '../ui/record/add_edit_record_screen.dart';
 import '../ui/settings/feedback_screen.dart';
 import '../ui/settings/unit_screen.dart';
 import '../ui/splash/splash_screen.dart';
 import '../ui/target_range/edit_target_range_screen.dart';
 import '../ui/tracker/history_screen.dart';
+import '../ui/uninstall/uninstall_reason_screen.dart';
+import '../ui/uninstall/uninstall_retention_screen.dart';
+import '../ui/uninstall/uninstall_thank_you_screen.dart';
 
 class AppPages {
   AppPages._();
@@ -72,6 +76,26 @@ class AppPages {
     GetPage(
       name: AppRoutes.feedback,
       page: () => const FeedbackScreen(),
+      transition: Transition.noTransition,
+    ),
+    GetPage(
+      name: AppRoutes.paywall,
+      page: () => const PaywallScreen(),
+      transition: Transition.noTransition,
+    ),
+    GetPage(
+      name: AppRoutes.uninstallRetention,
+      page: () => const UninstallRetentionScreen(),
+      transition: Transition.noTransition,
+    ),
+    GetPage(
+      name: AppRoutes.uninstallReason,
+      page: () => const UninstallReasonScreen(),
+      transition: Transition.noTransition,
+    ),
+    GetPage(
+      name: AppRoutes.uninstallThankYou,
+      page: () => const UninstallThankYouScreen(),
       transition: Transition.noTransition,
     ),
   ];

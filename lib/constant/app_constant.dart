@@ -6,6 +6,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../services/ad_service/ad_services.dart';
+import 'app_strings.dart';
 
 const String appFontFamily = 'Roboto';
 const String appName = 'Blood Sugar Tracker';
@@ -13,9 +14,13 @@ const String appName = 'Blood Sugar Tracker';
 String appVersion = '1.0.0';
 String dynamicAppVersion = '1.0.0';
 
+/// The installed package: the store page of any other ID does not exist.
+String appPackageName = 'com.bloodsugar.tracker.blood_sugar_tracker';
+
 Future<void> loadAppVersion() async {
   try {
     final info = await PackageInfo.fromPlatform();
+    if (info.packageName.isNotEmpty) appPackageName = info.packageName;
     if (info.version.isNotEmpty) {
       appVersion = info.version;
       dynamicAppVersion = info.version;
@@ -35,13 +40,13 @@ class AppConstant {
   static const String appName = 'Blood Sugar Tracker';
   static String get appVersion => _currentAppVersion();
 
-  static const String livePackageName = 'com.bloodsugar.tracker';
-  static const String playStoreWebUrl =
-      'https://play.google.com/store/apps/details?id=$livePackageName';
-  static const String playStoreMarketUrl =
-      'market://details?id=$livePackageName';
+  static String get playStoreWebUrl =>
+      'https://play.google.com/store/apps/details?id=$appPackageName';
+  static String get playStoreMarketUrl =>
+      'market://details?id=$appPackageName';
+  static const String manageSubscriptionsUrl =
+      'https://play.google.com/store/account/subscriptions';
   static const String appStoreUrl = 'https://apps.apple.com/app/id0000000000';
-  static const String appShareLink = playStoreWebUrl;
 
   static const String privacyPolicyUrl = 'https://example.com/privacy-policy';
   static const String termsAndConditionsUrl =
@@ -60,13 +65,13 @@ class AppConstant {
   static const String unitMmol = 'mmol/l';
 }
 
-const String appShareLink = AppConstant.playStoreWebUrl;
+String get appShareLink => AppConstant.playStoreWebUrl;
 const String privacyPolicyUrl = AppConstant.privacyPolicyUrl;
 const String termsAndConditionsUrl = AppConstant.termsAndConditionsUrl;
 
 String shareTextWithLink([String? message]) {
   final base = (message == null || message.trim().isEmpty)
-      ? 'Track your blood sugar levels easily with $appName!'
+      ? AppStrings.shareText.trParams({'app': appName})
       : message.trim();
   return base.contains(appShareLink) ? base : '$base\n\n$appShareLink';
 }

@@ -8,9 +8,14 @@ import '../../controllers/target_range/target_range_controller.dart';
 import '../../controllers/tracker/tracker_controller.dart';
 import '../../data/models/blood_sugar_record_model.dart';
 import '../../data/models/target_range_model.dart';
+import '../../services/ad_service/ad_label_key.dart';
+import '../../services/ad_service/dynamic_ad_widget.dart';
 import '../../services/analytics/analytics_screen.dart';
 import '../../services/analytics/screen_analytics_mixin.dart';
+import '../../services/log_event_manager.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_theme.dart';
+import '../../utils/app_sheet.dart';
 import '../../utils/common_appbar.dart';
 import '../../utils/common_button.dart';
 import '../../utils/common_switch.dart';
@@ -31,55 +36,29 @@ class _EditTargetRangeScreenState extends State<EditTargetRangeScreen>
   String get analyticsScreenName => AnalyticsScreen.editTargetRange;
 
   void _showInfoDialog() {
-    Get.dialog(
-      AlertDialog(
-        backgroundColor: AppColors.cardSurface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        content: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const CircleAvatar(
-              radius: 22,
-              backgroundColor: AppColors.tealCard,
-              child: Icon(
-                Icons.medical_information_rounded,
-                color: AppColors.whiteText,
-              ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Text(
-                AppStrings.targetRangeInfo.tr,
-                style: TextStyle(
-                  color: AppColors.whiteText,
-                  fontSize: FontSizes.text14,
-                  height: 1.45,
-                ),
-              ),
-            ),
-          ],
+    LogEventManager.logClick(analyticsScreenName, 'info');
+    Get.generalDialog<void>(
+      barrierDismissible: true,
+      barrierLabel: AppStrings.close.tr,
+      barrierColor: Colors.black54,
+      transitionDuration: const Duration(milliseconds: 220),
+      pageBuilder: (_, _, _) => const _RangeInfoBox(),
+      transitionBuilder: (_, animation, _, child) => FadeTransition(
+        opacity: animation,
+        child: SlideTransition(
+          position: Tween(begin: const Offset(0, -0.05), end: Offset.zero)
+              .animate(animation),
+          child: child,
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Get.back(),
-            child: Text(
-              AppStrings.gotIt.tr,
-              style: const TextStyle(
-                color: AppColors.accentMint,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }
 
   Future<void> _showEditRangeDialog(TargetRangeModel model, String unit) async {
-    await showModalBottomSheet(
+    LogEventManager.logClick(analyticsScreenName, 'edit');
+    LogEventManager.logSheetShow('range_sheet');
+    await showAppSheet(
       context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
       builder: (ctx) => _EditRangeSheet(
         model: model,
         unit: unit,
@@ -91,6 +70,23 @@ class _EditTargetRangeScreenState extends State<EditTargetRangeScreen>
             preDiabetesMaxMgDl: pre,
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildCondition(SugarCondition cond, String unit) {
+    final model =
+        rangeController.ranges[cond] ?? TargetRangeModel.defaults()[cond]!;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: _RangeConditionCard(
+        title: cond.labelKey.tr,
+        model: model,
+        unit: unit,
+        showToggle: true,
+        expanded: model.enabled,
+        onEdit: () => _showEditRangeDialog(model, unit),
+        onToggle: (val) => rangeController.toggleCondition(cond, val),
       ),
     );
   }
@@ -111,66 +107,141 @@ class _EditTargetRangeScreenState extends State<EditTargetRangeScreen>
         appBar: CommonAppBar(
           title: AppStrings.editTargetRange.tr,
           subtitle: AppStrings.unitLabel.trParams({'unit': unit}),
-          onBack: () {
-            logBackClick();
-            Get.back();
-          },
+          onBack: goBack,
+          backAdKey: backAdKey,
           actions: [
             IconButton(
               onPressed: _showInfoDialog,
-              icon: const Icon(
+              icon: Icon(
                 Icons.help_outline_rounded,
-                color: AppColors.whiteText,
+                color: AppColors.primaryText,
               ),
             ),
           ],
         ),
-        body: ListView(
+        // Not a ListView: that would load the ad again after scrolling.
+        body: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-          children: [
-            // Default card
-            _RangeConditionCard(
-              title: AppStrings.condDefault.tr,
-              subtitle: AppStrings.forUnspecified.tr,
-              model: defaultRange,
-              unit: unit,
-              showToggle: false,
-              expanded: true,
-              onEdit: () => _showEditRangeDialog(defaultRange, unit),
-              onToggle: (_) {},
-            ),
-            const SizedBox(height: 18),
-            Padding(
-              padding: const EdgeInsets.only(left: 4, bottom: 10),
-              child: Text(
-                AppStrings.specified.tr,
-                style: TextStyle(
-                  color: AppColors.secondaryText,
-                  fontSize: FontSizes.text13,
-                  fontWeight: FontWeight.w600,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const DynamicAdWidget(
+                adLabel: ADLabelKey.targetRangeBottomAd,
+                position: AdPosition.top,
+                padding: EdgeInsets.only(bottom: 14),
+              ),
+              // Default card
+              _RangeConditionCard(
+                title: AppStrings.condDefault.tr,
+                subtitle: AppStrings.forUnspecified.tr,
+                model: defaultRange,
+                unit: unit,
+                showToggle: false,
+                expanded: true,
+                onEdit: () => _showEditRangeDialog(defaultRange, unit),
+                onToggle: (_) {},
+              ),
+              const SizedBox(height: 18),
+              Padding(
+                padding: const EdgeInsets.only(left: 4, bottom: 10),
+                child: Text(
+                  AppStrings.specified.tr,
+                  style: TextStyle(
+                    color: AppColors.secondaryText,
+                    fontSize: FontSizes.text13,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
-            ),
-            ...specifiedConditions.map((cond) {
-              final model = rangeController.ranges[cond] ??
-                  TargetRangeModel.defaults()[cond]!;
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: _RangeConditionCard(
-                  title: cond.labelKey.tr,
-                  model: model,
-                  unit: unit,
-                  showToggle: true,
-                  expanded: model.enabled,
-                  onEdit: () => _showEditRangeDialog(model, unit),
-                  onToggle: (val) => rangeController.toggleCondition(cond, val),
-                ),
-              );
-            }),
-          ],
+              for (final cond in specifiedConditions) ...[
+                _buildCondition(cond, unit),
+                if (cond == SugarCondition.beforeMeal)
+                  const DynamicAdWidget(
+                    adLabel: ADLabelKey.targetRangeBottomAd,
+                    position: AdPosition.middle,
+                    padding: EdgeInsets.only(bottom: 12),
+                  ),
+              ],
+              const DynamicAdWidget(
+                adLabel: ADLabelKey.targetRangeBottomAd,
+                position: AdPosition.bottom,
+              ),
+            ],
+          ),
         ),
       );
     });
+  }
+}
+
+/// Help of the "?" button, right below the app bar and as wide as the cards.
+class _RangeInfoBox extends StatelessWidget {
+  const _RangeInfoBox();
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.topCenter,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, kToolbarHeight + 12, 16, 16),
+        child: Material(
+          color: AppColors.cardSurface,
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 12, 8, 2),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CircleAvatar(
+                        radius: 17,
+                        backgroundColor: AppColors.accentFill,
+                        child: Icon(
+                          Icons.medical_information_rounded,
+                          color: AppColors.onAccent,
+                          size: 18,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          AppStrings.targetRangeInfo.tr,
+                          style: TextStyle(
+                            color: AppColors.primaryText,
+                            fontSize: FontSizes.text13,
+                            height: 1.4,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                    ],
+                  ),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      style: TextButton.styleFrom(
+                        visualDensity: VisualDensity.compact,
+                      ),
+                      child: Text(
+                        AppStrings.gotIt.tr,
+                        style: TextStyle(
+                          color: AppColors.accent,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
@@ -199,10 +270,7 @@ class _RangeConditionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      decoration: BoxDecoration(
-        color: AppColors.cardSurface,
-        borderRadius: BorderRadius.circular(14),
-      ),
+      decoration: AppTheme.card(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -216,14 +284,14 @@ class _RangeConditionCard extends StatelessWidget {
                       Text(
                         title,
                         style: TextStyle(
-                          color: AppColors.whiteText,
+                          color: AppColors.primaryText,
                           fontSize: FontSizes.text16,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                       if (expanded) ...[
                         const SizedBox(width: 6),
-                        const Icon(
+                        Icon(
                           Icons.edit_rounded,
                           size: 15,
                           color: AppColors.secondaryText,
@@ -314,8 +382,10 @@ class _RangeRow extends StatelessWidget {
         ),
         Text(
           value,
+          // Keeps "< 72" from turning into "72 >" in Arabic.
+          textDirection: TextDirection.ltr,
           style: TextStyle(
-            color: AppColors.whiteText,
+            color: AppColors.primaryText,
             fontSize: FontSizes.text13,
             fontWeight: FontWeight.w600,
           ),
@@ -379,142 +449,137 @@ class _EditRangeSheetState extends State<_EditRangeSheet> {
     final normalText = _normalCtrl.text.trim();
     final preText = _preCtrl.text.trim();
 
-    return Padding(
-      padding: EdgeInsets.only(
-        left: 16,
-        right: 16,
-        bottom: MediaQuery.viewInsetsOf(context).bottom + 14,
-      ),
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
-        decoration: BoxDecoration(
-          color: AppColors.cardSurfaceElevated,
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        widget.model.condition.labelKey.tr,
-                        style: TextStyle(
-                          color: AppColors.whiteText,
-                          fontSize: FontSizes.text19,
-                          fontWeight: FontWeight.w800,
-                        ),
+    return AppSheet(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.model.condition.labelKey.tr,
+                      style: TextStyle(
+                        color: AppColors.primaryText,
+                        fontSize: FontSizes.text19,
+                        fontWeight: FontWeight.w800,
                       ),
-                      const SizedBox(height: 2),
-                      Text(
-                        AppStrings.unitLabel.trParams({'unit': widget.unit}),
-                        style: TextStyle(
-                          color: AppColors.secondaryText,
-                          fontSize: FontSizes.text12,
-                        ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      AppStrings.unitLabel.trParams({'unit': widget.unit}),
+                      style: TextStyle(
+                        color: AppColors.secondaryText,
+                        fontSize: FontSizes.text12,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                GestureDetector(
-                  onTap: () => Navigator.of(context).pop(),
-                  child: Container(
-                    width: 28,
-                    height: 28,
-                    decoration: BoxDecoration(
-                      color: AppColors.secondaryText.withValues(alpha: 0.72),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.close_rounded,
-                      color: AppColors.cardSurfaceElevated,
-                      size: 18,
-                    ),
+              ),
+              GestureDetector(
+                onTap: () {
+                  LogEventManager.logClick('range_sheet', 'close');
+                  Navigator.of(context).pop();
+                },
+                child: Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    color: AppColors.secondaryText.withValues(alpha: 0.72),
+                    shape: BoxShape.circle,
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 18),
-            _EditRangeRow(
-              color: AppColors.statusLow,
-              label: AppStrings.statusLow.tr,
-              prefix: '<',
-              trailingWidget: _RangePillInput(
-                controller: _lowCtrl,
-                onChanged: (_) => setState(() {}),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _EditRangeRow(
-              color: AppColors.statusNormal,
-              label: AppStrings.statusNormal.tr,
-              prefix: '$lowText   ~',
-              trailingWidget: _RangePillInput(
-                controller: _normalCtrl,
-                onChanged: (_) => setState(() {}),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _EditRangeRow(
-              color: AppColors.statusPreDiabetes,
-              label: AppStrings.statusPreDiabetes.tr,
-              prefix: '$normalText   ~',
-              trailingWidget: SizedBox(
-                width: 66,
-                child: Center(
-                  child: Text(
-                    preText,
-                    style: TextStyle(
-                      color: AppColors.whiteText,
-                      fontSize: FontSizes.text15,
-                      fontWeight: FontWeight.w700,
-                    ),
+                  child: Icon(
+                    Icons.close_rounded,
+                    color: AppColors.cardSurfaceElevated,
+                    size: 18,
                   ),
                 ),
               ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          _EditRangeRow(
+            color: AppColors.statusLow,
+            label: AppStrings.statusLow.tr,
+            prefix: '<',
+            trailingWidget: _RangePillInput(
+              controller: _lowCtrl,
+              onChanged: (_) => setState(() {}),
             ),
-            const SizedBox(height: 12),
-            _EditRangeRow(
-              color: AppColors.statusDiabetes,
-              label: AppStrings.statusDiabetes.tr,
-              prefix: '≥',
-              trailingWidget: _RangePillInput(
-                controller: _preCtrl,
-                onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 12),
+          _EditRangeRow(
+            color: AppColors.statusNormal,
+            label: AppStrings.statusNormal.tr,
+            prefix: '$lowText   ~',
+            trailingWidget: _RangePillInput(
+              controller: _normalCtrl,
+              onChanged: (_) => setState(() {}),
+            ),
+          ),
+          const SizedBox(height: 12),
+          _EditRangeRow(
+            color: AppColors.statusPreDiabetes,
+            label: AppStrings.statusPreDiabetes.tr,
+            prefix: '$normalText   ~',
+            trailingWidget: SizedBox(
+              width: 66,
+              child: Center(
+                child: Text(
+                  preText,
+                  style: TextStyle(
+                    color: AppColors.primaryText,
+                    fontSize: FontSizes.text15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ),
             ),
-            const SizedBox(height: 22),
-            CommonButton(
-              text: AppStrings.save.tr,
-              backgroundColor: AppColors.accentMint,
-              height: 50,
-              borderRadius: 14,
-              onTap: () async {
-                final low = _toMgDl(
-                  double.tryParse(_lowCtrl.text) ??
-                      _toUnit(widget.model.lowMaxMgDl),
-                );
-                final normal = _toMgDl(
-                  double.tryParse(_normalCtrl.text) ??
-                      _toUnit(widget.model.normalMaxMgDl),
-                );
-                final pre = _toMgDl(
-                  double.tryParse(_preCtrl.text) ??
-                      _toUnit(widget.model.preDiabetesMaxMgDl),
-                );
-                if (low < normal && normal < pre) {
-                  await widget.onSave(low, normal, pre);
-                }
-                if (context.mounted) Navigator.of(context).pop();
-              },
+          ),
+          const SizedBox(height: 12),
+          _EditRangeRow(
+            color: AppColors.statusDiabetes,
+            label: AppStrings.statusDiabetes.tr,
+            prefix: '≥',
+            trailingWidget: _RangePillInput(
+              controller: _preCtrl,
+              onChanged: (_) => setState(() {}),
             ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 22),
+          CommonButton(
+            text: AppStrings.save.tr,
+            backgroundColor: AppColors.accentFill,
+            height: 50,
+            borderRadius: 14,
+            onTap: () async {
+              final low = _toMgDl(
+                double.tryParse(_lowCtrl.text) ??
+                    _toUnit(widget.model.lowMaxMgDl),
+              );
+              final normal = _toMgDl(
+                double.tryParse(_normalCtrl.text) ??
+                    _toUnit(widget.model.normalMaxMgDl),
+              );
+              final pre = _toMgDl(
+                double.tryParse(_preCtrl.text) ??
+                    _toUnit(widget.model.preDiabetesMaxMgDl),
+              );
+              final valid = low < normal && normal < pre;
+              LogEventManager.logClick('range_sheet', 'save', {
+                'valid': valid,
+              });
+              if (valid) {
+                await widget.onSave(low, normal, pre);
+              }
+              if (context.mounted) Navigator.of(context).pop();
+            },
+          ),
+        ],
       ),
     );
   }
@@ -550,22 +615,29 @@ class _EditRangeRow extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              color: AppColors.whiteText,
+              color: AppColors.primaryText,
               fontSize: FontSizes.text15,
               fontWeight: FontWeight.w500,
             ),
           ),
         ),
-        Text(
-          prefix,
-          style: TextStyle(
-            color: AppColors.whiteText,
-            fontSize: FontSizes.text15,
-            fontWeight: FontWeight.w700,
-          ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          textDirection: TextDirection.ltr,
+          children: [
+            Text(
+              prefix,
+              textDirection: TextDirection.ltr,
+              style: TextStyle(
+                color: AppColors.primaryText,
+                fontSize: FontSizes.text15,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(width: 12),
+            trailingWidget,
+          ],
         ),
-        const SizedBox(width: 12),
-        trailingWidget,
       ],
     );
   }
@@ -596,7 +668,7 @@ class _RangePillInput extends StatelessWidget {
         textAlign: TextAlign.center,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         style: TextStyle(
-          color: AppColors.whiteText,
+          color: AppColors.primaryText,
           fontSize: FontSizes.text15,
           fontWeight: FontWeight.w800,
         ),

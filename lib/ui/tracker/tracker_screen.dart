@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart' hide TextDirection;
 
 import '../../constant/app_strings.dart';
 import '../../constant/font_sizes.dart';
@@ -9,10 +8,15 @@ import '../../data/models/blood_sugar_record_model.dart';
 import '../../routes/app_routes.dart';
 import '../../services/ad_service/ad_label_key.dart';
 import '../../services/ad_service/ad_services.dart';
+import '../../services/ad_service/dynamic_ad_widget.dart';
 import '../../services/log_event_manager.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_theme.dart';
+import '../../utils/app_sheet.dart';
 import '../../utils/common_button.dart';
 import '../record/condition_picker_sheet.dart';
+import '../../utils/app_date.dart';
+import '../record/notes_tag_sheet.dart';
 
 class TrackerScreen extends StatefulWidget {
   const TrackerScreen({super.key});
@@ -39,8 +43,8 @@ class _TrackerScreenState extends State<TrackerScreen> {
               onComplete: () => Get.toNamed(AppRoutes.addEditRecord),
             );
           },
-          backgroundColor: AppColors.accentMint,
-          foregroundColor: AppColors.whiteText,
+          backgroundColor: AppColors.accentFill,
+          foregroundColor: AppColors.onAccent,
           elevation: 6,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
@@ -77,7 +81,7 @@ class _TrackerScreenState extends State<TrackerScreen> {
                   Text(
                     AppStrings.bloodSugar.tr,
                     style: TextStyle(
-                      color: AppColors.whiteText,
+                      color: AppColors.primaryText,
                       fontSize: FontSizes.text22,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 0.4,
@@ -95,7 +99,7 @@ class _TrackerScreenState extends State<TrackerScreen> {
                       child: Text(
                         AppStrings.history.tr,
                         style: TextStyle(
-                          color: AppColors.whiteText,
+                          color: AppColors.primaryText,
                           fontSize: FontSizes.text15,
                           fontWeight: FontWeight.w500,
                         ),
@@ -107,345 +111,362 @@ class _TrackerScreenState extends State<TrackerScreen> {
 
             // Body
             Expanded(
-              child: !hasRecords
-                  ? _EmptyTrackerState(
-                      onAdd: () {
-                        LogEventManager.logTrackerAddClick();
-                        Get.toNamed(AppRoutes.addEditRecord);
-                      },
-                    )
-                  : Column(
+              child: Column(
+                children: [
+                  Expanded(
+                    child: ListView(
+                      padding: EdgeInsets.zero,
                       children: [
-                        Expanded(
-                          child: ListView(
-                            padding: EdgeInsets.zero,
+                        const DynamicAdWidget(
+                          adLabel: ADLabelKey.trackerMiddleAd,
+                          position: AdPosition.top,
+                          padding: EdgeInsets.fromLTRB(16, 0, 16, 12),
+                        ),
+                        // Filter pill + Today button above the graph
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 18),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              // Filter pill + Today button above the graph
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 18,
-                                ),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    GestureDetector(
-                                      onTap: () => showConditionPickerSheet(
-                                        context: context,
-                                        selected: filter,
-                                        includeAll: true,
-                                        onSelect: controller.setFilter,
-                                      ),
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 12,
-                                          vertical: 6,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.cardSurface,
-                                          borderRadius: BorderRadius.circular(
-                                            20,
-                                          ),
-                                        ),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            const Icon(
-                                              Icons.filter_alt_outlined,
-                                              color: AppColors.secondaryText,
-                                              size: 16,
-                                            ),
-                                            const SizedBox(width: 6),
-                                            Text(
-                                              filter == null
-                                                  ? AppStrings.allConditions.tr
-                                                  : filter.labelKey.tr,
-                                              style: TextStyle(
-                                                color: AppColors.whiteText,
-                                                fontSize: FontSizes.text13,
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                    GestureDetector(
-                                      onTap: () => _chartKey.currentState
-                                          ?.scrollToToday(),
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 12,
-                                          vertical: 6,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.cardSurface,
-                                          borderRadius: BorderRadius.circular(
-                                            20,
-                                          ),
-                                          border: Border.all(
-                                            color: AppColors.accentMint
-                                                .withValues(alpha: 0.45),
-                                            width: 1,
-                                          ),
-                                        ),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            const Icon(
-                                              Icons.today_rounded,
-                                              color: AppColors.accentMint,
-                                              size: 14,
-                                            ),
-                                            const SizedBox(width: 5),
-                                            Text(
-                                              'Today',
-                                              style: TextStyle(
-                                                color: AppColors.accentMint,
-                                                fontSize: FontSizes.text12,
-                                                fontWeight: FontWeight.w700,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-
-                              // Recent & Average (selectable 3–7 days) themed stat cards
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                ),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: _StatCard(
-                                        label: AppStrings.recent.tr,
-                                        value: latest != null
-                                            ? latest.formattedValue(unit)
-                                            : '--',
-                                        unit: unit,
-                                        accentColor:
-                                            latestStatus?.color ??
-                                            AppColors.accentMint,
-                                        trailing: latestStatus != null
-                                            ? Container(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                      horizontal: 7,
-                                                      vertical: 2.5,
-                                                    ),
-                                                decoration: BoxDecoration(
-                                                  color: latestStatus.color
-                                                      .withValues(alpha: 0.18),
-                                                  borderRadius:
-                                                      BorderRadius.circular(8),
-                                                ),
-                                                child: Text(
-                                                  latestStatus.labelKey.tr,
-                                                  style: TextStyle(
-                                                    color: latestStatus.color,
-                                                    fontSize: 10,
-                                                    fontWeight: FontWeight.w700,
-                                                  ),
-                                                ),
-                                              )
-                                            : null,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 10),
-                                    Expanded(
-                                      child: _StatCard(
-                                        label: 'Average',
-                                        value: avg != null
-                                            ? controller.formatValueFromMgDl(
-                                                avg,
-                                              )
-                                            : '--',
-                                        unit: unit,
-                                        accentColor:
-                                            avgStatus?.color ??
-                                            AppColors.accentMint,
-                                        onTap: () => _showAverageDaysSheet(
-                                          context: context,
-                                          selectedDays: avgDays,
-                                          onSelect: controller.setAverageDays,
-                                        ),
-                                        trailing: Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 7,
-                                            vertical: 2.5,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: AppColors.accentMint
-                                                .withValues(alpha: 0.16),
-                                            borderRadius: BorderRadius.circular(
-                                              8,
-                                            ),
-                                          ),
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Text(
-                                                '${avgDays}D',
-                                                style: const TextStyle(
-                                                  color: AppColors.accentMint,
-                                                  fontSize: 10.5,
-                                                  fontWeight: FontWeight.w800,
-                                                ),
-                                              ),
-                                              const Icon(
-                                                Icons
-                                                    .keyboard_arrow_down_rounded,
-                                                color: AppColors.accentMint,
-                                                size: 13,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 14),
-
-                              // Interactive scrollable curved gradient chart
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                ),
-                                child: _BloodSugarChart(
-                                  key: _chartKey,
-                                  records: filtered.reversed.toList(),
-                                  unit: unit,
-                                  controller: controller,
-                                ),
-                              ),
-                              const SizedBox(height: 18),
-
-                              // Section header below graph: Records (left) | View all (right)
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 18,
-                                ),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      'Records',
-                                      style: TextStyle(
-                                        color: AppColors.whiteText,
-                                        fontSize: FontSizes.text17,
-                                        fontWeight: FontWeight.w800,
-                                      ),
-                                    ),
-                                    GestureDetector(
-                                      behavior: HitTestBehavior.opaque,
-                                      onTap: () {
-                                        LogEventManager.logTrackerHistoryClick();
-                                        ADService.showInterstitial(
-                                          ADLabelKey.trackerHistoryTap,
-                                          onComplete: () =>
-                                              Get.toNamed(AppRoutes.history),
-                                        );
-                                      },
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                          vertical: 4,
-                                          horizontal: 2,
-                                        ),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Text(
-                                              'View all',
-                                              style: TextStyle(
-                                                color: AppColors.accentMint,
-                                                fontSize: FontSizes.text13,
-                                                fontWeight: FontWeight.w700,
-                                              ),
-                                            ),
-                                            const SizedBox(width: 2),
-                                            const Icon(
-                                              Icons.chevron_right_rounded,
-                                              color: AppColors.accentMint,
-                                              size: 18,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-
-                              // Recent records list
-                              if (filtered.isEmpty)
-                                Padding(
+                              GestureDetector(
+                                onTap: () {
+                                  LogEventManager.logClick(
+                                    'tracker',
+                                    'condition',
+                                  );
+                                  showConditionPickerSheet(
+                                    context: context,
+                                    selected: filter,
+                                    includeAll: true,
+                                    onSelect: controller.setFilter,
+                                  );
+                                },
+                                child: Container(
                                   padding: const EdgeInsets.symmetric(
-                                    vertical: 40,
+                                    horizontal: 12,
+                                    vertical: 6,
                                   ),
-                                  child: Column(
+                                  decoration: AppTheme.card(20),
+                                  child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Icon(
-                                        Icons.receipt_long_outlined,
-                                        color: AppColors.secondaryText
-                                            .withValues(alpha: 0.55),
-                                        size: 38,
+                                        Icons.filter_alt_outlined,
+                                        color: AppColors.secondaryText,
+                                        size: 16,
                                       ),
-                                      const SizedBox(height: 10),
+                                      const SizedBox(width: 6),
                                       Text(
-                                        AppStrings.noRecordsFound.tr,
+                                        filter == null
+                                            ? AppStrings.allConditions.tr
+                                            : filter.labelKey.tr,
                                         style: TextStyle(
-                                          color: AppColors.secondaryText,
-                                          fontSize: FontSizes.text15,
+                                          color: AppColors.primaryText,
+                                          fontSize: FontSizes.text13,
                                           fontWeight: FontWeight.w500,
                                         ),
                                       ),
                                     ],
                                   ),
-                                )
-                              else
-                                ListView.separated(
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  padding: const EdgeInsets.fromLTRB(
-                                    16,
-                                    4,
-                                    16,
-                                    92,
-                                  ),
-                                  itemCount: filtered.length > 5
-                                      ? 5
-                                      : filtered.length,
-                                  separatorBuilder: (_, _) =>
-                                      const SizedBox(height: 10),
-                                  itemBuilder: (context, index) {
-                                    final record = filtered[index];
-                                    return RecordListCard(
-                                      record: record,
-                                      unit: unit,
-                                      status: controller.statusOf(record),
-                                      onEdit: () => Get.toNamed(
-                                        AppRoutes.addEditRecord,
-                                        arguments: record,
-                                      ),
-                                    );
-                                  },
                                 ),
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  LogEventManager.logClick('tracker', 'today');
+                                  _chartKey.currentState?.scrollToToday();
+                                },
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 6,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.cardSurface,
+                                    borderRadius: BorderRadius.circular(20),
+                                    border: Border.all(
+                                      color: AppColors.accent.withValues(
+                                        alpha: 0.45,
+                                      ),
+                                      width: 1,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.today_rounded,
+                                        color: AppColors.accent,
+                                        size: 14,
+                                      ),
+                                      const SizedBox(width: 5),
+                                      Text(
+                                        AppStrings.today.tr,
+                                        style: TextStyle(
+                                          color: AppColors.accent,
+                                          fontSize: FontSizes.text12,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ],
                           ),
                         ),
+                        const SizedBox(height: 16),
+
+                        // Recent & Average (selectable 3–7 days) themed stat cards
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: _StatCard(
+                                  label: AppStrings.recent.tr,
+                                  value: latest != null
+                                      ? latest.formattedValue(unit)
+                                      : '--',
+                                  unit: unit,
+                                  accentColor:
+                                      latestStatus?.color ?? AppColors.accent,
+                                  trailing: latestStatus != null
+                                      ? Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 7,
+                                            vertical: 2.5,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: latestStatus.color
+                                                .withValues(alpha: 0.18),
+                                            borderRadius: BorderRadius.circular(
+                                              8,
+                                            ),
+                                          ),
+                                          child: Text(
+                                            latestStatus.labelKey.tr,
+                                            style: TextStyle(
+                                              color: latestStatus.color,
+                                              fontSize: 10,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        )
+                                      : null,
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: _StatCard(
+                                  label: AppStrings.average.tr,
+                                  value: avg != null
+                                      ? controller.formatValueFromMgDl(avg)
+                                      : '--',
+                                  unit: unit,
+                                  accentColor:
+                                      avgStatus?.color ?? AppColors.accent,
+                                  onTap: () {
+                                    LogEventManager.logClick(
+                                      'tracker',
+                                      'average',
+                                    );
+                                    _showAverageDaysSheet(
+                                      context: context,
+                                      selectedDays: avgDays,
+                                      onSelect: controller.setAverageDays,
+                                    );
+                                  },
+                                  trailing: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 7,
+                                      vertical: 2.5,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.accent.withValues(
+                                        alpha: 0.16,
+                                      ),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          AppStrings.daysShort
+                                              .trParams({'count': '$avgDays'}),
+                                          style: TextStyle(
+                                            color: AppColors.accent,
+                                            fontSize: 10.5,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
+                                        Icon(
+                                          Icons.keyboard_arrow_down_rounded,
+                                          color: AppColors.accent,
+                                          size: 13,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+
+                        // Interactive scrollable curved gradient chart
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          // Time runs from left to right in Arabic too.
+                          child: Directionality(
+                            textDirection: TextDirection.ltr,
+                            child: _BloodSugarChart(
+                              key: _chartKey,
+                              records: filtered.reversed.toList(),
+                              unit: unit,
+                              controller: controller,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 18),
+                        const DynamicAdWidget(
+                          adLabel: ADLabelKey.trackerMiddleAd,
+                          position: AdPosition.middle,
+                          padding: EdgeInsets.fromLTRB(16, 0, 16, 14),
+                        ),
+
+                        // Section header below graph: Records (left) | View all (right)
+                        if (hasRecords)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 18),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  AppStrings.records.tr,
+                                  style: TextStyle(
+                                    color: AppColors.primaryText,
+                                    fontSize: FontSizes.text17,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                                GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: () {
+                                    LogEventManager.logTrackerHistoryClick();
+                                    ADService.showInterstitial(
+                                      ADLabelKey.trackerHistoryTap,
+                                      onComplete: () =>
+                                          Get.toNamed(AppRoutes.history),
+                                    );
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 4,
+                                      horizontal: 2,
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          AppStrings.viewAll.tr,
+                                          style: TextStyle(
+                                            color: AppColors.accent,
+                                            fontSize: FontSizes.text13,
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 2),
+                                        Icon(
+                                          Icons.chevron_right_rounded,
+                                          color: AppColors.accent,
+                                          size: 18,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        const SizedBox(height: 8),
+
+                        // Recent records list
+                        if (!hasRecords)
+                          _EmptyTrackerFooter(
+                            onAdd: () {
+                              LogEventManager.logTrackerAddClick();
+                              ADService.showInterstitial(
+                                ADLabelKey.trackerAddTap,
+                                onComplete: () =>
+                                    Get.toNamed(AppRoutes.addEditRecord),
+                              );
+                            },
+                          )
+                        else if (filtered.isEmpty)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 40),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.receipt_long_outlined,
+                                  color: AppColors.secondaryText.withValues(
+                                    alpha: 0.55,
+                                  ),
+                                  size: 38,
+                                ),
+                                const SizedBox(height: 10),
+                                Text(
+                                  AppStrings.noRecordsFound.tr,
+                                  style: TextStyle(
+                                    color: AppColors.secondaryText,
+                                    fontSize: FontSizes.text15,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                        else
+                          ListView.separated(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            padding: const EdgeInsets.fromLTRB(16, 4, 16, 92),
+                            itemCount: filtered.length > 5
+                                ? 5
+                                : filtered.length,
+                            separatorBuilder: (_, _) =>
+                                const SizedBox(height: 10),
+                            itemBuilder: (context, index) {
+                              final record = filtered[index];
+                              return RecordListCard(
+                                record: record,
+                                unit: unit,
+                                status: controller.statusOf(record),
+                                onEdit: () {
+                                  LogEventManager.logClick(
+                                    'tracker',
+                                    'record_edit',
+                                  );
+                                  Get.toNamed(
+                                    AppRoutes.addEditRecord,
+                                    arguments: record,
+                                  );
+                                },
+                              );
+                            },
+                          ),
                       ],
                     ),
+                  ),
+                  const DynamicAdWidget(
+                    adLabel: ADLabelKey.trackerMiddleAd,
+                    position: AdPosition.bottom,
+                    padding: EdgeInsets.fromLTRB(16, 6, 16, 8),
+                  ),
+                ],
+              ),
             ),
           ],
         );
@@ -454,393 +475,58 @@ class _TrackerScreenState extends State<TrackerScreen> {
   }
 }
 
-class _EmptyTrackerState extends StatelessWidget {
-  const _EmptyTrackerState({required this.onAdd});
+/// Shown under the empty graph until the first record is added.
+class _EmptyTrackerFooter extends StatelessWidget {
+  const _EmptyTrackerFooter({required this.onAdd});
   final VoidCallback onAdd;
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: (constraints.maxHeight - 36).clamp(0.0, double.infinity),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // Hero blood-sugar emblem with soft mint glow (tappable to add)
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: onAdd,
-                  child: SizedBox(
-                    width: 164,
-                    height: 164,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        // Outer radial ambient glow
-                        Container(
-                          width: 158,
-                          height: 158,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: RadialGradient(
-                              colors: [
-                                AppColors.accentMint.withValues(alpha: 0.20),
-                                AppColors.primary.withValues(alpha: 0.06),
-                                AppColors.transparent,
-                              ],
-                            ),
-                          ),
-                        ),
-                        // Subtle outer ring
-                        Container(
-                          width: 124,
-                          height: 124,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: AppColors.accentMint.withValues(
-                                alpha: 0.22,
-                              ),
-                              width: 1.2,
-                            ),
-                          ),
-                        ),
-                        // Main circular surface badge
-                        Container(
-                          width: 96,
-                          height: 96,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: AppColors.cardSurface,
-                            border: Border.all(
-                              color: AppColors.accentMint.withValues(
-                                alpha: 0.45,
-                              ),
-                              width: 1.5,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.deepSurface.withValues(
-                                  alpha: 0.55,
-                                ),
-                                blurRadius: 18,
-                                offset: const Offset(0, 8),
-                              ),
-                            ],
-                          ),
-                          child: const Icon(
-                            Icons.water_drop_rounded,
-                            color: AppColors.accentMint,
-                            size: 46,
-                          ),
-                        ),
-                        // Small floating "+" badge
-                        Positioned(
-                          right: 26,
-                          bottom: 26,
-                          child: Container(
-                            width: 32,
-                            height: 32,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: AppColors.accentMint,
-                              border: Border.all(
-                                color: AppColors.appBackground,
-                                width: 3,
-                              ),
-                            ),
-                            child: const Icon(
-                              Icons.add_rounded,
-                              color: AppColors.whiteText,
-                              size: 18,
-                            ),
-                          ),
-                        ),
-                        // Decorative status dots around the ring
-                        Positioned(
-                          top: 24,
-                          left: 34,
-                          child: _StatusDot(
-                            color: AppColors.statusLow,
-                            size: 8,
-                          ),
-                        ),
-                        Positioned(
-                          top: 32,
-                          right: 28,
-                          child: _StatusDot(
-                            color: AppColors.statusNormal,
-                            size: 9,
-                          ),
-                        ),
-                        Positioned(
-                          bottom: 34,
-                          left: 24,
-                          child: _StatusDot(
-                            color: AppColors.statusPreDiabetes,
-                            size: 7,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                // Headline
-                Text(
-                  'No records yet',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: AppColors.whiteText,
-                    fontSize: FontSizes.text24,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.2,
-                  ),
-                ),
-                const SizedBox(height: 10),
-
-                // Supporting description
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Text(
-                    'Log your first blood sugar reading to track daily trends, averages, and health zones.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.secondaryText,
-                      fontSize: FontSizes.text14,
-                      fontWeight: FontWeight.w400,
-                      height: 1.5,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 26),
-
-                // Compact feature preview row
-                Container(
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: AppColors.cardSurface,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: AppColors.dividerColor.withValues(alpha: 0.45),
-                      width: 0.9,
-                    ),
-                  ),
-                  child: Column(
-                    children: [
-                      const Row(
-                        children: [
-                          Expanded(
-                            child: _EmptyFeatureTile(
-                              icon: Icons.show_chart_rounded,
-                              iconColor: AppColors.accentMint,
-                              title: 'Trends',
-                              subtitle: 'Daily chart',
-                            ),
-                          ),
-                          _VerticalDividerLine(),
-                          Expanded(
-                            child: _EmptyFeatureTile(
-                              icon: Icons.analytics_outlined,
-                              iconColor: AppColors.statusLow,
-                              title: 'Averages',
-                              subtitle: '3–7 day view',
-                            ),
-                          ),
-                          _VerticalDividerLine(),
-                          Expanded(
-                            child: _EmptyFeatureTile(
-                              icon: Icons.favorite_outline_rounded,
-                              iconColor: AppColors.statusNormal,
-                              title: 'Zones',
-                              subtitle: 'Auto status',
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 14),
-                      Container(
-                        height: 1,
-                        color: AppColors.dividerColor.withValues(alpha: 0.35),
-                      ),
-                      const SizedBox(height: 12),
-                      // Blood sugar zone legend strip
-                      Wrap(
-                        alignment: WrapAlignment.center,
-                        spacing: 14,
-                        runSpacing: 6,
-                        children: [
-                          _ZoneLegendChip(
-                            color: AppColors.statusLow,
-                            label: AppStrings.statusLow.tr,
-                          ),
-                          _ZoneLegendChip(
-                            color: AppColors.statusNormal,
-                            label: AppStrings.statusNormal.tr,
-                          ),
-                          _ZoneLegendChip(
-                            color: AppColors.statusPreDiabetes,
-                            label: AppStrings.statusPreDiabetes.tr,
-                          ),
-                          _ZoneLegendChip(
-                            color: AppColors.statusDiabetes,
-                            label: AppStrings.statusDiabetes.tr,
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 28),
-
-                // Primary CTA button
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.accentMint.withValues(alpha: 0.28),
-                        blurRadius: 16,
-                        offset: const Offset(0, 6),
-                      ),
-                    ],
-                  ),
-                  child: CommonButton(
-                    text: 'Add First Record',
-                    icon: Icons.add_rounded,
-                    backgroundColor: AppColors.accentMint,
-                    height: 54,
-                    borderRadius: 16,
-                    onTap: onAdd,
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                // Privacy reassurance footer
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(
-                      Icons.lock_outline_rounded,
-                      color: AppColors.mutedText,
-                      size: 14,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      'Stored privately on this device',
-                      style: TextStyle(
-                        color: AppColors.mutedText,
-                        fontSize: FontSizes.text12,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      child: Column(
+        children: [
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 14,
+            runSpacing: 6,
+            children: [
+              for (final status in BloodSugarStatus.values)
+                _ZoneLegendChip(color: status.color, label: status.labelKey.tr),
+            ],
           ),
-        );
-      },
-    );
-  }
-}
-
-class _StatusDot extends StatelessWidget {
-  const _StatusDot({required this.color, required this.size});
-
-  final Color color;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.85),
-        shape: BoxShape.circle,
-        boxShadow: [
-          BoxShadow(
-            color: color.withValues(alpha: 0.35),
-            blurRadius: 6,
+          const SizedBox(height: 26),
+          CommonButton(
+            text: AppStrings.addFirstRecord.tr,
+            icon: Icons.add_rounded,
+            height: 54,
+            borderRadius: 16,
+            onTap: onAdd,
+          ),
+          const SizedBox(height: 14),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.lock_outline_rounded,
+                color: AppColors.mutedText,
+                size: 14,
+              ),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  AppStrings.storedPrivately.tr,
+                  style: TextStyle(
+                    color: AppColors.mutedText,
+                    fontSize: FontSizes.text12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),
-    );
-  }
-}
-
-class _VerticalDividerLine extends StatelessWidget {
-  const _VerticalDividerLine();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 1,
-      height: 54,
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      color: AppColors.dividerColor.withValues(alpha: 0.35),
-    );
-  }
-}
-
-class _EmptyFeatureTile extends StatelessWidget {
-  const _EmptyFeatureTile({
-    required this.icon,
-    required this.iconColor,
-    required this.title,
-    required this.subtitle,
-  });
-
-  final IconData icon;
-  final Color iconColor;
-  final String title;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            color: iconColor.withValues(alpha: 0.14),
-            borderRadius: BorderRadius.circular(11),
-          ),
-          child: Icon(icon, color: iconColor, size: 19),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          title,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            color: AppColors.whiteText,
-            fontSize: FontSizes.text12,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          subtitle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: AppColors.mutedText,
-            fontSize: 10.5,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-      ],
     );
   }
 }
@@ -864,7 +550,7 @@ class _ZoneLegendChip extends StatelessWidget {
         const SizedBox(width: 5),
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.secondaryText,
             fontSize: 11,
             fontWeight: FontWeight.w500,
@@ -904,10 +590,7 @@ class _StatCard extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(14, 12, 12, 13),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: AppColors.dividerColor.withValues(alpha: 0.45),
-              width: 0.9,
-            ),
+            border: Border.all(color: AppColors.dividerColor),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -941,7 +624,7 @@ class _StatCard extends StatelessWidget {
                   Text(
                     value,
                     style: TextStyle(
-                      color: AppColors.whiteText,
+                      color: AppColors.primaryText,
                       fontSize: FontSizes.text26,
                       fontWeight: FontWeight.w800,
                       height: 1.0,
@@ -972,115 +655,114 @@ Future<void> _showAverageDaysSheet({
   required ValueChanged<int> onSelect,
 }) {
   const options = [3, 4, 5, 6, 7];
-  return showModalBottomSheet(
+  LogEventManager.logSheetShow('average_sheet');
+  return showAppSheet(
     context: context,
-    backgroundColor: Colors.transparent,
-    isScrollControlled: true,
     builder: (ctx) {
-      return SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
-            decoration: BoxDecoration(
-              color: AppColors.cardSurfaceElevated,
-              borderRadius: BorderRadius.circular(24),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+      return AppSheet(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Average Period',
-                      style: TextStyle(
-                        color: AppColors.whiteText,
-                        fontSize: FontSizes.text19,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () => Navigator.of(ctx).pop(),
-                      child: Container(
-                        width: 28,
-                        height: 28,
-                        decoration: BoxDecoration(
-                          color: AppColors.secondaryText.withValues(
-                            alpha: 0.72,
-                          ),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.close_rounded,
-                          color: AppColors.cardSurfaceElevated,
-                          size: 18,
-                        ),
-                      ),
-                    ),
-                  ],
+                Text(
+                  AppStrings.averagePeriod.tr,
+                  style: TextStyle(
+                    color: AppColors.primaryText,
+                    fontSize: FontSizes.text19,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
-                const SizedBox(height: 16),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: options.map((d) {
-                    final active = d == selectedDays;
-                    return Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4),
-                        child: GestureDetector(
-                          onTap: () {
-                            Navigator.of(ctx).pop();
-                            onSelect(d);
-                          },
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 160),
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                            decoration: BoxDecoration(
-                              color: active
-                                  ? AppColors.accentMint
-                                  : AppColors.cardSurface,
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(
-                                color: active
-                                    ? AppColors.accentMint
-                                    : AppColors.dividerColor.withValues(
-                                        alpha: 0.5,
-                                      ),
-                              ),
-                            ),
-                            child: Column(
-                              children: [
-                                Text(
-                                  '$d',
-                                  style: TextStyle(
-                                    color: AppColors.whiteText,
-                                    fontSize: FontSizes.text18,
-                                    fontWeight: FontWeight.w800,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  'days',
-                                  style: TextStyle(
-                                    color: active
-                                        ? AppColors.whiteText
-                                        : AppColors.secondaryText,
-                                    fontSize: FontSizes.text11,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
+                GestureDetector(
+                  onTap: () {
+                    LogEventManager.logClick('average_sheet', 'close');
+                    Navigator.of(ctx).pop();
+                  },
+                  child: Container(
+                    width: 28,
+                    height: 28,
+                    decoration: BoxDecoration(
+                      color: AppColors.secondaryText.withValues(
+                        alpha: 0.72,
                       ),
-                    );
-                  }).toList(),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.close_rounded,
+                      color: AppColors.cardSurfaceElevated,
+                      size: 18,
+                    ),
+                  ),
                 ),
               ],
             ),
-          ),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: options.map((d) {
+                final active = d == selectedDays;
+                return Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: GestureDetector(
+                      onTap: () {
+                        LogEventManager.logClick(
+                          'average_sheet',
+                          'select',
+                          {'days': d},
+                        );
+                        Navigator.of(ctx).pop();
+                        onSelect(d);
+                      },
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 160),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        decoration: BoxDecoration(
+                          color: active
+                              ? AppColors.accentFill
+                              : AppColors.cardSurface,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: active
+                                ? AppColors.accent
+                                : AppColors.dividerColor.withValues(
+                                    alpha: 0.5,
+                                  ),
+                          ),
+                        ),
+                        child: Column(
+                          children: [
+                            Text(
+                              '$d',
+                              style: TextStyle(
+                                color: active
+                                    ? AppColors.onAccent
+                                    : AppColors.primaryText,
+                                fontSize: FontSizes.text18,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              AppStrings.daysLabel.tr,
+                              style: TextStyle(
+                                color: active
+                                    ? AppColors.onAccent
+                                    : AppColors.secondaryText,
+                                fontSize: FontSizes.text11,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ],
         ),
       );
     },
@@ -1124,6 +806,10 @@ class _BloodSugarChartState extends State<_BloodSugarChart> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.records.length != widget.records.length) {
       _syncDefaultSelection();
+    }
+    // The first record can move the start date, so line up with today again.
+    if (oldWidget.records.isEmpty && widget.records.isNotEmpty) {
+      _hasInitialScrolled = false;
     }
   }
 
@@ -1180,7 +866,7 @@ class _BloodSugarChartState extends State<_BloodSugarChart> {
   }
 
   double _niceMaxY(List<double> values, bool isMmol) {
-    if (values.isEmpty) return isMmol ? 12.0 : 200.0;
+    if (values.isEmpty) return isMmol ? 12.0 : 180.0;
     final rawMax = values.reduce((a, b) => a > b ? a : b);
     if (isMmol) {
       if (rawMax <= 10) return 12.0;
@@ -1261,7 +947,7 @@ class _BloodSugarChartState extends State<_BloodSugarChart> {
                 final v = maxY - ((maxY - minY) * i / (tickCount - 1));
                 return Text(
                   v.toStringAsFixed(1),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.secondaryText,
                     fontSize: 10,
                   ),
@@ -1281,6 +967,7 @@ class _BloodSugarChartState extends State<_BloodSugarChart> {
                 behavior: HitTestBehavior.opaque,
                 onTapDown: (details) {
                   if (points.isEmpty) return;
+                  LogEventManager.logClick('tracker', 'chart');
                   final tap = details.localPosition;
                   int best = 0;
                   double bestDist = double.infinity;
@@ -1355,7 +1042,7 @@ class _ScrollableCurveChartPainter extends CustomPainter {
       ..strokeWidth = 0.7;
 
     // 1. Vertical day gridlines, day numbers & month label
-    final monthFmt = DateFormat('MMM yyyy');
+    final monthFmt = AppDate.monthYear;
     for (int i = 0; i < totalDays; i++) {
       final date = startDate.add(Duration(days: i));
       final x = (i + 0.5) * dayWidth;
@@ -1369,7 +1056,7 @@ class _ScrollableCurveChartPainter extends CustomPainter {
         Offset(x, plotBottom),
         isToday
             ? (Paint()
-                ..color = AppColors.accentMint.withValues(alpha: 0.32)
+                ..color = AppColors.accent.withValues(alpha: 0.32)
                 ..strokeWidth = 1.0)
             : gridPaint,
       );
@@ -1378,7 +1065,7 @@ class _ScrollableCurveChartPainter extends CustomPainter {
         final mp = TextPainter(
           text: TextSpan(
             text: monthFmt.format(date),
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.secondaryText,
               fontSize: 10,
               fontWeight: FontWeight.w500,
@@ -1393,7 +1080,7 @@ class _ScrollableCurveChartPainter extends CustomPainter {
         text: TextSpan(
           text: '${date.day}',
           style: TextStyle(
-            color: isToday ? AppColors.accentMint : AppColors.secondaryText,
+            color: isToday ? AppColors.accent : AppColors.secondaryText,
             fontSize: 10,
             fontWeight: isToday ? FontWeight.w800 : FontWeight.w400,
           ),
@@ -1403,7 +1090,15 @@ class _ScrollableCurveChartPainter extends CustomPainter {
       dp.paint(canvas, Offset(x - dp.width / 2, plotBottom + 7));
     }
 
-    if (points.isEmpty) return;
+    if (points.isEmpty) {
+      // Horizontal gridlines so the empty graph still reads as a graph.
+      const rows = 6;
+      for (int i = 0; i <= rows; i++) {
+        final y = topPad + (plotBottom - topPad) * i / rows;
+        canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
+      }
+      return;
+    }
 
     // 2. Build smooth cubic bezier curve path
     final linePath = Path()..moveTo(points.first.dx, points.first.dy);
@@ -1471,19 +1166,19 @@ class _ScrollableCurveChartPainter extends CustomPainter {
       canvas.drawCircle(
         pt,
         isSelected ? 4.5 : 3.6,
-        Paint()..color = AppColors.whiteText,
+        Paint()..color = AppColors.primaryText,
       );
     }
 
-    // 4. White floating speech-bubble tooltip above selected reading
+    // 4. Floating speech-bubble tooltip above selected reading
     if (selectedIndex >= 0 && selectedIndex < points.length) {
       final pt = points[selectedIndex];
       final label = values[selectedIndex].toStringAsFixed(1);
       final tp = TextPainter(
         text: TextSpan(
           text: label,
-          style: const TextStyle(
-            color: AppColors.darkText,
+          style: TextStyle(
+            color: AppColors.appBackground,
             fontSize: 12,
             fontWeight: FontWeight.w800,
           ),
@@ -1508,7 +1203,7 @@ class _ScrollableCurveChartPainter extends CustomPainter {
         Rect.fromLTWH(centerX - bubbleW / 2, bubbleTop, bubbleW, bubbleH),
         const Radius.circular(8),
       );
-      final bubblePaint = Paint()..color = AppColors.whiteText;
+      final bubblePaint = Paint()..color = AppColors.primaryText;
       canvas.drawRRect(rect, bubblePaint);
 
       // Small downward pointer triangle
@@ -1562,68 +1257,75 @@ class _RecordListCardState extends State<RecordListCard> {
     final status = widget.status;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-      decoration: BoxDecoration(
-        color: AppColors.cardSurface,
-        borderRadius: BorderRadius.circular(14),
-      ),
+      padding: const EdgeInsets.all(12),
+      decoration: AppTheme.card(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              SizedBox(
-                width: 68,
+              Container(
+                width: 78,
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                decoration: BoxDecoration(
+                  color: status.color.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      record.formattedValue(unit),
-                      style: TextStyle(
-                        color: AppColors.whiteText,
-                        fontSize: FontSizes.text19,
-                        fontWeight: FontWeight.w800,
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        record.formattedValue(unit),
+                        style: TextStyle(
+                          color: status.color,
+                          fontSize: FontSizes.text20,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ),
                     Text(
                       unit,
                       style: TextStyle(
-                        color: AppColors.secondaryText,
+                        color: AppColors.primaryText,
                         fontSize: FontSizes.text11,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],
                 ),
               ),
-              Container(
-                width: 3,
-                height: 36,
-                margin: const EdgeInsets.symmetric(horizontal: 10),
-                decoration: BoxDecoration(
-                  color: status.color,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${status.labelKey.tr} · ${record.condition.labelKey.tr}',
+                      record.condition.labelKey.tr,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: AppColors.whiteText,
-                        fontSize: FontSizes.text14,
-                        fontWeight: FontWeight.w600,
+                        color: AppColors.primaryText,
+                        fontSize: FontSizes.text16,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 2),
                     Text(
-                      DateFormat('MMM dd, HH:mm').format(record.dateTime),
+                      status.labelKey.tr,
+                      style: TextStyle(
+                        color: status.color,
+                        fontSize: FontSizes.text13,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      AppDate.dateTime(record.dateTime),
                       style: TextStyle(
                         color: AppColors.secondaryText,
                         fontSize: FontSizes.text12,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],
@@ -1631,9 +1333,13 @@ class _RecordListCardState extends State<RecordListCard> {
               ),
               IconButton(
                 onPressed: widget.onEdit,
-                icon: const Icon(
+                tooltip: AppStrings.edit.tr,
+                style: IconButton.styleFrom(
+                  backgroundColor: AppColors.accent.withValues(alpha: 0.12),
+                ),
+                icon: Icon(
                   Icons.edit_rounded,
-                  color: AppColors.secondaryText,
+                  color: AppColors.accent,
                   size: 19,
                 ),
               ),
@@ -1658,17 +1364,17 @@ class _RecordListCardState extends State<RecordListCard> {
                           vertical: 5,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.accentMint.withValues(alpha: 0.18),
+                          color: AppColors.accent.withValues(alpha: 0.18),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
-                            color: AppColors.accentMint.withValues(alpha: 0.55),
+                            color: AppColors.accent.withValues(alpha: 0.55),
                             width: 0.8,
                           ),
                         ),
                         child: Text(
-                          tag,
-                          style: const TextStyle(
-                            color: AppColors.accentMint,
+                          noteTagLabel(tag),
+                          style: TextStyle(
+                            color: AppColors.accent,
                             fontSize: 11.5,
                             fontWeight: FontWeight.w700,
                           ),
@@ -1708,19 +1414,19 @@ class _ExpandableRecordNote extends StatelessWidget {
     final textScaler = MediaQuery.textScalerOf(context);
     final defaultStyle = DefaultTextStyle.of(context).style;
     final noteStyle = defaultStyle.copyWith(
-      color: AppColors.whiteText,
+      color: AppColors.primaryText,
       fontSize: 12.5,
       fontWeight: FontWeight.w400,
       height: 1.4,
     );
     final linkStyle = defaultStyle.copyWith(
-      color: AppColors.accentMint,
+      color: AppColors.accent,
       fontSize: 12.5,
       fontWeight: FontWeight.w700,
       height: 1.4,
     );
-    const moreSuffix = ' More...';
-    const lessSuffix = ' Less';
+    final moreSuffix = ' ${AppStrings.showMore.tr}';
+    final lessSuffix = ' ${AppStrings.showLess.tr}';
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -1776,17 +1482,11 @@ class _ExpandableRecordNote extends StatelessWidget {
                       children: expanded
                           ? [
                               TextSpan(text: text, style: noteStyle),
-                              TextSpan(
-                                text: lessSuffix,
-                                style: linkStyle,
-                              ),
+                              TextSpan(text: lessSuffix, style: linkStyle),
                             ]
                           : [
                               TextSpan(text: truncated, style: noteStyle),
-                              TextSpan(
-                                text: moreSuffix,
-                                style: linkStyle,
-                              ),
+                              TextSpan(text: moreSuffix, style: linkStyle),
                             ],
                     ),
                     maxLines: expanded ? null : 2,

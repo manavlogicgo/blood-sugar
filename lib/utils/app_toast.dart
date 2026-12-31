@@ -10,7 +10,7 @@ class AppToast {
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
       backgroundColor: AppColors.cardSurfaceElevated,
-      textColor: AppColors.whiteText,
+      textColor: AppColors.primaryText,
       fontSize: 14,
     );
   }

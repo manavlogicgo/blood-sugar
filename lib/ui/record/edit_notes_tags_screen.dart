@@ -3,9 +3,14 @@ import 'package:get/get.dart';
 
 import '../../constant/app_strings.dart';
 import '../../constant/font_sizes.dart';
+import '../../services/analytics/analytics_screen.dart';
+import '../../services/analytics/screen_analytics_mixin.dart';
+import '../../services/log_event_manager.dart';
 import '../../theme/app_colors.dart';
+import '../../utils/app_sheet.dart';
 import '../../utils/common_button.dart';
 import '../../utils/common_textfield.dart';
+import 'notes_tag_sheet.dart';
 
 /// Full-screen tag manager matching Image 1:
 /// "Long press and drag to reorder", red minus delete badges, + ADD, and SAVE.
@@ -18,8 +23,15 @@ class EditNotesTagsScreen extends StatefulWidget {
   State<EditNotesTagsScreen> createState() => _EditNotesTagsScreenState();
 }
 
-class _EditNotesTagsScreenState extends State<EditNotesTagsScreen> {
+class _EditNotesTagsScreenState extends State<EditNotesTagsScreen>
+    with ScreenAnalyticsMixin<EditNotesTagsScreen> {
   late List<String> _tags;
+
+  @override
+  String get analyticsScreenName => AnalyticsScreen.editTags;
+
+  void _logClick(String element, [Map<String, dynamic>? params]) =>
+      LogEventManager.logClick(analyticsScreenName, element, params);
 
   @override
   void initState() {
@@ -28,10 +40,10 @@ class _EditNotesTagsScreenState extends State<EditNotesTagsScreen> {
   }
 
   Future<void> _showAddTagDialog() async {
-    final added = await showModalBottomSheet<String>(
+    _logClick('add');
+    LogEventManager.logSheetShow('add_tag_sheet');
+    final added = await showAppSheet<String>(
       context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
       builder: (_) => const _AddBadgeSheet(),
     );
     if (added != null && !_tags.contains(added) && mounted) {
@@ -47,12 +59,15 @@ class _EditNotesTagsScreenState extends State<EditNotesTagsScreen> {
         backgroundColor: AppColors.appBackground,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.close_rounded,
-            color: AppColors.whiteText,
+            color: AppColors.primaryText,
             size: 26,
           ),
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () {
+            logBackClick();
+            Navigator.of(context).pop();
+          },
         ),
       ),
       body: Column(
@@ -61,10 +76,10 @@ class _EditNotesTagsScreenState extends State<EditNotesTagsScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              'Long press and drag to reorder',
+              AppStrings.reorderHint.tr,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: AppColors.whiteText,
+                color: AppColors.primaryText,
                 fontSize: FontSizes.text22,
                 fontWeight: FontWeight.w800,
               ),
@@ -83,6 +98,7 @@ class _EditNotesTagsScreenState extends State<EditNotesTagsScreen> {
                   return DragTarget<int>(
                     onWillAcceptWithDetails: (details) => details.data != index,
                     onAcceptWithDetails: (details) {
+                      LogEventManager.logEvent('edit_tags_reorder');
                       setState(() {
                         final moved = _tags.removeAt(details.data);
                         _tags.insert(index, moved);
@@ -93,7 +109,10 @@ class _EditNotesTagsScreenState extends State<EditNotesTagsScreen> {
                       final chip = _TagEditChip(
                         label: tag,
                         highlighted: isHovered,
-                        onRemove: () => setState(() => _tags.removeAt(index)),
+                        onRemove: () {
+                          _logClick('remove');
+                          setState(() => _tags.removeAt(index));
+                        },
                       );
                       return LongPressDraggable<int>(
                         data: index,
@@ -123,6 +142,7 @@ class _EditNotesTagsScreenState extends State<EditNotesTagsScreen> {
               text: AppStrings.add.tr,
               icon: Icons.add_rounded,
               backgroundColor: AppColors.cardSurfaceElevated,
+              textColor: AppColors.primaryText,
               height: 50,
               borderRadius: 14,
               onTap: _showAddTagDialog,
@@ -132,10 +152,13 @@ class _EditNotesTagsScreenState extends State<EditNotesTagsScreen> {
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
             child: CommonButton(
               text: AppStrings.save.tr,
-              backgroundColor: AppColors.accentMint,
+              backgroundColor: AppColors.accentFill,
               height: 50,
               borderRadius: 14,
-              onTap: () => Navigator.of(context).pop(_tags),
+              onTap: () {
+                _logClick('save', {'count': _tags.length});
+                Navigator.of(context).pop(_tags);
+              },
             ),
           ),
         ],
@@ -161,20 +184,20 @@ class _TagEditChip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: highlighted
-            ? AppColors.accentMint.withValues(alpha: 0.3)
+            ? AppColors.accent.withValues(alpha: 0.3)
             : AppColors.cardSurfaceElevated,
         borderRadius: BorderRadius.circular(14),
         border: highlighted
-            ? Border.all(color: AppColors.accentMint, width: 1.2)
+            ? Border.all(color: AppColors.accent, width: 1.2)
             : null,
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            label,
+            noteTagLabel(label),
             style: TextStyle(
-              color: AppColors.whiteText,
+              color: AppColors.primaryText,
               fontSize: FontSizes.text14,
               fontWeight: FontWeight.w500,
             ),
@@ -185,13 +208,13 @@ class _TagEditChip extends StatelessWidget {
             child: Container(
               width: 20,
               height: 20,
-              decoration: const BoxDecoration(
-                color: Color(0xFFFF4D3D),
+              decoration: BoxDecoration(
+                color: AppColors.danger,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.remove_rounded,
-                color: AppColors.whiteText,
+                color: AppColors.onDanger,
                 size: 14,
               ),
             ),
@@ -220,69 +243,63 @@ class _AddBadgeSheetState extends State<_AddBadgeSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.only(
-        left: 16,
-        right: 16,
-        bottom: MediaQuery.viewInsetsOf(context).bottom + 14,
-      ),
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(20, 20, 20, 20),
-        decoration: BoxDecoration(
-          color: AppColors.cardSurfaceElevated,
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Add Badge',
-                  style: TextStyle(
-                    color: AppColors.whiteText,
-                    fontSize: FontSizes.text19,
-                    fontWeight: FontWeight.w800,
+    return AppSheet(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                AppStrings.addBadge.tr,
+                style: TextStyle(
+                  color: AppColors.primaryText,
+                  fontSize: FontSizes.text19,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              GestureDetector(
+                onTap: () {
+                  LogEventManager.logClick('add_tag_sheet', 'close');
+                  Navigator.of(context).pop();
+                },
+                child: Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    color: AppColors.secondaryText.withValues(alpha: 0.72),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    Icons.close_rounded,
+                    color: AppColors.cardSurfaceElevated,
+                    size: 18,
                   ),
                 ),
-                GestureDetector(
-                  onTap: () => Navigator.of(context).pop(),
-                  child: Container(
-                    width: 28,
-                    height: 28,
-                    decoration: BoxDecoration(
-                      color: AppColors.secondaryText.withValues(alpha: 0.72),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.close_rounded,
-                      color: AppColors.cardSurfaceElevated,
-                      size: 18,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            CommonTextField(
-              controller: _textCtrl,
-              hintText: 'e.g. After coffee',
-            ),
-            const SizedBox(height: 20),
-            CommonButton(
-              text: AppStrings.add.tr,
-              backgroundColor: AppColors.accentMint,
-              height: 50,
-              borderRadius: 14,
-              onTap: () {
-                final val = _textCtrl.text.trim();
-                Navigator.of(context).pop(val.isEmpty ? null : val);
-              },
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          CommonTextField(
+            controller: _textCtrl,
+            hintText: AppStrings.badgeHint.tr,
+          ),
+          const SizedBox(height: 20),
+          CommonButton(
+            text: AppStrings.add.tr,
+            backgroundColor: AppColors.accentFill,
+            height: 50,
+            borderRadius: 14,
+            onTap: () {
+              final val = _textCtrl.text.trim();
+              LogEventManager.logClick('add_tag_sheet', 'add', {
+                'empty': val.isEmpty,
+              });
+              Navigator.of(context).pop(val.isEmpty ? null : val);
+            },
+          ),
+        ],
       ),
     );
   }

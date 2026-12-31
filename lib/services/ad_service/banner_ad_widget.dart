@@ -1,63 +1,78 @@
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import '../log_event_manager.dart';
-import 'ad_helper.dart';
 
-class BannerAdWidget extends StatefulWidget {
-  const BannerAdWidget({super.key, required this.placement});
-  final String placement;
+import 'ad_format.dart';
+import 'ad_helper.dart';
+import 'inline_ad_state.dart';
+
+/// Banner ad. Remote Config `layout`: adaptive (default), standard, large,
+/// medium_rectangle or collapsible.
+class BannerAdWidget extends InlineAdWidget {
+  const BannerAdWidget({super.key, required super.adLabel, super.padding});
 
   @override
   State<BannerAdWidget> createState() => _BannerAdWidgetState();
 }
 
-class _BannerAdWidgetState extends State<BannerAdWidget> {
-  BannerAd? _bannerAd;
-  bool _loaded = false;
+class _BannerAdWidgetState extends InlineAdState<BannerAdWidget> {
+  late final _type = ADHelper.bannerType(widget.adLabel);
+
+  AdSize? get _fixedSize => switch (_type) {
+        'standard' => AdSize.banner,
+        'large' => AdSize.largeBanner,
+        'medium_rectangle' || 'mrec' => AdSize.mediumRectangle,
+        _ => null,
+      };
 
   @override
-  void initState() {
-    super.initState();
-    if (!ADHelper.isPlacementEnabled(widget.placement)) return;
-    _bannerAd = BannerAd(
-      adUnitId: ADHelper.bannerAdID(widget.placement),
-      size: AdSize.banner,
-      request: const AdRequest(),
-      listener: BannerAdListener(
-        onAdLoaded: (_) {
-          if (mounted) setState(() => _loaded = true);
-          LogEventManager.logAdShown(
-            placement: widget.placement,
-            type: 'banner',
-          );
-        },
-        onAdFailedToLoad: (ad, error) {
-          ad.dispose();
-          LogEventManager.logAdFailed(
-            placement: widget.placement,
-            type: 'banner',
-            error: error.message,
-          );
-        },
-      ),
-    )..load();
+  AdFormat get format => AdFormat.banner;
+
+  @override
+  double get placeholderHeight => _fixedSize?.height.toDouble() ?? 60;
+
+  @override
+  double get radius => 0;
+
+  Future<AdSize> _size() async {
+    final fixed = _fixedSize;
+    if (fixed != null) return fixed;
+    final width = MediaQuery.sizeOf(context).width.truncate();
+    // The newer "large" size is much taller than a normal bottom banner.
+    // ignore: deprecated_member_use
+    return await AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(
+          width,
+        ) ??
+        AdSize.banner;
   }
 
   @override
-  void dispose() {
-    _bannerAd?.dispose();
-    super.dispose();
-  }
+  Future<AdWithView> create(String unitId, InlineAdEvents events) async =>
+      BannerAd(
+        adUnitId: unitId,
+        size: await _size(),
+        request: AdRequest(
+          extras: _type == 'collapsible'
+              ? const {'collapsible': 'bottom'}
+              : null,
+        ),
+        listener: BannerAdListener(
+          onAdLoaded: events.onLoaded,
+          onAdFailedToLoad: events.onFailed,
+          onAdImpression: events.onImpression,
+          onAdClicked: events.onClicked,
+          onPaidEvent: events.onPaid,
+        ),
+      );
 
   @override
-  Widget build(BuildContext context) {
-    if (!_loaded || _bannerAd == null) return const SizedBox.shrink();
-    return SafeArea(
-      top: false,
+  Widget wrapAd(AdWithView ad, Widget child) {
+    final size = (ad as BannerAd).size;
+    return Center(
+      heightFactor: 1,
       child: SizedBox(
-        width: _bannerAd!.size.width.toDouble(),
-        height: _bannerAd!.size.height.toDouble(),
-        child: AdWidget(ad: _bannerAd!),
+        width: size.width.toDouble(),
+        height: size.height.toDouble(),
+        child: child,
       ),
     );
   }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 
 import '../../constant/app_strings.dart';
 import '../../constant/font_sizes.dart';
@@ -11,10 +10,12 @@ import '../../services/ad_service/ad_label_key.dart';
 import '../../services/ad_service/dynamic_ad_widget.dart';
 import '../../services/analytics/analytics_screen.dart';
 import '../../services/analytics/screen_analytics_mixin.dart';
+import '../../services/log_event_manager.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/common_appbar.dart';
 import '../record/condition_picker_sheet.dart';
 import 'tracker_screen.dart';
+import '../../utils/app_date.dart';
 
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});
@@ -35,9 +36,9 @@ class _HistoryScreenState extends State<HistoryScreen>
     final today = DateTime(now.year, now.month, now.day);
     final target = DateTime(date.year, date.month, date.day);
     final diff = today.difference(target).inDays;
-    if (diff == 0) return 'Today';
-    if (diff == 1) return 'Yesterday';
-    return DateFormat('MMM dd, yyyy').format(date);
+    if (diff == 0) return AppStrings.today.tr;
+    if (diff == 1) return AppStrings.yesterday.tr;
+    return AppDate.full.format(date);
   }
 
   List<_DaySection> _groupByDay(List<BloodSugarRecordModel> records) {
@@ -69,10 +70,8 @@ class _HistoryScreenState extends State<HistoryScreen>
       backgroundColor: AppColors.appBackground,
       appBar: CommonAppBar(
         title: AppStrings.history.tr,
-        onBack: () {
-          logBackClick();
-          Get.back();
-        },
+        onBack: goBack,
+        backAdKey: backAdKey,
       ),
       body: Obx(() {
         final filtered = controller.filteredRecords;
@@ -82,30 +81,38 @@ class _HistoryScreenState extends State<HistoryScreen>
 
         return Column(
           children: [
+            const DynamicAdWidget(
+              adLabel: ADLabelKey.historyBottomAd,
+              position: AdPosition.top,
+              padding: EdgeInsets.fromLTRB(16, 4, 16, 4),
+            ),
             // Filter header
             GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => showConditionPickerSheet(
-                context: context,
-                selected: filter,
-                includeAll: true,
-                onSelect: controller.setFilter,
-              ),
+              onTap: () {
+                LogEventManager.logClick(analyticsScreenName, 'filter');
+                showConditionPickerSheet(
+                  context: context,
+                  selected: filter,
+                  includeAll: true,
+                  onSelect: controller.setFilter,
+                );
+              },
               child: Padding(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                 child: Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.arrow_drop_down_rounded,
-                      color: AppColors.whiteText,
+                      color: AppColors.primaryText,
                     ),
                     Text(
                       filter == null
                           ? AppStrings.allConditions.tr
                           : filter.labelKey.tr,
                       style: TextStyle(
-                        color: AppColors.whiteText,
+                        color: AppColors.primaryText,
                         fontSize: FontSizes.text15,
                         fontWeight: FontWeight.w600,
                       ),
@@ -140,7 +147,7 @@ class _HistoryScreenState extends State<HistoryScreen>
                           Text(
                             AppStrings.noRecordsFound.tr,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: AppColors.secondaryText,
                               fontSize: 15,
                               fontWeight: FontWeight.w500,
@@ -175,7 +182,7 @@ class _HistoryScreenState extends State<HistoryScreen>
                                         width: 4,
                                         height: 14,
                                         decoration: BoxDecoration(
-                                          color: AppColors.accentMint,
+                                          color: AppColors.accent,
                                           borderRadius:
                                               BorderRadius.circular(2),
                                         ),
@@ -184,7 +191,7 @@ class _HistoryScreenState extends State<HistoryScreen>
                                       Text(
                                         section.title,
                                         style: TextStyle(
-                                          color: AppColors.whiteText,
+                                          color: AppColors.primaryText,
                                           fontSize: FontSizes.text14,
                                           fontWeight: FontWeight.w700,
                                         ),
@@ -219,10 +226,16 @@ class _HistoryScreenState extends State<HistoryScreen>
                                   record: record,
                                   unit: unit,
                                   status: controller.statusOf(record),
-                                  onEdit: () => Get.toNamed(
-                                    AppRoutes.addEditRecord,
-                                    arguments: record,
-                                  ),
+                                  onEdit: () {
+                                    LogEventManager.logClick(
+                                      analyticsScreenName,
+                                      'record_edit',
+                                    );
+                                    Get.toNamed(
+                                      AppRoutes.addEditRecord,
+                                      arguments: record,
+                                    );
+                                  },
                                 ),
                               ),
                             ),
@@ -231,7 +244,11 @@ class _HistoryScreenState extends State<HistoryScreen>
                       },
                     ),
             ),
-            const DynamicAdWidget(placement: ADLabelKey.historyBottomAd),
+            const DynamicAdWidget(
+              adLabel: ADLabelKey.historyBottomAd,
+              position: AdPosition.bottom,
+              padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
+            ),
           ],
         );
       }),

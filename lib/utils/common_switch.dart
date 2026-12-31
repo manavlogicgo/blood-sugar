@@ -22,7 +22,8 @@ class CommonSwitch extends StatelessWidget {
         padding: const EdgeInsets.all(2.5),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          color: value ? AppColors.accentMint : AppColors.dividerColor,
+          color: value ? AppColors.accentFill
+              : AppColors.secondaryText.withValues(alpha: 0.4),
         ),
         child: AnimatedAlign(
           duration: const Duration(milliseconds: 180),
@@ -31,7 +32,7 @@ class CommonSwitch extends StatelessWidget {
             width: 19,
             height: 19,
             decoration: const BoxDecoration(
-              color: AppColors.whiteText,
+              color: AppColors.whiteColor,
               shape: BoxShape.circle,
             ),
           ),

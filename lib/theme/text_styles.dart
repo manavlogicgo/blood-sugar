@@ -8,25 +8,25 @@ class AppTextStyles {
   static TextStyle get h1 => TextStyle(
     fontSize: FontSizes.h1,
     fontWeight: FontWeight.w700,
-    color: AppColors.whiteText,
+    color: AppColors.primaryText,
   );
 
   static TextStyle get h2 => TextStyle(
     fontSize: FontSizes.h2,
     fontWeight: FontWeight.w700,
-    color: AppColors.whiteText,
+    color: AppColors.primaryText,
   );
 
   static TextStyle get title => TextStyle(
     fontSize: FontSizes.title,
     fontWeight: FontWeight.w700,
-    color: AppColors.whiteText,
+    color: AppColors.primaryText,
   );
 
   static TextStyle get body => TextStyle(
     fontSize: FontSizes.body,
     fontWeight: FontWeight.w400,
-    color: AppColors.whiteText,
+    color: AppColors.primaryText,
   );
 
   static TextStyle get bodySecondary => TextStyle(
@@ -44,7 +44,7 @@ class AppTextStyles {
   static TextStyle get button => TextStyle(
     fontSize: FontSizes.text16,
     fontWeight: FontWeight.w700,
-    color: AppColors.whiteText,
+    color: AppColors.onAccent,
     letterSpacing: 0.4,
   );
 }

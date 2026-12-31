@@ -6,6 +6,7 @@ import '../../constant/font_sizes.dart';
 import '../../controllers/info/info_controller.dart';
 import '../../services/ad_service/ad_label_key.dart';
 import '../../services/ad_service/ad_services.dart';
+import '../../services/ad_service/dynamic_ad_widget.dart';
 import '../../theme/app_colors.dart';
 
 class InfoScreen extends StatelessWidget {
@@ -24,23 +25,29 @@ class InfoScreen extends StatelessWidget {
             child: Text(
               AppStrings.infoAndKnowledge.tr,
               style: TextStyle(
-                color: AppColors.whiteText,
+                color: AppColors.primaryText,
                 fontSize: FontSizes.text22,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0.4,
               ),
             ),
           ),
+          const _InfoAd(AdPosition.top),
           Expanded(
             child: ListView.separated(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
               itemCount: controller.articles.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 12),
+              separatorBuilder: (_, index) => index == 1
+                  ? const Padding(
+                      padding: EdgeInsets.only(top: 12),
+                      child: _InfoAd(AdPosition.middle),
+                    )
+                  : const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 final article = controller.articles[index];
                 final titleColor = article.darkTitleText
                     ? AppColors.darkText
-                    : AppColors.whiteText;
+                    : AppColors.whiteColor;
                 return Material(
                   color: article.cardColor,
                   borderRadius: BorderRadius.circular(16),
@@ -97,8 +104,24 @@ class InfoScreen extends StatelessWidget {
               },
             ),
           ),
+          const _InfoAd(AdPosition.bottom),
         ],
       ),
     );
   }
+}
+
+class _InfoAd extends StatelessWidget {
+  const _InfoAd(this.position);
+
+  final AdPosition position;
+
+  @override
+  Widget build(BuildContext context) => DynamicAdWidget(
+        adLabel: ADLabelKey.infoMiddleAd,
+        position: position,
+        padding: position == AdPosition.middle
+            ? const EdgeInsets.only(bottom: 12)
+            : const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      );
 }

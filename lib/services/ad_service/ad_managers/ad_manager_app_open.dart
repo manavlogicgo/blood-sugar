@@ -1,61 +1,90 @@
 import 'dart:async';
+
+import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import '../../log_event_manager.dart';
+
+import '../../../routes/app_routes.dart';
+import '../ad_format.dart';
 import '../ad_helper.dart';
-import '../ads_logger.dart';
+import '../ad_label_key.dart';
+import '../ad_services.dart';
+import 'full_screen_ad_manager.dart';
 
-class AdManagerAppOpen {
-  AdManagerAppOpen._();
+/// App open ads. Also shows one when the user comes back to the app: it is
+/// requested when the app goes to the background.
+class AdManagerAppOpen extends FullScreenAdManager<AppOpenAd>
+    with WidgetsBindingObserver {
+  DateTime? _leftAt;
+  bool _skipThisReturn = false;
+  bool _observing = false;
 
-  static AppOpenAd? _ad;
-  static bool _isLoading = false;
+  @override
+  AdFormat get format => AdFormat.appOpen;
 
-  static void preload() {
-    if (_isLoading || _ad != null) return;
-    _isLoading = true;
-    AppOpenAd.load(
-      adUnitId: ADHelper.openAdID(),
-      request: const AdRequest(),
-      adLoadCallback: AppOpenAdLoadCallback(
-        onAdLoaded: (ad) {
-          _ad = ad;
-          _isLoading = false;
-          AdsLogger.log('AppOpen loaded', tag: 'AD LOADED');
-        },
-        onAdFailedToLoad: (error) {
-          _isLoading = false;
-          AdsLogger.log('AppOpen failed: ${error.message}');
-        },
-      ),
-    );
+  @override
+  Duration get maxAge => const Duration(hours: 3, minutes: 50);
+
+  @override
+  void request(
+    String unitId, {
+    required void Function(AppOpenAd ad) onLoaded,
+    required void Function(LoadAdError error) onFailed,
+  }) =>
+      AppOpenAd.load(
+        adUnitId: unitId,
+        request: const AdRequest(),
+        adLoadCallback: AppOpenAdLoadCallback(
+          onAdLoaded: onLoaded,
+          onAdFailedToLoad: onFailed,
+        ),
+      );
+
+  @override
+  void setCallback(
+    AppOpenAd ad,
+    FullScreenContentCallback<AppOpenAd> callback,
+  ) =>
+      ad.fullScreenContentCallback = callback;
+
+  @override
+  Future<void> present(AppOpenAd ad) => ad.show();
+
+  void startWatching() {
+    if (_observing) return;
+    _observing = true;
+    WidgetsBinding.instance.addObserver(this);
   }
 
-  static Future<bool> show(String placement) async {
-    if (_ad == null) {
-      preload();
-      return false;
+  static const _label = ADLabelKey.backgroundOpenApp;
+
+  /// Splash has its own ad.
+  static const _noAdRoutes = {AppRoutes.splash, AppRoutes.paywall};
+
+  bool get _allowed =>
+      ADHelper.isAdEnable(_label) && !_noAdRoutes.contains(Get.currentRoute);
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused && _leftAt == null) {
+      // A full-screen ad also pauses the app; that is not leaving it.
+      if (ADService.isFullScreenAdShowing) return;
+      _leftAt = DateTime.now();
+      _skipThisReturn = ADService.isBackgroundOpenAdSuppressed;
+      if (_allowed && !_skipThisReturn) {
+        unawaited(load(_label, ADHelper.adUnitIds(_label)));
+      }
+    } else if (state == AppLifecycleState.resumed && _leftAt != null) {
+      final away = DateTime.now().difference(_leftAt!);
+      _leftAt = null;
+      ADService.clearBackgroundOpenAdSuppression();
+      if (_skipThisReturn ||
+          !_allowed ||
+          away < const Duration(milliseconds: 1500) ||
+          ADService.isFullScreenAdCooldownActive) {
+        return;
+      }
+      unawaited(show(_label));
     }
-    final completer = Completer<bool>();
-    final ad = _ad!;
-    _ad = null;
-    ad.fullScreenContentCallback = FullScreenContentCallback(
-      onAdDismissedFullScreenContent: (ad) {
-        ad.dispose();
-        preload();
-        if (!completer.isCompleted) completer.complete(true);
-      },
-      onAdFailedToShowFullScreenContent: (ad, error) {
-        ad.dispose();
-        preload();
-        LogEventManager.logAdFailed(
-          placement: placement,
-          type: 'app_open',
-          error: error.message,
-        );
-        if (!completer.isCompleted) completer.complete(false);
-      },
-    );
-    await ad.show();
-    return completer.future;
   }
 }

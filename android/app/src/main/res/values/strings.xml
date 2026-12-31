@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Meta for Developers > your app > Settings > Basic / Advanced.
+         While these are empty the Meta SDK stays off and the app works normally. -->
+    <string name="facebook_app_id" translatable="false"></string>
+    <string name="facebook_client_token" translatable="false"></string>
+</resources>

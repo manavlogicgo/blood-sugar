@@ -38,33 +38,33 @@ class _SplashScreenState extends State<SplashScreen>
               width: 84,
               height: 84,
               decoration: BoxDecoration(
-                color: AppColors.tealCard.withValues(alpha: 0.16),
+                color: AppColors.accent.withValues(alpha: 0.16),
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: AppColors.accentMint.withValues(alpha: 0.5),
+                  color: AppColors.accent.withValues(alpha: 0.5),
                   width: 2,
                 ),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.water_drop_rounded,
-                color: AppColors.accentMint,
+                color: AppColors.accent,
                 size: 44,
               ),
             ),
             const SizedBox(height: 24),
-            const SizedBox(
+            SizedBox(
               width: 26,
               height: 26,
               child: CircularProgressIndicator(
                 strokeWidth: 2.6,
-                color: AppColors.accentMint,
+                color: AppColors.accent,
               ),
             ),
             const SizedBox(height: 18),
             Text(
               AppStrings.welcomeBack.tr,
               style: TextStyle(
-                color: AppColors.whiteText,
+                color: AppColors.primaryText,
                 fontSize: FontSizes.text16,
                 fontWeight: FontWeight.w500,
               ),

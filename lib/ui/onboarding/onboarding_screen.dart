@@ -5,10 +5,14 @@ import '../../constant/app_constant.dart';
 import '../../constant/app_strings.dart';
 import '../../constant/font_sizes.dart';
 import '../../controllers/onboarding/onboarding_controller.dart';
+import '../../services/ad_service/ad_label_key.dart';
+import '../../services/ad_service/dynamic_ad_widget.dart';
 import '../../services/analytics/analytics_screen.dart';
 import '../../services/analytics/screen_analytics_mixin.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_theme.dart';
 import '../../utils/common_button.dart';
+import '../../utils/dark_mode_tile.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
@@ -22,22 +26,63 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   final controller = Get.put(OnboardingController());
 
   @override
-  String get analyticsScreenName => AnalyticsScreen.onboardingUnit;
+  String get analyticsScreenName => AnalyticsScreen.onboarding1;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.appBackground,
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
+      body: Column(
+        children: [
+          const DynamicAdWidget(
+            adLabel: ADLabelKey.onboarding1,
+            position: AdPosition.top,
+            padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
+          ),
+          // Scrolls on small phones when a large ad takes the space.
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) => SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Align(
+                    alignment: const Alignment(0, -0.2),
+                    child: _buildContent(),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: CommonButton(
+              text: AppStrings.next.tr,
+              backgroundColor: AppColors.accentFill,
+              height: 52,
+              onTap: controller.completeOnboarding,
+            ),
+          ),
+          const DynamicAdWidget(
+            adLabel: ADLabelKey.onboarding1,
+            position: AdPosition.bottom,
+            padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
+          ),
+          const SizedBox(height: 36),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildContent() {
+    return Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            const Spacer(flex: 2),
             Text(
               AppStrings.selectUnitTitle.tr,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: AppColors.whiteText,
+                color: AppColors.primaryText,
                 fontSize: FontSizes.text24,
                 fontWeight: FontWeight.w700,
                 height: 1.3,
@@ -73,18 +118,16 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 ],
               );
             }),
-            const Spacer(flex: 3),
-            CommonButton(
-              text: AppStrings.next.tr,
-              backgroundColor: AppColors.accentMint,
-              height: 52,
-              onTap: controller.completeOnboarding,
+            const SizedBox(height: 40),
+            DecoratedBox(
+              decoration: AppTheme.card(14),
+              child: const Material(
+                type: MaterialType.transparency,
+                child: DarkModeTile(),
+              ),
             ),
-            const SizedBox(height: 36),
           ],
-        ),
-      ),
-    );
+        );
   }
 }
 
@@ -109,15 +152,15 @@ class _UnitCircleButton extends StatelessWidget {
         height: 126,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: selected ? AppColors.tealCard : AppColors.cardSurfaceElevated,
+          color: selected ? AppColors.accentFill : AppColors.cardSurfaceElevated,
           border: Border.all(
-            color: selected ? AppColors.accentMint : AppColors.dividerColor,
+            color: selected ? AppColors.accent : AppColors.dividerColor,
             width: selected ? 3 : 1.5,
           ),
           boxShadow: selected
               ? [
                   BoxShadow(
-                    color: AppColors.accentMint.withValues(alpha: 0.35),
+                    color: AppColors.accent.withValues(alpha: 0.35),
                     blurRadius: 18,
                     spreadRadius: 2,
                   ),
@@ -128,7 +171,7 @@ class _UnitCircleButton extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              color: selected ? AppColors.whiteText : AppColors.secondaryText,
+              color: selected ? AppColors.onAccent : AppColors.secondaryText,
               fontSize: FontSizes.text22,
               fontWeight: FontWeight.w700,
             ),

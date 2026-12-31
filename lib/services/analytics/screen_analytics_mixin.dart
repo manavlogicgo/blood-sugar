@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
 
+import '../ad_service/ad_services.dart';
 import '../log_event_manager.dart';
 
 /// Tells screens when they become visible again. Registered once in
@@ -54,6 +56,15 @@ mixin ScreenAnalyticsMixin<T extends StatefulWidget> on State<T>
 
   void logBackClick() => LogEventManager.logBackClick(analyticsScreenName);
 
+  String get backAdKey => '${analyticsScreenName}_back';
+
+  /// Back button of the screen, with its ad if Remote Config has one.
+  Future<void> goBack() async {
+    logBackClick();
+    await ADService.showBackButtonAd(backAdKey);
+    if (mounted) Get.back();
+  }
+
   void _onSystemBack() {
     if (!mounted || !canLogSystemBack) return;
     final route = ModalRoute.of(context);
@@ -67,6 +78,8 @@ mixin ScreenAnalyticsMixin<T extends StatefulWidget> on State<T>
   @override
   void didPopNext() {
     if (!mounted || !canLogReturnView) return;
+    // Closing a full-screen native ad is not a new view.
+    if (ADService.isFullScreenAdShowing) return;
     logAnalyticsView(entry: 'return');
   }
 

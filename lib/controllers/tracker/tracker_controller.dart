@@ -131,14 +131,14 @@ class TrackerController extends GetxController {
     records.add(record);
     records.sort((a, b) => b.dateTime.compareTo(a.dateTime));
     await _saveRecords();
-    await RateUsService.incrementSaveCount();
+    final askForRating = await RateUsService.countSave();
     LogEventManager.logRecordSave(
       value: valueMgDl,
       unit: unit.value,
       condition: condition.key,
       status: statusOf(record).key,
     );
-    return RateUsService.shouldShowAfterSave();
+    return askForRating;
   }
 
   Future<void> updateRecord(BloodSugarRecordModel updated) async {

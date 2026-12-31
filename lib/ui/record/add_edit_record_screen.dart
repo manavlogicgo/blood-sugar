@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 
 import '../../constant/app_constant.dart';
 import '../../constant/app_strings.dart';
@@ -11,16 +10,21 @@ import '../../data/models/blood_sugar_record_model.dart';
 import '../../routes/app_routes.dart';
 import '../../services/ad_service/ad_label_key.dart';
 import '../../services/ad_service/ad_services.dart';
+import '../../services/ad_service/back_ad_pop_scope.dart';
+import '../../services/ad_service/dynamic_ad_widget.dart';
 import '../../services/analytics/analytics_screen.dart';
 import '../../services/analytics/screen_analytics_mixin.dart';
 import '../../services/log_event_manager.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_theme.dart';
 import '../../utils/app_toast.dart';
 import '../../utils/common_button.dart';
 import '../../utils/common_textfield.dart';
-import '../../utils/rate_us_sheet.dart';
+import '../../utils/confirm_sheet.dart';
+import '../../utils/rate_us_prompt.dart';
 import 'condition_picker_sheet.dart';
 import 'notes_tag_sheet.dart';
+import '../../utils/app_date.dart';
 
 class AddEditRecordScreen extends StatefulWidget {
   const AddEditRecordScreen({super.key});
@@ -71,7 +75,11 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
     super.initState();
   }
 
+  void _logClick(String element) =>
+      LogEventManager.logClick(analyticsScreenName, element);
+
   void _openNotesTagSheet() {
+    _logClick('add_tag');
     showNotesTagSheet(
       context: context,
       selectedTags: _selectedTags,
@@ -111,7 +119,12 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
     LogEventManager.logRecordUnitToggle(newUnit);
   }
 
+  bool _saving = false;
+
   Future<void> _save() async {
+    if (_saving) return;
+    _saving = true;
+    _logClick('save');
     final now = DateTime.now();
     final safeDateTime = _dateTime.isAfter(now) ? now : _dateTime;
     final mgDl = _currentMgDl.clamp(AppConstant.minMgDl, AppConstant.maxMgDl);
@@ -143,46 +156,26 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
     if (!mounted) return;
     Get.back();
 
-    if (showRatePrompt && Get.context != null) {
-      Future.delayed(const Duration(milliseconds: 300), () {
-        if (Get.context != null) showRateUsSheet(Get.context!);
-      });
-    }
+    if (showRatePrompt) RateUsPrompt.onRecordSaved();
   }
 
   Future<void> _confirmDelete() async {
-    if (_editing == null) return;
-    final ok = await Get.dialog<bool>(
-      AlertDialog(
-        backgroundColor: AppColors.cardSurface,
-        title: Text(
-          AppStrings.deleteRecordTitle.tr,
-          style: const TextStyle(color: AppColors.whiteText),
-        ),
-        content: Text(
-          AppStrings.deleteRecordMsg.tr,
-          style: const TextStyle(color: AppColors.secondaryText),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Get.back(result: false),
-            child: Text(
-              AppStrings.cancel.tr,
-              style: const TextStyle(color: AppColors.secondaryText),
-            ),
-          ),
-          TextButton(
-            onPressed: () => Get.back(result: true),
-            child: Text(
-              AppStrings.delete.tr,
-              style: const TextStyle(color: AppColors.redCard),
-            ),
-          ),
-        ],
-      ),
+    final record = _editing;
+    if (record == null) return;
+    _logClick('delete');
+    final ok = await showConfirmSheet(
+      context: context,
+      name: 'delete_sheet',
+      icon: Icons.delete_outline_rounded,
+      title: AppStrings.deleteRecordTitle.tr,
+      message: AppStrings.deleteRecordMsg.tr,
+      detail: '${record.formattedValue(_unit)} $_unit  ·  '
+          '${AppDate.dateTime(record.dateTime)}',
+      confirmText: AppStrings.delete.tr,
+      isDestructive: true,
     );
-    if (ok == true) {
-      await tracker.deleteRecord(_editing!.id);
+    if (ok) {
+      await tracker.deleteRecord(record.id);
       AppToast.show(AppStrings.recordDeleted.tr);
       Get.back();
     }
@@ -198,17 +191,17 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
       appBar: AppBar(
         backgroundColor: AppColors.appBackground,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.close_rounded, color: AppColors.whiteText),
-          onPressed: () {
-            logBackClick();
-            Get.back();
-          },
+        leading: BackAdPopScope(
+          buttonKey: backAdKey,
+          child: IconButton(
+            icon: Icon(Icons.close_rounded, color: AppColors.primaryText),
+            onPressed: goBack,
+          ),
         ),
         title: Text(
           _editing == null ? AppStrings.newRecord.tr : AppStrings.editRecord.tr,
           style: TextStyle(
-            color: AppColors.whiteText,
+            color: AppColors.primaryText,
             fontSize: FontSizes.text19,
             fontWeight: FontWeight.w700,
           ),
@@ -216,9 +209,9 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
         actions: [
           if (_editing != null)
             IconButton(
-              icon: const Icon(
+              icon: Icon(
                 Icons.delete_outline_rounded,
-                color: AppColors.redCard,
+                color: AppColors.danger,
               ),
               onPressed: _confirmDelete,
             ),
@@ -226,6 +219,7 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
       ),
       body: Column(
         children: [
+          const _RecordAd(AdPosition.top),
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 16),
@@ -235,25 +229,25 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                   // Condition selector card
                   InkWell(
                     borderRadius: BorderRadius.circular(14),
-                    onTap: () => showConditionPickerSheet(
-                      context: context,
-                      selected: _condition,
-                      onSelect: (c) {
-                        if (c == null) return;
-                        setState(() => _condition = c);
-                        LogEventManager.logRecordConditionSelect(c.key);
-                      },
-                    ),
+                    onTap: () {
+                      _logClick('condition');
+                      showConditionPickerSheet(
+                        context: context,
+                        selected: _condition,
+                        onSelect: (c) {
+                          if (c == null) return;
+                          setState(() => _condition = c);
+                          LogEventManager.logRecordConditionSelect(c.key);
+                        },
+                      );
+                    },
                     child: Container(
                       width: double.infinity,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 14,
                       ),
-                      decoration: BoxDecoration(
-                        color: AppColors.cardSurface,
-                        borderRadius: BorderRadius.circular(14),
-                      ),
+                      decoration: AppTheme.card(14),
                       child: Row(
                         children: [
                           Expanded(
@@ -271,7 +265,7 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                                 Text(
                                   _condition.labelKey.tr,
                                   style: TextStyle(
-                                    color: AppColors.whiteText,
+                                    color: AppColors.primaryText,
                                     fontSize: FontSizes.text17,
                                     fontWeight: FontWeight.w700,
                                   ),
@@ -279,7 +273,7 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                               ],
                             ),
                           ),
-                          const Icon(
+                          Icon(
                             Icons.edit_rounded,
                             color: AppColors.secondaryText,
                             size: 18,
@@ -310,7 +304,7 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                             ),
                             onChanged: (_) => setState(() {}),
                             style: TextStyle(
-                              color: AppColors.whiteText,
+                              color: AppColors.primaryText,
                               fontSize: FontSizes.text44,
                               fontWeight: FontWeight.w800,
                             ),
@@ -391,12 +385,15 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                   Center(
                     child: Material(
                       color: AppColors.cardSurface,
-                      borderRadius: BorderRadius.circular(24),
+                      shape: StadiumBorder(
+                        side: BorderSide(color: AppColors.dividerColor),
+                      ),
                       child: InkWell(
                         borderRadius: BorderRadius.circular(24),
                         onTap: () async {
+                          _logClick('target_range');
                           await Get.toNamed(AppRoutes.editTargetRange);
-                          setState(() {});
+                          if (mounted) setState(() {});
                         },
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
@@ -406,16 +403,16 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(
+                              Icon(
                                 Icons.edit_rounded,
                                 size: 15,
-                                color: AppColors.whiteText,
+                                color: AppColors.primaryText,
                               ),
                               const SizedBox(width: 8),
                               Text(
                                 AppStrings.editTargetRange.tr,
                                 style: TextStyle(
-                                  color: AppColors.whiteText,
+                                  color: AppColors.primaryText,
                                   fontSize: FontSizes.text13,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -432,10 +429,7 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-                    decoration: BoxDecoration(
-                      color: AppColors.cardSurface,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
+                    decoration: AppTheme.card(20),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -445,16 +439,19 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                             Text(
                               AppStrings.dateAndTime.tr,
                               style: TextStyle(
-                                color: AppColors.whiteText,
+                                color: AppColors.primaryText,
                                 fontSize: FontSizes.text17,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
                             GestureDetector(
                               behavior: HitTestBehavior.opaque,
-                              onTap: () => setState(
-                                () => _showNoteSection = !_showNoteSection,
-                              ),
+                              onTap: () {
+                                _logClick('note');
+                                setState(
+                                  () => _showNoteSection = !_showNoteSection,
+                                );
+                              },
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 6,
@@ -466,7 +463,7 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                                     Text(
                                       AppStrings.note.tr,
                                       style: TextStyle(
-                                        color: AppColors.accentMint,
+                                        color: AppColors.accent,
                                         fontSize: FontSizes.text14,
                                         fontWeight: FontWeight.w600,
                                       ),
@@ -486,7 +483,7 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                                             ? Icons.remove_rounded
                                             : Icons.add_rounded,
                                         key: ValueKey(_showNoteSection),
-                                        color: AppColors.accentMint,
+                                        color: AppColors.accent,
                                         size: 19,
                                       ),
                                     ),
@@ -527,18 +524,18 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                                               ),
                                               child: Row(
                                                 mainAxisSize: MainAxisSize.min,
-                                                children: const [
+                                                children: [
                                                   Icon(
                                                     Icons.edit_rounded,
-                                                    color: AppColors.accentMint,
+                                                    color: AppColors.accent,
                                                     size: 14,
                                                   ),
                                                   SizedBox(width: 5),
                                                   Text(
-                                                    'Badges',
+                                                    AppStrings.badges.tr,
                                                     style: TextStyle(
                                                       color:
-                                                          AppColors.accentMint,
+                                                          AppColors.accent,
                                                       fontSize: 12,
                                                       fontWeight:
                                                           FontWeight.w700,
@@ -549,10 +546,13 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                                             ),
                                           ),
                                           GestureDetector(
-                                            onTap: () => setState(
-                                              () => _showDescriptionField =
-                                                  !_showDescriptionField,
-                                            ),
+                                            onTap: () {
+                                              _logClick('description');
+                                              setState(
+                                                () => _showDescriptionField =
+                                                    !_showDescriptionField,
+                                              );
+                                            },
                                             child: Container(
                                               padding:
                                                   const EdgeInsets.symmetric(
@@ -573,17 +573,17 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                                                     _showDescriptionField
                                                         ? Icons.remove_rounded
                                                         : Icons.notes_rounded,
-                                                    color: AppColors.whiteText,
+                                                    color: AppColors.primaryText,
                                                     size: 14,
                                                   ),
                                                   const SizedBox(width: 5),
                                                   Text(
                                                     _showDescriptionField
-                                                        ? 'Hide desc'
-                                                        : 'Add desc',
-                                                    style: const TextStyle(
+                                                        ? AppStrings.hideDescription.tr
+                                                        : AppStrings.addDescription.tr,
+                                                    style: TextStyle(
                                                       color:
-                                                          AppColors.whiteText,
+                                                          AppColors.primaryText,
                                                       fontSize: 12,
                                                       fontWeight:
                                                           FontWeight.w600,
@@ -601,7 +601,7 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                                                 vertical: 7,
                                               ),
                                               decoration: BoxDecoration(
-                                                color: AppColors.accentMint,
+                                                color: AppColors.accentFill,
                                                 borderRadius:
                                                     BorderRadius.circular(10),
                                               ),
@@ -609,10 +609,10 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
                                                   Text(
-                                                    tag,
-                                                    style: const TextStyle(
+                                                    noteTagLabel(tag),
+                                                    style: TextStyle(
                                                       color:
-                                                          AppColors.whiteText,
+                                                          AppColors.onAccent,
                                                       fontSize: 12,
                                                       fontWeight:
                                                           FontWeight.w700,
@@ -620,14 +620,17 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
                                                   ),
                                                   const SizedBox(width: 5),
                                                   GestureDetector(
-                                                    onTap: () => setState(
-                                                      () => _selectedTags
-                                                          .remove(tag),
-                                                    ),
-                                                    child: const Icon(
+                                                    onTap: () {
+                                                      _logClick('tag_remove');
+                                                      setState(
+                                                        () => _selectedTags
+                                                            .remove(tag),
+                                                      );
+                                                    },
+                                                    child: Icon(
                                                       Icons.close_rounded,
                                                       color:
-                                                          AppColors.whiteText,
+                                                          AppColors.onAccent,
                                                       size: 13,
                                                     ),
                                                   ),
@@ -682,11 +685,32 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 18),
             child: CommonButton(
               text: AppStrings.save.tr,
-              backgroundColor: AppColors.accentMint,
+              backgroundColor: AppColors.accentFill,
               onTap: _save,
             ),
           ),
+          const _RecordAd(AdPosition.bottom),
         ],
+      ),
+    );
+  }
+}
+
+class _RecordAd extends StatelessWidget {
+  const _RecordAd(this.position);
+
+  final AdPosition position;
+
+  @override
+  Widget build(BuildContext context) {
+    // Hidden, not removed, while typing: the same ad comes back afterwards.
+    return Visibility(
+      visible: MediaQuery.viewInsetsOf(context).bottom == 0,
+      maintainState: true,
+      child: DynamicAdWidget(
+        adLabel: ADLabelKey.recordBottomAd,
+        position: position,
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
       ),
     );
   }
@@ -711,14 +735,14 @@ class _UnitToggleChip extends StatelessWidget {
         width: 104,
         padding: const EdgeInsets.symmetric(vertical: 9),
         decoration: BoxDecoration(
-          color: selected ? AppColors.accentMint : AppColors.cardSurface,
+          color: selected ? AppColors.accentFill : AppColors.cardSurface,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Center(
           child: Text(
             label,
             style: TextStyle(
-              color: selected ? AppColors.whiteText : AppColors.secondaryText,
+              color: selected ? AppColors.onAccent : AppColors.secondaryText,
               fontSize: FontSizes.text14,
               fontWeight: FontWeight.w700,
             ),
@@ -749,9 +773,9 @@ class _RangeLegendRow extends StatelessWidget {
         SizedBox(
           width: 16,
           child: active
-              ? const Icon(
+              ? Icon(
                   Icons.arrow_right_rounded,
-                  color: AppColors.whiteText,
+                  color: AppColors.primaryText,
                   size: 18,
                 )
               : null,
@@ -761,7 +785,7 @@ class _RangeLegendRow extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              color: active ? AppColors.whiteText : AppColors.secondaryText,
+              color: active ? AppColors.primaryText : AppColors.secondaryText,
               fontSize: FontSizes.text13,
               fontWeight: active ? FontWeight.w700 : FontWeight.w400,
             ),
@@ -780,8 +804,10 @@ class _RangeLegendRow extends StatelessWidget {
           flex: 5,
           child: Text(
             value,
+            // Keeps "< 72" from turning into "72 >" in Arabic.
+            textDirection: TextDirection.ltr,
             style: TextStyle(
-              color: active ? AppColors.whiteText : AppColors.secondaryText,
+              color: active ? AppColors.primaryText : AppColors.secondaryText,
               fontSize: FontSizes.text13,
               fontWeight: active ? FontWeight.w700 : FontWeight.w400,
             ),
@@ -910,7 +936,7 @@ class _FlatDateTimePickerState extends State<_FlatDateTimePicker> {
 
   @override
   Widget build(BuildContext context) {
-    final dayFmt = DateFormat('MMM dd');
+    final dayFmt = AppDate.monthDay;
     final days = _daysForYear(_year);
     final dayIdx = days
         .indexWhere((d) => d.month == _month && d.day == _day)
@@ -921,6 +947,8 @@ class _FlatDateTimePickerState extends State<_FlatDateTimePicker> {
     return SizedBox(
       height: _itemExtent * 3,
       child: Row(
+        // Hour before minute in Arabic too.
+        textDirection: TextDirection.ltr,
         children: [
           // Year column (blocked after current year)
           Expanded(
@@ -1079,7 +1107,7 @@ class _FlatWheelColumn extends StatelessWidget {
                     labelBuilder(index),
                     style: TextStyle(
                       color: isSelected
-                          ? AppColors.whiteText
+                          ? AppColors.primaryText
                           : AppColors.secondaryText.withValues(alpha: 0.55),
                       fontSize: FontSizes.text15,
                       fontWeight: isSelected

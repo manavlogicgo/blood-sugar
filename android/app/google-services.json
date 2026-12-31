@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "772077926218",
+    "project_id": "blood-pressure-fd943",
+    "storage_bucket": "blood-pressure-fd943.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:772077926218:android:a0b86f11db8d998fec73b3",
+        "android_client_info": {
+          "package_name": "com.bloodsugar.tracker.blood_sugar_tracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDtKVykA5FtkADOqGAfdDlju8SlcvLfGSM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

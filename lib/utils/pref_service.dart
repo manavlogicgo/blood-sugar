@@ -10,6 +10,7 @@ class PrefService {
   static const String isIntroDone = 'is_intro_done';
   static const String isFirstTime = 'is_first_time';
   static const String appOpenCount = 'app_open_count';
+  static const String isDarkTheme = 'is_dark_theme';
 
   // ── Blood Sugar Preferences & Local Data ──────────────────────────────────
   static const String bloodSugarUnit = 'blood_sugar_unit'; // 'mg/dL' | 'mmol/l'
@@ -17,16 +18,32 @@ class PrefService {
   static const String savedTargetRanges = 'saved_target_ranges_v1';
   static const String savedNoteTags = 'saved_note_tags_v1';
   static const String lastFilterCondition = 'last_filter_condition';
-  static const String localBackupJson = 'local_backup_json_v1';
-  static const String lastBackupTime = 'last_backup_time_v1';
+
+  // ── Premium ───────────────────────────────────────────────────────────────
+  static const String isPremium = 'is_premium';
+  static const String offerShownDate = 'offer_shown_date';
+  static const String paywallCloseAdShown = 'paywall_close_ad_shown';
+
+  /// Name of an `InstallSource`; empty until Google Play has answered.
+  static const String installSource = 'install_source';
 
   // ── Rate Us ───────────────────────────────────────────────────────────────
   static const String rateUsSaveCount = 'rate_us_save_count';
   static const String rateUsHasHighRated = 'rate_us_has_high_rated';
+  static const String rateUsHasLowRated = 'rate_us_has_low_rated';
+
+  // ── App update ────────────────────────────────────────────────────────────
+  /// Version code of the soft update the user said no to.
+  static const String softUpdateRefused = 'soft_update_refused';
+
+  /// `<kind>|<version before>` of the update that was offered last.
+  static const String offeredUpdate = 'offered_update';
 
   // ── Ads ───────────────────────────────────────────────────────────────────
   static const String interDailyCount = 'inter_daily_count';
   static const String interDailyDate = 'inter_daily_date';
+  static const String adRevenueToday = 'ad_revenue_today';
+  static const String adRevenueDate = 'ad_revenue_date';
 
   static Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
@@ -42,7 +59,7 @@ class PrefService {
   }
 
   static bool get isFirstTimeAdUser {
-    final limit = RemoteConfigService.firstTimeUserOpenCount;
+    final limit = RemoteConfigService.ads.firstTimeUserOpenCount;
     return getInt(appOpenCount, defaultValue: 1) <= limit;
   }
 

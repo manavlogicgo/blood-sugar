@@ -5,10 +5,12 @@ import 'package:get/get.dart';
 import '../../constant/font_sizes.dart';
 import '../../data/models/blood_sugar_article_model.dart';
 import '../../services/ad_service/ad_label_key.dart';
+import '../../services/ad_service/back_ad_pop_scope.dart';
 import '../../services/ad_service/dynamic_ad_widget.dart';
 import '../../services/analytics/analytics_screen.dart';
 import '../../services/analytics/screen_analytics_mixin.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/app_theme.dart';
 import '../../utils/status_bar_color.dart';
 
 class ArticleDetailScreen extends StatefulWidget {
@@ -36,7 +38,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen>
     final isLightHeader = article.darkTitleText;
     final headerTextColor = isLightHeader
         ? AppColors.darkText
-        : AppColors.whiteText;
+        : AppColors.whiteColor;
     final overlayColor = isLightHeader
         ? Colors.black.withValues(alpha: 0.08)
         : Colors.white.withValues(alpha: 0.16);
@@ -91,16 +93,16 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen>
                             shape: const CircleBorder(),
                             child: InkWell(
                               customBorder: const CircleBorder(),
-                              onTap: () {
-                                logBackClick();
-                                Get.back();
-                              },
-                              child: Padding(
-                                padding: const EdgeInsets.all(9),
-                                child: Icon(
-                                  Icons.arrow_back_rounded,
-                                  color: headerTextColor,
-                                  size: 22,
+                              onTap: goBack,
+                              child: BackAdPopScope(
+                                buttonKey: backAdKey,
+                                child: Padding(
+                                  padding: const EdgeInsets.all(9),
+                                  child: Icon(
+                                    Icons.arrow_back_rounded,
+                                    color: headerTextColor,
+                                    size: 22,
+                                  ),
                                 ),
                               ),
                             ),
@@ -184,6 +186,12 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen>
                 ),
               ),
 
+              const DynamicAdWidget(
+                adLabel: ADLabelKey.articleDetailBottomAd,
+                position: AdPosition.top,
+                padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
+              ),
+
               // Article body
               Expanded(
                 child: SingleChildScrollView(
@@ -194,30 +202,29 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen>
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: AppColors.cardSurface,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
+                        decoration: AppTheme.card(16),
                         child: Text(
                           article.intro,
                           style: TextStyle(
-                            color: AppColors.whiteText,
+                            color: AppColors.primaryText,
                             fontSize: FontSizes.text14,
                             height: 1.58,
                           ),
                         ),
                       ),
                       const SizedBox(height: 14),
+                      const DynamicAdWidget(
+                        adLabel: ADLabelKey.articleDetailBottomAd,
+                        position: AdPosition.middle,
+                        padding: EdgeInsets.only(bottom: 14),
+                      ),
                       ...article.sections.map((section) {
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 14),
                           child: Container(
                             width: double.infinity,
                             padding: const EdgeInsets.all(16),
-                            decoration: BoxDecoration(
-                              color: AppColors.cardSurface,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
+                            decoration: AppTheme.card(16),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -236,7 +243,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen>
                                       child: Text(
                                         section.heading,
                                         style: TextStyle(
-                                          color: AppColors.whiteText,
+                                          color: AppColors.primaryText,
                                           fontSize: FontSizes.text17,
                                           fontWeight: FontWeight.w700,
                                         ),
@@ -263,7 +270,9 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen>
                 ),
               ),
               const DynamicAdWidget(
-                placement: ADLabelKey.articleDetailBottomAd,
+                adLabel: ADLabelKey.articleDetailBottomAd,
+                position: AdPosition.bottom,
+                padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
               ),
             ],
           ),

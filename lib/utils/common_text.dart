@@ -7,7 +7,7 @@ class CommonText extends StatelessWidget {
     super.key,
     this.fontSize = 14,
     this.fontWeight = FontWeight.w400,
-    this.color = AppColors.whiteText,
+    this.color,
     this.textAlign,
     this.maxLines,
     this.overflow,
@@ -18,7 +18,7 @@ class CommonText extends StatelessWidget {
   final String text;
   final double fontSize;
   final FontWeight fontWeight;
-  final Color color;
+  final Color? color;
   final TextAlign? textAlign;
   final int? maxLines;
   final TextOverflow? overflow;
@@ -35,7 +35,7 @@ class CommonText extends StatelessWidget {
       style: TextStyle(
         fontSize: fontSize,
         fontWeight: fontWeight,
-        color: color,
+        color: color ?? AppColors.primaryText,
         height: height,
         letterSpacing: letterSpacing,
       ),

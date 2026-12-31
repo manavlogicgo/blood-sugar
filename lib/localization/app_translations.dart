@@ -1,29 +1,58 @@
 import 'dart:ui';
+
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
-import 'languages/english.dart' as english;
-import 'languages/other_languages.dart';
+import 'languages/arabic.dart';
+import 'languages/chinese.dart';
+import 'languages/english.dart';
+import 'languages/french.dart';
+import 'languages/german.dart';
+import 'languages/hindi.dart';
+import 'languages/italian.dart';
+import 'languages/japanese.dart';
+import 'languages/korean.dart';
+import 'languages/polish.dart';
+import 'languages/portuguese.dart';
+import 'languages/russian.dart';
+import 'languages/spanish.dart';
+import 'languages/turkish.dart';
 
 class AppTranslations extends Translations {
   @override
   Map<String, Map<String, String>> get keys => _keys;
 
-  static final Map<String, Map<String, String>> _keys = {
-    'en': _withGetxPlaceholders(english.en),
-    'es': _withGetxPlaceholders({...english.en, ...esOverrides}),
-    'pt': _withGetxPlaceholders({...english.en, ...ptOverrides}),
-    'fr': _withGetxPlaceholders({...english.en, ...frOverrides}),
-    'de': _withGetxPlaceholders({...english.en, ...deOverrides}),
-    'hi': _withGetxPlaceholders({...english.en, ...hiOverrides}),
-    'ru': _withGetxPlaceholders({...english.en, ...ruOverrides}),
-    'tr': _withGetxPlaceholders({...english.en, ...trOverrides}),
-    'ja': _withGetxPlaceholders({...english.en, ...jaOverrides}),
-    'ko': _withGetxPlaceholders({...english.en, ...koOverrides}),
-    'it': _withGetxPlaceholders({...english.en, ...itOverrides}),
-    'pl': _withGetxPlaceholders({...english.en, ...plOverrides}),
-    'ar': _withGetxPlaceholders({...english.en, ...arOverrides}),
-    'zh': _withGetxPlaceholders({...english.en, ...zhOverrides}),
+  static const _languages = <String, Map<String, String>>{
+    'en': en,
+    'es': es,
+    'pt': pt,
+    'fr': fr,
+    'de': de,
+    'it': it,
+    'pl': pl,
+    'hi': hi,
+    'ru': ru,
+    'tr': tr,
+    'ja': ja,
+    'ko': ko,
+    'ar': ar,
+    'zh': zh,
   };
+
+  /// A text without a translation is shown in English.
+  static final Map<String, Map<String, String>> _keys = {
+    for (final MapEntry(key: code, value: texts) in _languages.entries)
+      code: _withGetxPlaceholders({...en, ...texts}),
+  };
+
+  static Iterable<Locale> get locales => _languages.keys.map(Locale.new);
+
+  /// The texts written for [code], without the English ones.
+  @visibleForTesting
+  static Map<String, String> textsOf(String code) => _languages[code]!;
+
+  /// The English text of [key], whatever language the app is in.
+  static String englishOf(String key) => en[key] ?? key;
 
   static Locale localeFor(String code) {
     final clean = code.trim().toLowerCase();

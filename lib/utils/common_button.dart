@@ -27,7 +27,7 @@ class CommonButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bg = enabled
-        ? (backgroundColor ?? AppColors.accentMint)
+        ? (backgroundColor ?? AppColors.accentFill)
         : AppColors.dividerColor;
     return SizedBox(
       width: double.infinity,
@@ -38,26 +38,31 @@ class CommonButton extends StatelessWidget {
         child: InkWell(
           onTap: enabled ? onTap : null,
           borderRadius: BorderRadius.circular(borderRadius),
-          child: Center(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (icon != null) ...[
-                  Icon(icon, color: textColor ?? AppColors.whiteText, size: 22),
-                  const SizedBox(width: 6),
-                ],
-                Text(
-                  text,
-                  style: TextStyle(
-                    color: enabled
-                        ? (textColor ?? AppColors.whiteText)
-                        : AppColors.secondaryText,
-                    fontSize: FontSizes.text16,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.6,
+          child: Container(
+            alignment: Alignment.center,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[
+                    Icon(icon, color: textColor ?? AppColors.onAccent, size: 22),
+                    const SizedBox(width: 6),
+                  ],
+                  Text(
+                    text,
+                    style: TextStyle(
+                      color: enabled
+                          ? (textColor ?? AppColors.onAccent)
+                          : AppColors.secondaryText,
+                      fontSize: FontSizes.text16,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.6,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
