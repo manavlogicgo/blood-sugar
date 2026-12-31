@@ -94,7 +94,11 @@ abstract class FullScreenAdManager<T extends AdWithoutView> {
   Future<bool> show(String adLabel, {VoidCallback? onShowed}) async {
     final state = WidgetsBinding.instance.lifecycleState;
     final inForeground = state == null || state == AppLifecycleState.resumed;
-    if (!isReady || !inForeground || ADService.isFullScreenAdShowing) {
+    // Premium may have started while the ad was loading.
+    if (!ADService.canShowAds ||
+        !isReady ||
+        !inForeground ||
+        ADService.isFullScreenAdShowing) {
       return false;
     }
     final ad = _ad!;

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "4660675719",
+    "project_id": "blood-sugar-diabetes-app",
+    "storage_bucket": "blood-sugar-diabetes-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:4660675719:android:fdd517d8ad968657e6a422",
+        "android_client_info": {
+          "package_name": "com.bloodsugar.diabetes.health"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDE2jbjEZgL_vPhw6nhKJgDiwmg1xZNvYY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

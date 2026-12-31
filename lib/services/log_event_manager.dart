@@ -6,6 +6,7 @@ import 'ad_service/ad_format.dart';
 import 'ad_service/ad_label_key.dart';
 import 'ad_service/ad_managers/revenue_threshold_manager.dart';
 import 'firebase_service.dart';
+import 'marketing/meta_service.dart';
 
 /// How the user left a screen.
 enum BackSource { button, system }
@@ -84,14 +85,12 @@ class LogEventManager {
       );
 
   // ── Onboarding ────────────────────────────────────────────────────────────
-  static const String onboardingUnitSelect = 'onboarding_unit_select_click';
-
-  static void logOnboardingUnitSelect(String unit) =>
-      _logEvent(onboardingUnitSelect, {'unit': unit});
-
-  /// `onboarding_1_next_click`, `onboarding_2_next_click`, ...
-  static void logOnboardingNextClick(int page, String unit) =>
-      _logEvent('onboarding_${page}_next_click', {'unit': unit});
+  // The pages log `onboarding_1_view`, `onboarding_1_next_click`,
+  // `onboarding_1_skip_click`, ... with the general methods above.
+  static void logUnitScreenSelect(String unit) =>
+      _logEvent('unit_screen_select_click', {'unit': unit});
+  static void logUnitScreenNext(String unit) =>
+      _logEvent('unit_screen_next_click', {'unit': unit});
 
   // ── Home & Navigation ─────────────────────────────────────────────────────
   static const String homeTabChange = 'home_tab_change';
@@ -175,19 +174,42 @@ class LogEventManager {
   // ── Paywall & Offer Dialog ────────────────────────────────────────────────
   /// `paywall_plan_select`, `paywall_purchase_success`, ... Plan events get
   /// `PremiumController.planDetails`.
-  static void logPaywall(String action, [Map<String, dynamic>? params]) =>
-      _logEvent('paywall_$action', params);
+  static void logPaywall(String action, [Map<String, dynamic>? params]) {
+    _logEvent('paywall_$action', params);
+    final own = _ownPaywallEvents[action];
+    final entry = params?['paywall_source'];
+    if (own != null && entry != null) {
+      _logEvent('${entry}_paywall_$own', params);
+    }
+  }
+
+  /// Also sent under a name of its own for each way to the paywall:
+  /// `onboarding_paywall_close`, `reopen_paywall_purchase`, ...
+  static const _ownPaywallEvents = {
+    'plan_select': 'plan_select',
+    'continue_click': 'continue',
+    'close_click': 'close',
+    'purchase_success': 'purchase',
+  };
+
+  /// `onboarding_paywall_show`, `reopen_paywall_show`, `inapp_paywall_show`.
+  static void logPaywallShow(String entry, [Map<String, dynamic>? params]) =>
+      _logEvent('${entry}_paywall_show', params);
 
   static void logOfferDialog(String action, [Map<String, dynamic>? params]) =>
       _logEvent('offer_dialog_$action', params);
 
-  /// Every purchase, also a free trial, where [amount] is 0.
+  /// Every purchase, also a free trial, where [amount] is 0. It is null when
+  /// Google Play no longer tells the price.
+  ///
+  /// There is no GA4 `purchase` event on purpose: Firebase logs
+  /// `in_app_purchase` by itself, and both together count the money twice.
   static void logPurchaseSuccess({
     required String planId,
     required String productId,
     required String purchaseType,
-    required double amount,
-    required String currency,
+    required double? amount,
+    required String? currency,
     required bool isTrial,
     required String source,
   }) {
@@ -199,6 +221,10 @@ class LogEventManager {
       'is_trial': isTrial,
       'source': source,
     };
+    if (amount == null || currency == null) {
+      _logEvent('purchase_success', params);
+      return;
+    }
     onEvent?.call(
       'purchase_success',
       {...params, 'value': amount, 'currency': currency},
@@ -207,36 +233,6 @@ class LogEventManager {
       'purchase_success',
       value: amount,
       currency: currency,
-      params: params,
-    );
-  }
-
-  /// Standard GA4 purchase, for revenue reports. Only when money was paid.
-  static void logPurchase({
-    required String planId,
-    required String productId,
-    required String planType,
-    required double amount,
-    required String currency,
-    required String source,
-    String? transactionId,
-  }) {
-    final params = {
-      'plan_id': planId,
-      'plan_type': planType,
-      'source': source,
-    };
-    onEvent?.call('purchase', {
-      ...params,
-      'value': amount,
-      'currency': currency,
-      'transaction_id': ?transactionId,
-    });
-    FirebaseService.logPurchase(
-      productId: productId,
-      amount: amount,
-      currency: currency,
-      transactionId: transactionId,
       params: params,
     );
   }
@@ -311,12 +307,17 @@ class LogEventManager {
     if (action != 'click') _logEvent('ad_$action', params);
   }
 
-  static void trackAdRequest(String adLabel, AdFormat format, String unitId) =>
-      _logEvent('track_ad_request', {
-        ..._adParams(adLabel, format),
-        'ad_platform': 'Admob',
-        'ad_unit_id': unitId,
-      });
+  static void trackAdRequest(String adLabel, AdFormat format, String unitId) {
+    final params = {
+      ..._adParams(adLabel, format),
+      'ad_platform': 'Admob',
+      'ad_unit_id': unitId,
+    };
+    _logEvent('track_ad_request', params);
+    if (adLabel == ADLabelKey.splashStart) {
+      _logEvent('${_placementKey(adLabel)}_ad_request', params);
+    }
+  }
 
   static void trackAdMatchedRequest(String adLabel, AdFormat format, Ad ad) =>
       _logEvent('track_ad_matched_request', {
@@ -388,6 +389,15 @@ class LogEventManager {
       'precision': precision.index,
     };
     onEvent?.call('ad_impression', params);
+    MetaService.logAdImpression(
+      revenue: revenue,
+      currency: currency,
+      adFormat: format.label,
+      adLabel: adLabel,
+      adUnitId: ad.adUnitId,
+      network: params['network'] as String,
+      adSource: params['ad_source'] as String,
+    );
     FirebaseService.logRevenue(
       'ad_impression',
       value: revenue,

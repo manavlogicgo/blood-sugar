@@ -17,6 +17,14 @@ const Map<String, String> tr = {
   AppStrings.languageOptions: 'Dil seçenekleri',
   AppStrings.chooseLanguage: 'Dilini seç',
   AppStrings.chooseLanguageDesc: 'Daha sonra Ayarlar\'dan değiştirebilirsin',
+  AppStrings.skip: 'Geç',
+  AppStrings.getStarted: 'BAŞLA',
+  AppStrings.onboardingTitle1: 'Kan şekerini kolayca kaydet',
+  AppStrings.onboardingSubtitle1: 'Günlük ölçümlerini öğün durumu ve notlarla saniyeler içinde ekle',
+  AppStrings.onboardingTitle2: 'Trendleri ve aralıkları izle',
+  AppStrings.onboardingSubtitle2: 'İlerlemeni görmek için net grafikleri ve renkli durum aralıklarını incele',
+  AppStrings.onboardingTitle3: 'Bilgiler ve gizli kayıtlar',
+  AppStrings.onboardingSubtitle3: 'Tüm kayıtların cihazında güvenle saklanırken faydalı sağlık rehberlerini keşfet',
   AppStrings.selectUnitTitle: 'Kan şekeri\nbirimini seç',
   AppStrings.selectUnitSubtitle:
       'İstediğin zaman "Ayarlar"dan\nda değiştirebilirsin',
@@ -43,6 +51,13 @@ const Map<String, String> tr = {
   AppStrings.recordSaved: 'Kayıt kaydedildi',
   AppStrings.recordUpdated: 'Kayıt güncellendi',
   AppStrings.recordDeleted: 'Kayıt silindi',
+  AppStrings.badgeAdded: 'Etiket eklendi',
+  AppStrings.badgeRemoved: 'Etiket kaldırıldı',
+  AppStrings.badgeExists: 'Bu etiket zaten var',
+  AppStrings.pressBackAgainToExit: 'Çıkmak için tekrar geri tuşuna bas',
+  AppStrings.noInternetTitle: 'İnternet bağlantısı yok',
+  AppStrings.noInternetMsg: 'Devam etmek için Wi-Fi veya mobil veriyi aç.',
+  AppStrings.stillNoInternet: 'Hâlâ internet bağlantısı yok',
   AppStrings.statusLow: 'Düşük',
   AppStrings.statusNormal: 'Normal',
   AppStrings.statusPreDiabetes: 'Prediyabet',
@@ -60,6 +75,7 @@ const Map<String, String> tr = {
   AppStrings.forUnspecified: 'Belirtilmemiş tüm durumlar için',
   AppStrings.specified: 'Belirtilenler',
   AppStrings.unitLabel: 'birim: {unit}',
+  AppStrings.infoAndKnowledge: 'BİLGİ VE ÖNERİLER',
   AppStrings.settings: 'Ayarlar',
   AppStrings.more: 'Diğer',
   AppStrings.sugarTargetRange: 'Şeker hedef aralığı',
@@ -74,7 +90,7 @@ const Map<String, String> tr = {
   AppStrings.version: 'Sürüm {version}',
   AppStrings.noRecordsToExport: 'Dışa aktarmak için en az 1 kayıt ekle',
   AppStrings.goPremium: 'Premium\'a geç',
-  AppStrings.premiumCardDesc: 'Reklamları kaldır ve kayıtlarını dışa aktar',
+  AppStrings.premiumCardDesc: 'Tüm uygulamayı reklamsız kullan',
   AppStrings.premiumActive: 'Premium etkin',
   AppStrings.premiumActiveDesc: 'Desteğin için teşekkürler!',
   AppStrings.continueBtn: 'DEVAM ET',
@@ -96,8 +112,6 @@ const Map<String, String> tr = {
   AppStrings.shortcutUninstall: 'Kaldır',
   AppStrings.uninstallWaitTitle: 'Bekle! Gitmeden önce',
   AppStrings.uninstallWaitDesc: 'Kaldırırsan bunları kaybedeceksin:',
-  AppStrings.uninstallRecordsWarning:
-      'Bu telefondan {count} kayıtlı ölçüm silinecek',
   AppStrings.perkTrack: 'Kan şekeri takibi',
   AppStrings.perkTrackDesc: 'Ölçümünü saniyeler içinde kaydet',
   AppStrings.perkHistory: 'Grafikler ve geçmiş',
@@ -170,7 +184,29 @@ const Map<String, String> tr = {
   AppStrings.tagMorning: 'Sabah',
   AppStrings.tagDaytime: 'Gündüz',
   AppStrings.tagEvening: 'Akşam',
-  AppStrings.shareText: '{app} ile kan şekerini kolayca takip et!',
+  AppStrings.shareText: '🩸 {app} ile kan şekerini kolayca takip et!\n\n'
+      'Ölçümlerini saniyeler içinde kaydet, grafiklerini ve geçmişini gör, basit sağlık rehberlerini oku.\n\n'
+      'Uygulamayı buradan indir:',
+  AppStrings.articlesUnavailable:
+      'Makaleler yüklenemedi. Lütfen tekrar dene.',
+
+  // Export
+  AppStrings.reportTitle: 'Kan Şekeri Raporu',
+  AppStrings.reportCreated: 'Oluşturulma',
+  AppStrings.reportPeriod: 'Dönem',
+  AppStrings.highest: 'En yüksek',
+  AppStrings.lowest: 'En düşük',
+  AppStrings.reportNumber: 'No',
+  AppStrings.date: 'Tarih',
+  AppStrings.time: 'Saat',
+  AppStrings.weekday: 'Gün',
+  AppStrings.status: 'Durum',
+  AppStrings.normalRange: 'Normal aralık',
+  AppStrings.madeWith: '{app} ile oluşturuldu',
+  AppStrings.exportShareText: '📊 Bu benim kan şekeri raporum.\n\n'
+      '{app} ile oluşturuldu. Ölçümlerini kaydet, grafiklerini gör ve bunun gibi bir rapor paylaş.\n\n'
+      'Uygulamayı buradan indir:',
+
   AppStrings.updateReady: 'Güncelleme hazır',
   AppStrings.restart: 'Yeniden başlat',
 };

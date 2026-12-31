@@ -8,6 +8,7 @@ import '../../services/analytics/screen_analytics_mixin.dart';
 import '../../services/log_event_manager.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/app_sheet.dart';
+import '../../utils/app_toast.dart';
 import '../../utils/common_button.dart';
 import '../../utils/common_textfield.dart';
 import 'notes_tag_sheet.dart';
@@ -46,9 +47,13 @@ class _EditNotesTagsScreenState extends State<EditNotesTagsScreen>
       context: context,
       builder: (_) => const _AddBadgeSheet(),
     );
-    if (added != null && !_tags.contains(added) && mounted) {
-      setState(() => _tags.add(added));
+    if (added == null || !mounted) return;
+    if (_tags.contains(added)) {
+      AppToast.show(AppStrings.badgeExists.tr);
+      return;
     }
+    setState(() => _tags.add(added));
+    AppToast.show(AppStrings.badgeAdded.tr);
   }
 
   @override
@@ -112,6 +117,7 @@ class _EditNotesTagsScreenState extends State<EditNotesTagsScreen>
                         onRemove: () {
                           _logClick('remove');
                           setState(() => _tags.removeAt(index));
+                          AppToast.show(AppStrings.badgeRemoved.tr);
                         },
                       );
                       return LongPressDraggable<int>(

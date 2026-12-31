@@ -14,22 +14,6 @@ Color? _scaffoldColor(WidgetTester tester) =>
 void main() {
   tearDown(resetApp);
 
-  testWidgets('onboarding toggle switches theme and saves it', (tester) async {
-    await startApp(tester, {'is_language_done': true});
-    expect(Get.currentRoute, AppRoutes.onboarding);
-    final light = AppColors.appBackground;
-    expect(_scaffoldColor(tester), light);
-
-    await tester.tap(find.byType(DarkModeTile));
-    await tester.pumpAndSettle();
-
-    expect(_scaffoldColor(tester), isNot(light));
-    expect(_scaffoldColor(tester), AppColors.appBackground);
-    expect(PrefService.getBool(PrefService.isDarkTheme), isTrue);
-    final context = tester.element(find.byType(DarkModeTile));
-    expect(Theme.of(context).brightness, Brightness.dark);
-  });
-
   testWidgets('settings toggle recolors every home tab', (tester) async {
     await startApp(tester, {
       'is_language_done': true,

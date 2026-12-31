@@ -39,7 +39,7 @@ Map<String, String> adsConfig(
         'ads_data': {
           for (final label in ADLabelKey.placements.keys)
             // The next page is set inside its onboarding page.
-            if (label != ADLabelKey.onboarding1NextPage)
+            if (!label.endsWith('_next_page'))
               label: {'enable_ads': false},
           ...placements,
         },
@@ -420,6 +420,54 @@ void main() {
     expect(formats(), isEmpty);
   });
 
+  for (final owns in [true, false]) {
+    testWidgets(
+        owns
+            ? 'premium after a reinstall: not one ad is even requested'
+            : 'the same without premium does show ads', (tester) async {
+      final sdk = FakeAdsSdk(tester);
+      await startApp(
+        tester,
+        {...homePrefs, 'app_open_count': 5},
+        ownsPremium: owns,
+        // Slower than the shortest splash.
+        playAnswersAfter: const Duration(seconds: 3),
+        settle: false,
+        remoteConfig: adsConfig({
+          'splash_start': {'ad_unit_id': 'splash'},
+          'home_bottom': {'adsType': 'banner', 'layout': 'standard'},
+          'record_save_ad': {'force_ad': true, 'ad_unit_id': 'save'},
+        }),
+      );
+      expect(sdk.requested, isEmpty); // Google Play has not answered yet.
+      for (var i = 0; i < 30; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      if (!owns) {
+        expect(sdk.requested, contains('splash'));
+        await sdk.send(sdk.lastAdId, 'onAdDismissedFullScreenContent');
+        await tester.pumpAndSettle();
+        return;
+      }
+      expect(Get.currentRoute, AppRoutes.home);
+      await ADService.showInterstitial(ADLabelKey.recordSaveAd);
+      expect(await ADService.showPaywallCloseAd('interstitial'), isFalse);
+      for (final state in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await tester.pumpAndSettle();
+      expect(sdk.requested, isEmpty);
+      expect(find.byType(AdWidget), findsNothing);
+    });
+  }
+
   testWidgets('interstitial: counter, unit order and every event',
       (tester) async {
     final sdk = FakeAdsSdk(tester);
@@ -692,7 +740,9 @@ void main() {
     await sdk.send(sdk.lastAdId, 'onAdImpression');
     await tester.tap(find.byIcon(Icons.chevron_right_rounded));
     await sdk.pump();
-    expect(Get.currentRoute, AppRoutes.home);
+    await tester.pumpAndSettle();
+    expect(Get.currentRoute, AppRoutes.onboarding);
+    expect(find.text('Track Trends & Ranges'), findsOneWidget);
     expect(
       sdk.events,
       containsAllInOrder([
@@ -700,7 +750,7 @@ void main() {
         'onboarding_1_next_page_ad_load',
         'onboarding_1_next_page_ad_show',
         'onboarding_1_next_page_ad_close',
-        'home_view',
+        'onboarding_2_view',
       ]),
     );
     expect(sdk.events.where((e) => e == 'onboarding_1_view'), hasLength(1));

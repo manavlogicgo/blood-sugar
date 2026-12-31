@@ -1,4 +1,3 @@
-import 'package:blood_sugar_tracker/constant/app_strings.dart';
 import 'package:blood_sugar_tracker/data/models/language_model.dart';
 import 'package:blood_sugar_tracker/localization/app_translations.dart';
 import 'package:blood_sugar_tracker/ui/record/notes_tag_sheet.dart';
@@ -6,11 +5,6 @@ import 'package:blood_sugar_tracker/utils/app_date.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
-
-/// English on purpose: the Info part.
-const _englishOnly = {
-  AppStrings.infoAndKnowledge,
-};
 
 void main() {
   tearDown(Get.reset);
@@ -25,7 +19,7 @@ void main() {
       final texts = AppTranslations.textsOf(language.code);
       final missing =
           english.keys.toSet().difference(texts.keys.toSet());
-      expect(missing.difference(_englishOnly), isEmpty);
+      expect(missing, isEmpty);
       expect(texts.keys.toSet().difference(english.keys.toSet()), isEmpty);
       for (final MapEntry(:key, :value) in texts.entries) {
         expect(value.trim(), isNotEmpty, reason: key);

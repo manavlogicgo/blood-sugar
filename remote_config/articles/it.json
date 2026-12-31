@@ -1,0 +1,281 @@
+{
+ "badge_text": "GUIDA ALLA SALUTE",
+ "note_text": "Queste sono informazioni generali, non un consiglio medico. I tuoi obiettivi possono essere diversi. Chiedi sempre al tuo medico prima di cambiare alimentazione, attività fisica o farmaci.",
+ "sources_text": "Fonti",
+ "articles": [
+  {
+   "id": "normal_levels",
+   "title": "Valori normali della glicemia",
+   "intro": "La glicemia (lo zucchero nel sangue) sale e scende per tutto il giorno. Di solito è più bassa prima di colazione e più alta dopo un pasto. Questi numeri ti aiutano a capire le tue misurazioni.",
+   "sections": [
+    {
+     "heading": "Senza diabete",
+     "body": "• A digiuno (senza mangiare da almeno 8 ore): 99 mg/dL (5.5 mmol/L) o meno\n• 2 ore dopo aver bevuto il glucosio del test: meno di 140 mg/dL (7.8 mmol/L)"
+    },
+    {
+     "heading": "Obiettivi comuni con il diabete",
+     "body": "• Prima di un pasto: da 80 a 130 mg/dL (da 4.4 a 7.2 mmol/L)\n• Da 1 a 2 ore dopo l’inizio di un pasto: meno di 180 mg/dL (10.0 mmol/L)\n\nQuesti valori riguardano molti adulti, ma non le donne in gravidanza. Bambini, anziani e donne in gravidanza hanno spesso altri obiettivi."
+    },
+    {
+     "heading": "Quando è troppo bassa o troppo alta",
+     "body": "• Troppo bassa: meno di 70 mg/dL (3.9 mmol/L)\n• Troppo alta per la maggior parte delle persone con diabete: più di 180 mg/dL (10.0 mmol/L)\n\nUn solo valore alto non significa che hai il diabete. Parlane con il tuo medico se succede spesso."
+    }
+   ]
+  },
+  {
+   "id": "learn_diabetes",
+   "title": "Conoscere il diabete",
+   "intro": "Il diabete è una malattia di lunga durata in cui c’è troppo zucchero nel sangue. Nel 2022, circa 830 milioni di persone nel mondo convivevano con questa malattia.",
+   "sections": [
+    {
+     "heading": "Cosa succede nel corpo",
+     "body": "Il corpo trasforma gran parte del cibo in zucchero, chiamato anche glucosio. L’insulina, un ormone prodotto dal pancreas, porta questo zucchero dal sangue alle cellule per dare loro energia.\n\nNel diabete il corpo produce troppo poca insulina o non riesce a usarla bene. Così lo zucchero resta nel sangue."
+    },
+    {
+     "heading": "Come si scopre",
+     "body": "Il medico conferma il diabete con un esame del sangue in laboratorio:\n• Glicemia a digiuno: 126 mg/dL (7.0 mmol/L) o più\n• HbA1c: 6.5% o più\n\nL’HbA1c mostra la tua glicemia media di circa gli ultimi 3 mesi. Un misuratore per uso domestico non può confermare il diabete."
+    },
+    {
+     "heading": "Vivere bene con il diabete",
+     "body": "Alimentazione sana, movimento regolare, farmaci giusti e controlli regolari aiutano molte persone con diabete a vivere una vita lunga e attiva."
+    }
+   ]
+  },
+  {
+   "id": "signs_diabetes",
+   "title": "I principali segnali del diabete",
+   "intro": "I segnali del diabete di tipo 2 possono comparire lentamente nel corso degli anni, e molte persone non ne hanno. I segnali del tipo 1 possono iniziare in fretta, in pochi giorni o settimane.",
+   "sections": [
+    {
+     "heading": "Segnali comuni",
+     "body": "• Avere molta sete\n• Urinare più spesso\n• Avere molta fame, anche dopo aver mangiato\n• Sentirsi molto stanchi\n• Vista offuscata\n• Ferite che non guariscono\n• Molte infezioni\n• Perdere peso senza volerlo"
+    },
+    {
+     "heading": "Quando andare dal medico",
+     "body": "Chiedi un esame della glicemia se noti uno di questi segnali. L’esame è una buona idea anche senza segnali, se ci sono casi di diabete in famiglia o se sei in sovrappeso."
+    },
+    {
+     "heading": "Chiedi aiuto subito",
+     "body": "Vai subito dal medico o in ospedale se la glicemia alta è accompagnata da vomito, mal di pancia, difficoltà a respirare, alito che sa di frutta o confusione."
+    }
+   ]
+  },
+  {
+   "id": "types_diabetes",
+   "title": "I tipi più comuni di diabete",
+   "intro": "Esistono diversi tipi di diabete. Sapere qual è il tuo aiuta te e il tuo medico a scegliere le cure giuste.",
+   "sections": [
+    {
+     "heading": "Tipo 1",
+     "body": "Il sistema immunitario attacca le cellule che producono insulina. Spesso inizia nei bambini e nei giovani adulti, ma può comparire a qualsiasi età. Chi ha il tipo 1 ha bisogno di insulina ogni giorno."
+    },
+    {
+     "heading": "Tipo 2",
+     "body": "È il tipo più comune. Il corpo non usa bene l’insulina e può non produrne abbastanza. Alimentazione sana, movimento e farmaci aiutano a tenerlo sotto controllo."
+    },
+    {
+     "heading": "Diabete in gravidanza",
+     "body": "Si chiama anche diabete gestazionale. Di solito i medici fanno l’esame per scoprirlo tra le settimane 24 e 28. Spesso scompare dopo il parto, ma il rischio di avere in seguito il diabete di tipo 2 è più alto."
+    }
+   ]
+  },
+  {
+   "id": "low_blood_sugar",
+   "title": "Glicemia bassa: cosa fare",
+   "intro": "Per la maggior parte delle persone con diabete, una glicemia sotto 70 mg/dL (3.9 mmol/L) è troppo bassa. Può diventare pericolosa in fretta, quindi agisci subito.",
+   "sections": [
+    {
+     "heading": "Segnali di glicemia bassa",
+     "body": "• Tremori o sudorazione\n• Battito del cuore veloce\n• Fame\n• Mal di testa o capogiri\n• Confusione o irritabilità"
+    },
+    {
+     "heading": "La regola del 15-15",
+     "body": "• Mangia o bevi 15 grammi di zucchero ad azione rapida, per esempio mezzo bicchiere di succo di frutta (120 ml), 1 cucchiaio di zucchero o miele, oppure compresse di glucosio.\n• Aspetta 15 minuti e misura di nuovo.\n• È ancora sotto 70 mg/dL (3.9 mmol/L)? Ripeti.\n• Quando è normale, fai un piccolo spuntino o il pasto successivo.\n\nI bambini piccoli hanno bisogno di meno zucchero. Chiedi al tuo medico quanto."
+    },
+    {
+     "heading": "Quando è un’emergenza",
+     "body": "Se una persona sviene, ha le convulsioni o non riesce a deglutire, non darle né cibo né bevande. Chiama subito i servizi di emergenza. Usa il glucagone se ce l’hai e sai come fare."
+    }
+   ]
+  },
+  {
+   "id": "high_blood_sugar",
+   "title": "Glicemia alta: cosa fare",
+   "intro": "Per la maggior parte delle persone con diabete, una glicemia sopra 180 mg/dL (10.0 mmol/L) è troppo alta. Se resta alta a lungo, può danneggiare il corpo.",
+   "sections": [
+    {
+     "heading": "Perché sale",
+     "body": "• Mangiare più del previsto\n• Muoversi meno del solito\n• Saltare i farmaci o l’insulina\n• Essere malati\n• Stress"
+    },
+    {
+     "heading": "Cosa puoi fare",
+     "body": "• Bevi acqua.\n• Prendi i farmaci come ti ha detto il medico.\n• Misura di nuovo e annota il valore.\n• Fai una passeggiata se ti senti bene.\n\nSopra 240 mg/dL (13.3 mmol/L), controlla i chetoni nelle urine se il tuo medico ti ha detto di farlo. Non fare attività fisica se hai i chetoni."
+    },
+    {
+     "heading": "Chiedi aiuto subito",
+     "body": "Vomito, mal di pancia, difficoltà a respirare, alito che sa di frutta o forte sonnolenza possono essere segnali di un problema grave chiamato chetoacidosi. Vai subito in ospedale."
+    }
+   ]
+  },
+  {
+   "id": "test_at_home",
+   "title": "Misura la glicemia a casa",
+   "intro": "Misurare a casa mostra come cibo, movimento, stress e farmaci cambiano la tua glicemia. Il tuo medico può dirti ogni quanto misurarla.",
+   "sections": [
+    {
+     "heading": "Come misurare",
+     "body": "• Lava le mani con il sapone e asciugale bene.\n• Inserisci una striscia reattiva nuova nel misuratore.\n• Pungi il lato del polpastrello. Lì fa meno male.\n• Tocca la goccia di sangue con la striscia e aspetta il risultato.\n• Salva la misurazione in questa app."
+    },
+    {
+     "heading": "I momenti giusti per misurare",
+     "body": "• Al risveglio, prima di mangiare\n• Prima di un pasto\n• 2 ore dopo l’inizio di un pasto\n• Prima di dormire"
+    },
+    {
+     "heading": "Per risultati migliori",
+     "body": "Controlla la data di scadenza delle strisce reattive e tienile all’asciutto. Non condividere mai la lancetta o il pungidito con un’altra persona."
+    },
+    {
+     "heading": "Usa la cronologia",
+     "body": "Scegli la condizione giusta per ogni misurazione nell’app. Così puoi vedere come cambiano i valori e mostrarlo al tuo medico."
+    }
+   ]
+  },
+  {
+   "id": "dietary_advice",
+   "title": "Consigli alimentari per il diabete",
+   "intro": "Non hai bisogno di cibi speciali. Pasti semplici, nella giusta quantità e a orari regolari aiutano a mantenere stabile la glicemia.",
+   "sections": [
+    {
+     "heading": "Il metodo del piatto",
+     "body": "Prendi un piatto di circa 9 pollici (23 cm):\n• Metà: verdure come verdure a foglia, peperoni, carote o fagiolini\n• Un quarto: proteine come pesce, pollo, uova, tofu o fagioli\n• Un quarto: carboidrati con fibre come riso integrale, cereali integrali o frutta"
+    },
+    {
+     "heading": "Mangiane di meno",
+     "body": "• Bevande zuccherate e succhi\n• Dolci e torte\n• Pane bianco e riso bianco\n• Cibi fritti e molto salati"
+    },
+    {
+     "heading": "Piccole abitudini che aiutano",
+     "body": "• Bevi acqua durante i pasti.\n• Non saltare i pasti se prendi insulina o farmaci che possono causare glicemia bassa.\n• Misura 2 ore dopo un pasto per vedere che effetto ha un cibo su di te."
+    }
+   ]
+  },
+  {
+   "id": "carb_intake",
+   "title": "Diabete e carboidrati",
+   "intro": "I carboidrati modificano la glicemia più delle altre parti del cibo. Non devi smettere di mangiarli. Contano il tipo e la quantità.",
+   "sections": [
+    {
+     "heading": "Dove si trovano i carboidrati",
+     "body": "• Amido: pane, riso, pasta, patate, mais\n• Zucchero: dolci, bevande zuccherate, frutta, latte\n• Fibre: verdure, fagioli, cereali integrali, frutta a guscio"
+    },
+    {
+     "heading": "Scelte migliori",
+     "body": "Scegli cibi con molte fibre, come fagioli, cereali integrali e frutta intera. Le fibre rallentano il passaggio dello zucchero nel sangue. La frutta intera è meglio del succo."
+    },
+    {
+     "heading": "Contare i carboidrati",
+     "body": "Cerca la quantità totale di “carboidrati” sull’etichetta del cibo e controlla la porzione indicata. Se fai l’insulina ai pasti, il tuo medico o dietista può insegnarti ad adattarla ai carboidrati che mangi."
+    }
+   ]
+  },
+  {
+   "id": "prediabetes",
+   "title": "Conoscere il prediabete",
+   "intro": "Nel prediabete la glicemia è più alta del normale, ma non abbastanza da essere diabete. È un avvertimento, e puoi ancora fare molto.",
+   "sections": [
+    {
+     "heading": "I numeri",
+     "body": "• Glicemia a digiuno: da 100 a 125 mg/dL (da 5.6 a 6.9 mmol/L)\n• HbA1c: da 5.7% a 6.4%\n\nLa maggior parte delle persone con prediabete non ha segnali, quindi solo un esame del sangue può rivelarlo."
+    },
+    {
+     "heading": "Come ridurre il rischio",
+     "body": "In un grande studio su persone ad alto rischio, alimentazione sana, più movimento e la perdita di un po’ di peso hanno ridotto la probabilità di diabete di tipo 2 del 58%.\n\n• Se sei in sovrappeso, cerca di perdere dal 5% al 7% del tuo peso.\n• Muoviti per 150 minuti alla settimana, per esempio 30 minuti di camminata veloce per 5 giorni."
+    },
+    {
+     "heading": "Cosa fare adesso",
+     "body": "Chiedi al tuo medico ogni quanto fare l’esame. Non fumare e cerca di dormire bene."
+    }
+   ]
+  },
+  {
+   "id": "sick_days",
+   "title": "Quando sei malato",
+   "intro": "Un raffreddore, l’influenza, il COVID-19 o un’altra infezione possono far salire la glicemia, anche se mangi meno. Prepara un piano con il tuo medico prima di ammalarti.",
+   "sections": [
+    {
+     "heading": "Cosa fare",
+     "body": "• Non sospendere l’insulina o i farmaci, a meno che non te lo dica il medico.\n• Misura la glicemia più spesso del solito.\n• Bevi molta acqua.\n• Cerca di fare piccoli pasti.\n• Riposa."
+    },
+    {
+     "heading": "Da tenere in casa",
+     "body": "• Farmaci e strisce reattive a sufficienza\n• Strisce per i chetoni, se ti servono\n• Qualcosa di dolce in caso di glicemia bassa\n• Il numero di telefono del tuo medico"
+    },
+    {
+     "heading": "Chiama il tuo medico",
+     "body": "• Continui a vomitare o hai la diarrea.\n• Hai la febbre da 24 ore.\n• La glicemia resta alta o diventa troppo bassa.\n• Trovi i chetoni.\n\nSe fai fatica a respirare o ti senti confuso, vai subito in ospedale."
+    }
+   ]
+  },
+  {
+   "id": "complications",
+   "title": "Come prevenire le complicanze",
+   "intro": "La glicemia alta per molti anni può danneggiare i vasi sanguigni e i nervi. Una buona cura riduce molto questo rischio.",
+   "sections": [
+    {
+     "heading": "Cosa può essere colpito",
+     "body": "• Cuore e cervello: infarto e ictus\n• Occhi: perdita della vista\n• Reni: malattia renale\n• Nervi e piedi: dolore, intorpidimento, ferite che guariscono lentamente\n• Bocca: malattia delle gengive"
+    },
+    {
+     "heading": "Come proteggerti",
+     "body": "• Mantieni glicemia, pressione e colesterolo entro i tuoi obiettivi.\n• Non fumare.\n• Fai attività fisica per almeno 150 minuti alla settimana.\n• Prendi i farmaci come ti ha detto il medico."
+    },
+    {
+     "heading": "Controlli da ricordare",
+     "body": "• Guarda i tuoi piedi ogni giorno.\n• Fai controllare gli occhi almeno una volta all’anno.\n• Chiedi al tuo medico quali esami fare per i reni.\n• Vai dal dentista regolarmente."
+    }
+   ]
+  },
+  {
+   "id": "break_myths",
+   "title": "Falsi miti sul diabete",
+   "intro": "Molte persone credono cose sul diabete che non sono vere. Ecco i fatti.",
+   "sections": [
+    {
+     "heading": "Mito: solo lo zucchero causa il diabete",
+     "body": "Realtà: lo zucchero da solo non è la causa. Il tipo 1 inizia quando il sistema immunitario attacca le cellule che producono insulina. Nel tipo 2 contano la famiglia, il peso e il poco movimento. Bere molte bevande zuccherate, però, aumenta comunque il rischio."
+    },
+    {
+     "heading": "Mito: non puoi mai mangiare carboidrati o dolci",
+     "body": "Realtà: puoi mangiare carboidrati nella giusta quantità. Un piccolo dolce ogni tanto può far parte di un’alimentazione sana."
+    },
+    {
+     "heading": "Mito: usare l’insulina significa aver fallito",
+     "body": "Realtà: il tipo 2 può cambiare nel tempo, e molte persone hanno bisogno di insulina più avanti. È una cura, non una punizione."
+    },
+    {
+     "heading": "Mito: se avessi il diabete, te ne accorgeresti",
+     "body": "Realtà: molte persone con il tipo 2 non hanno segnali. Un esame del sangue è l’unico modo per saperlo."
+    }
+   ]
+  },
+  {
+   "id": "medicines",
+   "title": "Farmaci per il diabete",
+   "intro": "Alcune persone hanno bisogno di farmaci insieme a un’alimentazione sana e al movimento. È il tuo medico a sceglierli per te.",
+   "sections": [
+    {
+     "heading": "Farmaci comuni",
+     "body": "• Metformina: spesso è il primo farmaco per il tipo 2. Il fegato produce meno zucchero e il corpo usa meglio l’insulina.\n• Inibitori di SGLT2: aiutano i reni a eliminare lo zucchero con l’urina.\n• Farmaci GLP-1: rallentano la digestione e possono ridurre la fame.\n• Inibitori di DPP-4: aiutano il corpo a produrre più insulina dopo un pasto.\n• Insulina: necessaria a tutte le persone con il tipo 1 e ad alcune con il tipo 2."
+    },
+    {
+     "heading": "Prendili in modo sicuro",
+     "body": "• Prendili esattamente come ti ha detto il medico.\n• Non sospenderli e non cambiare la dose da solo.\n• L’insulina e alcune compresse possono causare glicemia bassa. Porta sempre con te qualcosa di dolce."
+    },
+    {
+     "heading": "Parla con il tuo medico",
+     "body": "Informa il tuo medico degli effetti collaterali, degli altri farmaci che prendi e se sei incinta o desideri una gravidanza."
+    }
+   ]
+  }
+ ]
+}

@@ -19,18 +19,25 @@ class PaywallBuySection extends StatelessWidget {
   const PaywallBuySection({super.key, required this.controller});
   final PremiumController controller;
 
-  void _openViewAll(BuildContext context) {
+  Future<void> _openViewAll(BuildContext context) async {
     LogEventManager.logPaywall('view_all_click');
-    showAppSheet(
+    final closedBy = await showAppSheet<String>(
       context: context,
       builder: (_) =>
           PaywallDirection(child: _ViewAllSheet(controller: controller)),
     );
+    if (closedBy == _bought) return;
+    LogEventManager.logPaywall('view_all_close', {
+      // Back, a swipe down or a tap outside give no result.
+      'source': closedBy ?? 'system',
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Obx(() {
+      // The texts may arrive from Remote Config together with the plans.
+      controller.isLoadingPlans.value;
       final config = RemoteConfigService.paywall;
       final plans = controller.paywallPlans;
       final viewAll = remoteText(config.viewAllText('button_text'));
@@ -70,6 +77,9 @@ class PaywallBuySection extends StatelessWidget {
   }
 }
 
+/// What the sheet is closed with after buying.
+const _bought = 'bought';
+
 /// Every plan of `view_all` in Remote Config, with its own selection.
 class _ViewAllSheet extends StatefulWidget {
   const _ViewAllSheet({required this.controller});
@@ -85,20 +95,20 @@ class _ViewAllSheetState extends State<_ViewAllSheet> {
   late String _selectedId =
       RemoteConfigService.paywall.viewAll.selectedOf(controller.viewAllPlans) ??
       '';
-  late final Worker _bought;
+  late final Worker _worker;
 
   @override
   void initState() {
     super.initState();
     // The paywall below shows the premium state.
-    _bought = ever(controller.isPremium, (premium) {
-      if (premium && mounted) Navigator.of(context).pop();
+    _worker = ever(controller.isPremium, (premium) {
+      if (premium && mounted) Navigator.of(context).pop(_bought);
     });
   }
 
   @override
   void dispose() {
-    _bought.dispose();
+    _worker.dispose();
     super.dispose();
   }
 
@@ -106,63 +116,58 @@ class _ViewAllSheetState extends State<_ViewAllSheet> {
   Widget build(BuildContext context) {
     final config = RemoteConfigService.paywall;
     return AppSheet(
-      child: Obx(
-        () => Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Stack(
-              clipBehavior: Clip.none,
-              alignment: Alignment.center,
-              children: [
-                Container(
-                  width: double.infinity,
-                  constraints: const BoxConstraints(minHeight: 34),
-                  alignment: Alignment.center,
-                  // Keeps a long title off the button.
-                  padding: const EdgeInsets.symmetric(horizontal: 36),
-                  child: Text(
-                    remoteText(config.viewAllText('sheet_title')),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.primaryText,
-                      fontSize: FontSizes.text20,
-                      fontWeight: FontWeight.w800,
-                    ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.center,
+            children: [
+              Container(
+                width: double.infinity,
+                constraints: const BoxConstraints(minHeight: 34),
+                alignment: Alignment.center,
+                // Keeps a long title off the button.
+                padding: const EdgeInsets.symmetric(horizontal: 36),
+                child: Text(
+                  remoteText(config.viewAllText('sheet_title')),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: AppColors.primaryText,
+                    fontSize: FontSizes.text20,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
-                PositionedDirectional(
-                  top: 0,
-                  end: 0,
-                  child: _CloseButton(
-                    label: remoteText(config.viewAllText('close_text')),
-                    onTap: () {
-                      LogEventManager.logPaywall('view_all_close');
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 4.h),
-            Text(
-              remoteText(config.viewAllText('sheet_subtitle')),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppColors.secondaryText,
-                fontSize: FontSizes.text12,
               ),
+              PositionedDirectional(
+                top: 0,
+                end: 0,
+                child: _CloseButton(
+                  label: remoteText(config.viewAllText('close_text')),
+                  onTap: () => Navigator.of(context).pop('close_button'),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 4.h),
+          Text(
+            remoteText(config.viewAllText('sheet_subtitle')),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: AppColors.secondaryText,
+              fontSize: FontSizes.text12,
             ),
-            SizedBox(height: 16.h),
-            _PlansAndButton(
-              controller: controller,
-              source: 'plans_sheet',
-              plans: controller.viewAllPlans,
-              selectedId: _selectedId,
-              onSelect: (id) => setState(() => _selectedId = id),
-            ),
-            _Links(controller: controller, text: config.viewAllText),
-          ],
-        ),
+          ),
+          SizedBox(height: 16.h),
+          _PlansAndButton(
+            controller: controller,
+            source: 'plans_sheet',
+            plans: controller.viewAllPlans,
+            selectedId: _selectedId,
+            onSelect: (id) => setState(() => _selectedId = id),
+          ),
+          _Links(controller: controller, text: config.viewAllText),
+        ],
       ),
     );
   }
@@ -217,14 +222,17 @@ class _PlansAndButton extends StatelessWidget {
   final String selectedId;
   final ValueChanged<String> onSelect;
 
+  /// Follows the prices of Google Play and a running purchase.
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Obx(_build);
+
+  Widget _build() {
     final config = RemoteConfigService.paywall;
     final selected = plans.firstWhereOrNull((p) => p.productId == selectedId);
     final product = controller.planOf(selectedId);
     final busy = controller.isBusy.value;
-    final canBuy = selected != null && product != null && !busy;
-    final texts = selected == null || product == null
+    final canTap = selected != null && !busy;
+    final texts = selected == null
         ? null
         : PlanCardTexts(selected, product, controller.monthlyPlan);
     final description = texts?.description ?? '';
@@ -236,21 +244,24 @@ class _PlansAndButton extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         for (final plan in plans)
-          if (controller.planOf(plan.productId) case final sold?)
-            Padding(
-              padding: EdgeInsets.only(bottom: 8.h),
-              child: _PlanCard(
-                texts: PlanCardTexts(plan, sold, controller.monthlyPlan),
-                selected: plan.productId == selectedId,
-                onTap: () {
-                  LogEventManager.logPaywall('plan_select', {
-                    ...controller.planDetails(plan.productId),
-                    'purchase_source': source,
-                  });
-                  onSelect(plan.productId);
-                },
+          Padding(
+            padding: EdgeInsets.only(bottom: 8.h),
+            child: _PlanCard(
+              texts: PlanCardTexts(
+                plan,
+                controller.planOf(plan.productId),
+                controller.monthlyPlan,
               ),
+              selected: plan.productId == selectedId,
+              onTap: () {
+                LogEventManager.logPaywall('plan_select', {
+                  ...controller.planDetails(plan.productId),
+                  'purchase_source': source,
+                });
+                onSelect(plan.productId);
+              },
             ),
+          ),
         SizedBox(height: 2.h),
         // Of the selected plan, such as "3 days free, then $1.49/week".
         if (description.isNotEmpty) ...[
@@ -268,18 +279,20 @@ class _PlansAndButton extends StatelessWidget {
         if (button.isNotEmpty)
           PremiumButton(
             text: busy ? paywallStatus(AppStrings.pleaseWait) : button,
-            enabled: canBuy,
-            onTap: canBuy
+            enabled: canTap,
+            onTap: canTap
                 ? () {
                     LogEventManager.logPaywall('continue_click', {
                       ...controller.planDetails(selectedId),
                       'purchase_source': source,
                     });
-                    controller.buy(product, source: source);
+                    product == null
+                        ? controller.retryPrice(selectedId)
+                        : controller.buy(product, source: source);
                   }
                 : null,
           ),
-        if (texts != null) ...[
+        if (texts != null && texts.terms.isNotEmpty) ...[
           SizedBox(height: 6.h),
           Text(
             texts.terms,

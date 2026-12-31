@@ -5,6 +5,7 @@ import '../ui/home/home_screen.dart';
 import '../ui/info/article_detail_screen.dart';
 import '../ui/language/language_screen.dart';
 import '../ui/onboarding/onboarding_screen.dart';
+import '../ui/onboarding/select_unit_screen.dart';
 import '../ui/premium/paywall_screen.dart';
 import '../ui/record/add_edit_record_screen.dart';
 import '../ui/settings/feedback_screen.dart';
@@ -41,6 +42,11 @@ class AppPages {
     GetPage(
       name: AppRoutes.onboarding,
       page: () => const OnboardingScreen(),
+      transition: Transition.noTransition,
+    ),
+    GetPage(
+      name: AppRoutes.selectUnit,
+      page: () => const SelectUnitScreen(),
       transition: Transition.noTransition,
     ),
     GetPage(

@@ -27,6 +27,14 @@ class AppStrings {
   static const String chooseLanguageDesc = 'choose_language_desc';
 
   // Onboarding
+  static const String skip = 'skip';
+  static const String getStarted = 'get_started';
+  static const String onboardingTitle1 = 'onboarding_title_1';
+  static const String onboardingSubtitle1 = 'onboarding_subtitle_1';
+  static const String onboardingTitle2 = 'onboarding_title_2';
+  static const String onboardingSubtitle2 = 'onboarding_subtitle_2';
+  static const String onboardingTitle3 = 'onboarding_title_3';
+  static const String onboardingSubtitle3 = 'onboarding_subtitle_3';
   static const String selectUnitTitle = 'select_unit_title';
   static const String selectUnitSubtitle = 'select_unit_subtitle';
 
@@ -57,6 +65,13 @@ class AppStrings {
   static const String recordSaved = 'record_saved';
   static const String recordUpdated = 'record_updated';
   static const String recordDeleted = 'record_deleted';
+  static const String badgeAdded = 'badge_added';
+  static const String badgeRemoved = 'badge_removed';
+  static const String badgeExists = 'badge_exists';
+  static const String pressBackAgainToExit = 'press_back_again_to_exit';
+  static const String noInternetTitle = 'no_internet_title';
+  static const String noInternetMsg = 'no_internet_msg';
+  static const String stillNoInternet = 'still_no_internet';
 
   // Status
   static const String statusLow = 'status_low';
@@ -127,7 +142,6 @@ class AppStrings {
   static const String shortcutUninstall = 'shortcut_uninstall';
   static const String uninstallWaitTitle = 'uninstall_wait_title';
   static const String uninstallWaitDesc = 'uninstall_wait_desc';
-  static const String uninstallRecordsWarning = 'uninstall_records_warning';
   static const String perkTrack = 'perk_track';
   static const String perkTrackDesc = 'perk_track_desc';
   static const String perkHistory = 'perk_history';
@@ -200,6 +214,20 @@ class AppStrings {
   static const String tagDaytime = 'tag_daytime';
   static const String tagEvening = 'tag_evening';
   static const String shareText = 'share_text';
+  static const String reportTitle = 'report_title';
+  static const String reportCreated = 'report_created';
+  static const String reportPeriod = 'report_period';
+  static const String highest = 'highest';
+  static const String lowest = 'lowest';
+  static const String reportNumber = 'report_number';
+  static const String date = 'date';
+  static const String time = 'time';
+  static const String weekday = 'weekday';
+  static const String status = 'status';
+  static const String normalRange = 'normal_range';
+  static const String madeWith = 'made_with';
+  static const String exportShareText = 'export_share_text';
+  static const String articlesUnavailable = 'articles_unavailable';
 
   // App update
   static const String updateReady = 'update_ready';

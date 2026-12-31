@@ -15,13 +15,16 @@ import 'localization/app_translations.dart';
 import 'routes/app_pages.dart';
 import 'services/ad_service/ad_managers/revenue_threshold_manager.dart';
 import 'services/analytics/screen_analytics_mixin.dart';
+import 'services/connectivity_service.dart';
 import 'services/device_info_service.dart';
 import 'services/firebase_service.dart';
-import 'services/marketing/meta_service.dart';
+import 'services/notifications/local_notification_service.dart';
+import 'services/push_notification_service.dart';
 import 'services/remote_config_service.dart';
 import 'services/shortcut_service.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
+import 'ui/no_internet/no_internet_gate.dart';
 import 'utils/pref_service.dart';
 import 'utils/status_bar_color.dart';
 
@@ -32,9 +35,12 @@ Future<void> main() async {
   await FirebaseService.init();
   await FirebaseService.trace('app_init', _initApp);
   ShortcutService.init();
+  ConnectivityService.start();
+  SystemBackObserver.start();
   runApp(const BloodSugarApp());
-  unawaited(MetaService.init());
   unawaited(DeviceInfoService.logOnce());
+  unawaited(PushNotificationService.init());
+  unawaited(LocalNotificationService.init());
 }
 
 Future<void> _initApp() async {
@@ -89,32 +95,32 @@ class BloodSugarApp extends StatelessWidget {
             // instead makes the switch happen in a single frame.
             return Theme(
               data: AppTheme.current,
-              child: ValueListenableBuilder<Color?>(
-                valueListenable: statusBarBgColor,
-                child: SafeArea(
-                  child: child ?? const SizedBox.shrink(),
-                ),
-                builder: (context, requestedColor, safeChild) {
-                  final topColor = requestedColor ?? AppColors.appBackground;
-                  return AnnotatedRegion<SystemUiOverlayStyle>(
-                    value: AppTheme.overlayStyleFor(topColor),
-                    child: ColoredBox(
-                      color: AppColors.appBackground,
-                      child: Stack(
-                        children: [
-                          Positioned(
-                            top: 0,
-                            left: 0,
-                            right: 0,
-                            height: MediaQuery.paddingOf(context).top,
-                            child: ColoredBox(color: topColor),
-                          ),
-                          Positioned.fill(child: safeChild!),
-                        ],
+              child: NoInternetGate(
+                child: ValueListenableBuilder<Color?>(
+                  valueListenable: statusBarBgColor,
+                  child: SafeArea(child: child ?? const SizedBox.shrink()),
+                  builder: (context, requestedColor, safeChild) {
+                    final topColor = requestedColor ?? AppColors.appBackground;
+                    return AnnotatedRegion<SystemUiOverlayStyle>(
+                      value: AppTheme.overlayStyleFor(topColor),
+                      child: ColoredBox(
+                        color: AppColors.appBackground,
+                        child: Stack(
+                          children: [
+                            Positioned(
+                              top: 0,
+                              left: 0,
+                              right: 0,
+                              height: MediaQuery.paddingOf(context).top,
+                              child: ColoredBox(color: topColor),
+                            ),
+                            Positioned.fill(child: safeChild!),
+                          ],
+                        ),
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
             );
           },

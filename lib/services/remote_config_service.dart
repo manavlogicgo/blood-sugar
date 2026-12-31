@@ -3,8 +3,11 @@ import 'dart:convert';
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/foundation.dart';
 
+import '../data/models/blood_sugar_article_model.dart';
+import '../data/models/default_notification_config.dart';
 import '../data/models/firebase_ad_config_model.dart';
 import '../data/models/language_model.dart';
+import '../data/models/notification_config_model.dart';
 import '../data/models/paywall_config_model.dart';
 import '../data/models/paywall_flow_model.dart';
 import '../data/models/rate_us_config_model.dart';
@@ -58,10 +61,38 @@ class RemoteConfigService {
   static UpdateConfig get update =>
       _readKey('update_config', UpdateConfig.fromJson);
 
+  /// Local notifications, the same for every source.
+  static NotificationSettingsConfig get notifSettings =>
+      _readNotification('notif_settings', NotificationSettingsConfig.fromJson);
+
+  static DailyRecordConfig get notifDailyRecord =>
+      _readNotification('notif_daily_record', DailyRecordConfig.fromJson);
+
+  static ExportReportConfig get notifExportReport =>
+      _readNotification('notif_export_report', ExportReportConfig.fromJson);
+
+  static PaywallCloseConfig get notifPaywallClose =>
+      _readKey('notif_paywall_close', PaywallCloseConfig.fromJson);
+
+  /// Whether [notifPaywallClose] has arrived: the app has no values for it.
+  static bool get hasNotifPaywallClose =>
+      _raw('notif_paywall_close').isNotEmpty;
+
+  static InactiveUserConfig get notifInactiveUser =>
+      _readNotification('notif_inactive_user', InactiveUserConfig.fromJson);
+
   /// Languages to offer, in order. `list_language` has a value per country,
   /// chosen by Firebase; the same for every source.
   static List<LanguageModel> get languages =>
       LanguageModel.ordered(_raw('list_language'));
+
+  /// Info & Knowledge for the app language [code], from `articles_en`,
+  /// `articles_hi`, ... The same for every source.
+  static ArticleLibrary articlesIn(String code) {
+    ArticlesConfig read(String language) =>
+        _readKey('articles_$language', ArticlesConfig.fromJson);
+    return ArticleLibrary(read(code), read('en'));
+  }
 
   /// Ad revenue for one event of `RevenueThresholdManager`. One plain number,
   /// such as 0.01; the same for every source.
@@ -90,11 +121,35 @@ class RemoteConfigService {
     }
   }
 
+  /// Counts answers of Firebase. One can come after splash has moved on.
+  static final updates = ValueNotifier<int>(0);
+
+  /// Firebase has answered since the app was started.
+  static bool _answered = false;
+
+  /// Used instead of Firebase in tests.
+  @visibleForTesting
+  static Future<void> Function()? testFetch;
+
+  @visibleForTesting
+  static void resetForTest() {
+    testValues = {};
+    testFetch = null;
+    _answered = false;
+  }
+
+  /// Tries again when Firebase did not answer at the start.
+  static Future<void> refreshIfMissed() async {
+    if (!_answered) await refresh();
+  }
+
   /// Downloads the latest values. Never throws.
   static Future<void> refresh() async {
-    if (!_ready) return;
+    if (!_ready && testFetch == null) return;
     try {
-      await FirebaseRemoteConfig.instance.fetchAndActivate();
+      await (testFetch ?? FirebaseRemoteConfig.instance.fetchAndActivate)();
+      _answered = true;
+      updates.value++;
     } catch (e) {
       debugPrint('[RemoteConfig] fetch failed: $e');
     }
@@ -110,10 +165,18 @@ class RemoteConfigService {
   ) =>
       _readKey('${AttributionService.source.name}_${name}_$_version', parse);
 
-  static T _readKey<T extends Object>(
+  static T _readNotification<T extends Object>(
     String key,
     T Function(Map<String, dynamic>) parse,
-  ) {
+  ) =>
+      _readKey(key, parse, fallback: defaultNotificationConfig[key]!);
+
+  /// [fallback] is for a missing or broken value.
+  static T _readKey<T extends Object>(
+    String key,
+    T Function(Map<String, dynamic>) parse, {
+    Map<String, dynamic> fallback = const {},
+  }) {
     final raw = _raw(key);
     final cached = _cache[key];
     if (cached != null && cached.$1 == raw) return cached.$2 as T;
@@ -126,7 +189,7 @@ class RemoteConfigService {
         debugPrint('[RemoteConfig] $key is not valid JSON: $e');
       }
     }
-    final value = parse(json is Map<String, dynamic> ? json : const {});
+    final value = parse(json is Map<String, dynamic> ? json : fallback);
     _cache[key] = (raw, value);
     return value;
   }

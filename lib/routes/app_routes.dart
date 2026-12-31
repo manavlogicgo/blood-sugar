@@ -4,6 +4,7 @@ class AppRoutes {
   static const String splash = '/splash';
   static const String language = '/language';
   static const String onboarding = '/onboarding';
+  static const String selectUnit = '/select_unit';
   static const String home = '/home';
   static const String history = '/history';
   static const String addEditRecord = '/add_edit_record';

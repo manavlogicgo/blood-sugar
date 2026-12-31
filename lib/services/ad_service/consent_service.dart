@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../../constant/app_constant.dart';
@@ -28,6 +29,26 @@ class ConsentService {
   static List<String> testDeviceIds = consentTestDeviceIds;
 
   static bool get _isTest => kDebugMode && testDeviceIds.isNotEmpty;
+
+  static const _channel = MethodChannel('blood_sugar_tracker/consent');
+
+  /// Whether data for ads may go to partners such as Meta. No while the user
+  /// still has to be asked.
+  static Future<bool> allowsAdPartners() async {
+    try {
+      final status = await ConsentInformation.instance.getConsentStatus();
+      return switch (status) {
+        ConsentStatus.notRequired => true,
+        // Answered, but the answer can also be no.
+        ConsentStatus.obtained =>
+          await _channel.invokeMethod<bool>('allowsAdPartners') ?? false,
+        _ => false,
+      };
+    } catch (e) {
+      debugPrint('[Consent] partners: $e');
+      return false;
+    }
+  }
 
   /// Asks for consent where the law needs it. Completes when the user has
   /// answered, or soon after when there is nothing to ask or no internet.

@@ -29,6 +29,7 @@ class _UninstallReasonScreenState extends State<UninstallReasonScreen>
     with ScreenAnalyticsMixin<UninstallReasonScreen> {
   final _note = TextEditingController();
   UninstallReason? _selected;
+  bool _submitted = false;
 
   @override
   String get analyticsScreenName => AnalyticsScreen.uninstallReason;
@@ -55,7 +56,8 @@ class _UninstallReasonScreenState extends State<UninstallReasonScreen>
 
   void _submit() {
     final reason = _selected;
-    if (reason == null || !_canSubmit) return;
+    if (reason == null || !_canSubmit || _submitted) return;
+    _submitted = true;
     // The note goes to Firestore only.
     LogEventManager.logEvent('uninstall_reason_submit', {'reason': reason.id});
     // The next screen stays open long enough to send it.

@@ -17,6 +17,14 @@ const Map<String, String> ru = {
   AppStrings.languageOptions: 'Выбор языка',
   AppStrings.chooseLanguage: 'Выберите язык',
   AppStrings.chooseLanguageDesc: 'Его можно изменить позже в настройках',
+  AppStrings.skip: 'Пропустить',
+  AppStrings.getStarted: 'НАЧАТЬ',
+  AppStrings.onboardingTitle1: 'Легко записывайте сахар',
+  AppStrings.onboardingSubtitle1: 'Сохраняйте ежедневные замеры с отметками приёма пищи и заметками за секунды',
+  AppStrings.onboardingTitle2: 'Следите за динамикой',
+  AppStrings.onboardingSubtitle2: 'Просматривайте понятные графики и цветовые зоны статуса для контроля прогресса',
+  AppStrings.onboardingTitle3: 'Советы и приватность',
+  AppStrings.onboardingSubtitle3: 'Изучайте полезные статьи о здоровье, храня все записи безопасно на устройстве',
   AppStrings.selectUnitTitle: 'Выберите единицу измерения\nсахара в крови',
   AppStrings.selectUnitSubtitle:
       'Её можно изменить в «Настройках»\nв любое время',
@@ -43,6 +51,14 @@ const Map<String, String> ru = {
   AppStrings.recordSaved: 'Запись сохранена',
   AppStrings.recordUpdated: 'Запись обновлена',
   AppStrings.recordDeleted: 'Запись удалена',
+  AppStrings.badgeAdded: 'Метка добавлена',
+  AppStrings.badgeRemoved: 'Метка удалена',
+  AppStrings.badgeExists: 'Такая метка уже есть',
+  AppStrings.pressBackAgainToExit: 'Нажмите назад ещё раз, чтобы выйти',
+  AppStrings.noInternetTitle: 'Нет подключения к интернету',
+  AppStrings.noInternetMsg:
+      'Включите Wi-Fi или мобильные данные, чтобы продолжить.',
+  AppStrings.stillNoInternet: 'Подключения к интернету всё ещё нет',
   AppStrings.statusLow: 'Низкий',
   AppStrings.statusNormal: 'Норма',
   AppStrings.statusPreDiabetes: 'Преддиабет',
@@ -60,6 +76,7 @@ const Map<String, String> ru = {
   AppStrings.forUnspecified: 'Для всех остальных условий',
   AppStrings.specified: 'Заданные отдельно',
   AppStrings.unitLabel: 'единица: {unit}',
+  AppStrings.infoAndKnowledge: 'СТАТЬИ И СОВЕТЫ',
   AppStrings.settings: 'Настройки',
   AppStrings.more: 'Ещё',
   AppStrings.sugarTargetRange: 'Целевой диапазон сахара',
@@ -74,7 +91,7 @@ const Map<String, String> ru = {
   AppStrings.version: 'Версия {version}',
   AppStrings.noRecordsToExport: 'Добавьте хотя бы 1 запись для экспорта',
   AppStrings.goPremium: 'Перейти на Premium',
-  AppStrings.premiumCardDesc: 'Уберите рекламу и экспортируйте записи',
+  AppStrings.premiumCardDesc: 'Пользуйтесь всем приложением без рекламы',
   AppStrings.premiumActive: 'Premium активен',
   AppStrings.premiumActiveDesc: 'Спасибо за поддержку!',
   AppStrings.continueBtn: 'ПРОДОЛЖИТЬ',
@@ -96,8 +113,6 @@ const Map<String, String> ru = {
   AppStrings.shortcutUninstall: 'Удалить',
   AppStrings.uninstallWaitTitle: 'Подождите! Прежде чем уйти',
   AppStrings.uninstallWaitDesc: 'Вот что вы потеряете после удаления:',
-  AppStrings.uninstallRecordsWarning:
-      'С этого телефона будет удалено записей: {count}',
   AppStrings.perkTrack: 'Контроль сахара в крови',
   AppStrings.perkTrackDesc: 'Сохраняйте замер за несколько секунд',
   AppStrings.perkHistory: 'Графики и история',
@@ -169,7 +184,29 @@ const Map<String, String> ru = {
   AppStrings.tagMorning: 'Утро',
   AppStrings.tagDaytime: 'День',
   AppStrings.tagEvening: 'Вечер',
-  AppStrings.shareText: 'Легко следите за сахаром в крови с {app}!',
+  AppStrings.shareText: '🩸 Легко следите за сахаром в крови с {app}!\n\n'
+      'Сохраняйте показания за секунды, смотрите графики и историю, читайте простые статьи о здоровье.\n\n'
+      'Скачайте приложение здесь:',
+  AppStrings.articlesUnavailable:
+      'Не удалось загрузить статьи. Попробуйте ещё раз.',
+
+  // Export
+  AppStrings.reportTitle: 'Отчёт о сахаре в крови',
+  AppStrings.reportCreated: 'Создан',
+  AppStrings.reportPeriod: 'Период',
+  AppStrings.highest: 'Самый высокий',
+  AppStrings.lowest: 'Самый низкий',
+  AppStrings.reportNumber: '№',
+  AppStrings.date: 'Дата',
+  AppStrings.time: 'Время',
+  AppStrings.weekday: 'День',
+  AppStrings.status: 'Статус',
+  AppStrings.normalRange: 'Нормальный диапазон',
+  AppStrings.madeWith: 'Создано в {app}',
+  AppStrings.exportShareText: '📊 Это мой отчёт о сахаре в крови.\n\n'
+      'Создано в {app}. Сохраняйте показания, смотрите графики и делитесь такими же отчётами.\n\n'
+      'Скачайте приложение здесь:',
+
   AppStrings.updateReady: 'Обновление готово',
   AppStrings.restart: 'Перезапустить',
 };

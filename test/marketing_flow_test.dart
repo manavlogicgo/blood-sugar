@@ -122,7 +122,7 @@ void main() {
       for (final group in template['parameterGroups'].values)
         ...group['parameters'],
     };
-    expect(parameters, hasLength(17));
+    expect(parameters, hasLength(36));
 
     // Debug builds test with ads on, and only with Google's test units.
     final testAds = parameters.remove('test_ads')['defaultValue']['value'];
@@ -190,7 +190,7 @@ void main() {
       expect(flow[PaywallEntry.onboarding].closeButtonDelaySeconds, 2);
       for (final entry in PaywallEntry.values) {
         expect(flow[entry].adsOnClose, isTrue);
-        expect(flow[entry].openOfferOnClose, isFalse);
+        expect(flow[entry].openOfferOnClose, entry == PaywallEntry.inapp);
       }
     }
   });
@@ -232,6 +232,9 @@ void main() {
       },
     );
     expect(Get.currentRoute, AppRoutes.onboarding);
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    expect(Get.currentRoute, AppRoutes.selectUnit);
     await tester.tap(find.text('NEXT'));
     await tester.pumpAndSettle();
     expect(Get.currentRoute, AppRoutes.paywall);

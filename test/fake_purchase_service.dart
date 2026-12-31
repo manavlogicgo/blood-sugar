@@ -12,6 +12,9 @@ class FakePurchaseService extends PurchaseService {
   List<PremiumPlanModel> plans = [];
   final acknowledged = <String>[];
 
+  /// Google Play answers when this completes.
+  Future<void>? answer;
+
   @override
   Stream<List<PurchaseDetails>> get updates => controller.stream;
 
@@ -20,7 +23,10 @@ class FakePurchaseService extends PurchaseService {
       plans.where((plan) => ids.contains(plan.productId)).toList();
 
   @override
-  Future<List<PurchaseDetails>?> activePurchases() async => active;
+  Future<List<PurchaseDetails>?> activePurchases() async {
+    await answer;
+    return active;
+  }
 
   @override
   Future<bool> buy(ProductDetails product) async => true;
@@ -40,7 +46,7 @@ PurchaseDetails fakePurchase(
       transactionDate: '0',
       verificationData: PurchaseVerificationData(
         localVerificationData: '',
-        serverVerificationData: '',
+        serverVerificationData: id.isEmpty ? '' : 'token',
         source: 'google_play',
       ),
     )..pendingCompletePurchase = true;

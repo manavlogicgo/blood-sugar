@@ -9,7 +9,9 @@ import '../../constant/app_strings.dart';
 import '../../constant/font_sizes.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/pref_service.dart';
+import '../connectivity_service.dart';
 import '../log_event_manager.dart';
+import '../marketing/meta_service.dart';
 import '../remote_config_service.dart';
 import 'ad_format.dart';
 import 'ad_helper.dart';
@@ -33,20 +35,24 @@ class ADService {
   static final _interstitial = AdManagerInterstitial();
   static final _appOpen = AdManagerAppOpen();
 
-  static bool get _wanted =>
+  static bool get _isFreeUser =>
       defaultTargetPlatform == TargetPlatform.android &&
-      RemoteConfigService.ads.showAds &&
       !PrefService.getBool(PrefService.isPremium);
+
+  static bool get _wanted =>
+      _isFreeUser && RemoteConfigService.ads.showAds;
 
   static bool get canShowAds => _wanted && ConsentService.canRequestAds;
 
-  /// Asks for consent and starts the ads SDK. Does nothing while ads are off.
+  /// Asks for consent, for ads and for Meta, and starts the ads SDK. Premium
+  /// users are not asked.
   static Future<void> init() async {
+    if (_isFreeUser) await ConsentService.gather();
+    unawaited(MetaService.start());
     if (!_wanted) {
       AdsLogger.log('Off: show_ads is false, or premium');
       return;
     }
-    await ConsentService.gather();
     await _startSdk();
   }
 
@@ -70,6 +76,7 @@ class ADService {
     suppressBackgroundOpenAdFor(const Duration(minutes: 10));
     await ConsentService.showPrivacyOptions();
     suppressBackgroundOpenAdFor(const Duration(seconds: 2));
+    unawaited(MetaService.start());
     await _startSdk();
   }
 
@@ -234,6 +241,7 @@ class ADService {
   static void resetForTest() {
     disposeAds();
     _sdkStarted = false;
+    _suppressOpenAdUntil = null;
     _clicks.clear();
     _lastShown.clear();
     _shownThisSession = 0;
@@ -252,7 +260,12 @@ class ADService {
     List<AdStep> steps, {
     bool showLoader = true,
   }) async {
-    if (!canShowAds || _busy || _fullScreenAdShowing) return false;
+    if (!canShowAds ||
+        _busy ||
+        _fullScreenAdShowing ||
+        !ConnectivityService.isOnline.value) {
+      return false;
+    }
     _busy = true;
     final hideLoader = showLoader
         ? _showLoader(

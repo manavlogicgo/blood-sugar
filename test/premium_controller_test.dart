@@ -1,3 +1,7 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:ui';
+
 import 'package:blood_sugar_tracker/controllers/premium/premium_controller.dart';
 import 'package:blood_sugar_tracker/data/models/premium_plan_model.dart';
 import 'package:blood_sugar_tracker/services/log_event_manager.dart';
@@ -17,8 +21,16 @@ void main() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();
   late FakePurchaseService store;
 
-  Future<PremiumController> start({bool savedPremium = false}) async {
-    SharedPreferences.setMockInitialValues({'is_premium': savedPremium});
+  Future<PremiumController> start({
+    bool savedPremium = false,
+    int daysAgo = 1,
+  }) async {
+    SharedPreferences.setMockInitialValues({
+      'is_premium': savedPremium,
+      'premium_confirmed_at': DateTime.now()
+          .subtract(Duration(days: daysAgo))
+          .millisecondsSinceEpoch,
+    });
     await PrefService.init();
     final controller = Get.put(PremiumController(store));
     await pumpEventQueue();
@@ -51,6 +63,62 @@ void main() {
   test('offline keeps the saved premium state', () async {
     store.active = null;
     final c = await start(savedPremium: true);
+    expect(c.isPremium.value, isTrue);
+  });
+
+  test('offline premium ends a week after the last yes of Google Play',
+      () async {
+    store.active = null;
+    final c = await start(savedPremium: true, daysAgo: 8);
+    expect(c.isPremium.value, isFalse);
+    expect(PrefService.getBool(PrefService.isPremium), isFalse);
+  });
+
+  test('a pending purchase or an empty answer never unlocks', () async {
+    store.active = [
+      fakePurchase('yearly_pro', PurchaseStatus.pending),
+      fakePurchase(''),
+    ];
+    final c = await start();
+    expect(c.isPremium.value, isFalse);
+    // What the package makes of an "ok" without a purchase.
+    store.controller.add([fakePurchase('')]);
+    await pumpEventQueue();
+    expect(c.isPremium.value, isFalse);
+    expect(PrefService.getBool(PrefService.isPremium), isFalse);
+    expect(store.acknowledged, isEmpty);
+  });
+
+  test('coming back to the app asks Google Play again', () async {
+    store.active = [fakePurchase('yearly_pro')];
+    final c = await start();
+    Future<void> comeBack() async {
+      for (final state in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        binding.handleAppLifecycleStateChanged(state);
+      }
+      await pumpEventQueue();
+    }
+
+    store.active = []; // Refunded or expired.
+    await comeBack();
+    expect(c.isPremium.value, isFalse);
+    store.active = [fakePurchase('monthly_pro')];
+    await comeBack();
+    expect(c.isPremium.value, isTrue);
+  });
+
+  test('an old answer does not undo a purchase', () async {
+    final c = await start();
+    final answer = Completer<void>();
+    store.answer = answer.future;
+    final check = c.refreshStatus();
+    store.controller.add([fakePurchase('yearly_pro')]);
+    await pumpEventQueue();
+    answer.complete();
+    await check;
     expect(c.isPremium.value, isTrue);
   });
 
@@ -130,13 +198,72 @@ void main() {
       'value': 19.99,
       'currency': 'USD',
     });
-    expect(sent['purchase'], {
+    expect(sent['inapp_paywall_purchase'], sent['paywall_purchase_success']);
+    // Firebase logs in_app_purchase itself: a second one counts double.
+    expect(sent, isNot(contains('purchase')));
+  });
+
+  test('every purchase is reported once, also when found later', () async {
+    var sent = <(String, Map<String, dynamic>?)>[];
+    LogEventManager.onEvent = (name, params) => sent.add((name, params));
+    Iterable<Map<String, dynamic>?> of(String name) =>
+        sent.where((one) => one.$1 == name).map((one) => one.$2);
+    final paid = fakePlan('yearly_pro', 19.99, PeriodUnit.year);
+    store.plans = [
+      PremiumPlanModel(
+        product: paid.product,
+        price: paid.price,
+        rawPrice: paid.rawPrice,
+        currencyCode: paid.currencyCode,
+        period: paid.period,
+        trialDays: 3,
+      ),
+    ];
+    final c = await start();
+    await c.loadPlans();
+    await c.buy(c.planOf('yearly_pro')!, source: 'offer_dialog');
+    // Paid while the app was away; Google Play has no trial any more.
+    store
+      ..plans = [paid]
+      ..active = [fakePurchase('yearly_pro')];
+    await c.loadPlans();
+    await c.refreshStatus();
+    store.controller.add([fakePurchase('yearly_pro')]);
+    await pumpEventQueue();
+    await c.refreshStatus();
+    expect(of('paywall_purchase_success'), hasLength(1));
+    expect(of('purchase_success').single, {
       'plan_id': 'yearly',
-      'plan_type': 'subscription',
-      'source': 'paywall',
-      'value': 19.99,
+      'product_id': 'yearly_pro',
+      'purchase_type': 'subscription',
+      'coins': 0,
+      'is_trial': true,
+      'source': 'offer_dialog',
+      'value': 0,
       'currency': 'USD',
     });
+  });
+
+  test('a purchase without a known price is still reported', () async {
+    final sent = <String, Map<String, dynamic>>{};
+    LogEventManager.onEvent = (name, params) => sent[name] = params ?? {};
+    await start();
+    store.controller.add([fakePurchase('old_plan')]);
+    await pumpEventQueue();
+    expect(sent['purchase_success'], containsPair('product_id', 'old_plan'));
+    expect(sent['purchase_success'], isNot(contains('value')));
+  });
+
+  test('a purchase of an earlier install is not new', () async {
+    final sent = <String>[];
+    LogEventManager.onEvent = (name, _) => sent.add(name);
+    store.active = [
+      fakePurchase('yearly_pro')..pendingCompletePurchase = false,
+    ];
+    final c = await start();
+    await c.refreshStatus();
+    expect(c.isPremium.value, isTrue);
+    expect(sent, isNot(contains('purchase_success')));
   });
 
   test('a free trial is a success without revenue', () async {
@@ -185,21 +312,42 @@ void main() {
     expect(sent['paywall_restore_failed']!['reason'], 'store_unavailable');
   });
 
-  test('offer shows once a day and only when it is cheaper', () async {
+  test('Remote Config alone decides about the offer', () async {
+    void useOffer(Map<String, dynamic> offer) =>
+        RemoteConfigService.testValues = {
+          ...publishedPaywall,
+          offerKey: jsonEncode(offer),
+        };
     final c = await start();
-    c.showOfferEveryTime = false; // As in release builds.
-    expect(c.shouldShowOffer, isFalse);
-
-    c.plans.assignAll(fakePlans);
+    // Google Play has no price yet: it is shown without one.
+    expect(c.offerPlan, isNull);
     expect(c.shouldShowOffer, isTrue);
-    await c.markOfferShown();
-    expect(c.shouldShowOffer, isFalse);
 
-    await PrefService.remove(PrefService.offerShownDate);
-    c.plans.removeWhere((p) => p.productId == 'yearly_pro_offer');
-    c.plans.add(
-      fakePlan('yearly_pro_offer', 19.99, PeriodUnit.year),
-    );
+    // Any product, also one of the paywall that saves nothing, or a new one.
+    store.plans = [...fakePlans, fakePlan('brand_new_key', 5, PeriodUnit.month)];
+    for (final id in [
+      'yearly_pro',
+      'monthly_pro',
+      'weekly_pro',
+      'lifetime_pro',
+      'brand_new_key',
+    ]) {
+      useOffer({
+        'plan': {'product_id': id},
+      });
+      await c.loadPlans();
+      expect(c.offerPlan?.productId, id);
+      expect(c.shouldShowOffer, isTrue, reason: id);
+    }
+
+    useOffer({
+      'enabled': false,
+      'plan': {'product_id': 'yearly_pro'},
+    });
+    expect(c.shouldShowOffer, isFalse);
+    useOffer({
+      'plan': {'product_id': 'yearly_pro', 'enabled': false},
+    });
     expect(c.shouldShowOffer, isFalse);
   });
 

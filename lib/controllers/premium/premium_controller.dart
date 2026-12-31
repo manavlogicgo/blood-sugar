@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:get/get.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
@@ -18,14 +20,21 @@ import '../../utils/app_toast.dart';
 import '../../utils/pref_service.dart';
 import '../../ui/premium/paywall_texts.dart';
 
-/// Owns the premium state. Google Play is the source of truth; the saved flag
-/// only keeps premium working while the device is offline.
+/// Owns the premium state. Only Google Play decides: it is asked at every start
+/// and every return to the app. The saved flag just bridges the time Play cannot
+/// be asked, for at most [offlineGrace] after its last yes.
 class PremiumController extends GetxController {
   PremiumController([PurchaseService? service])
       : _service = service ?? PurchaseService();
 
   final PurchaseService _service;
+
+  @visibleForTesting
+  PurchaseService get service => _service;
   StreamSubscription<List<PurchaseDetails>>? _updates;
+  AppLifecycleListener? _lifecycle;
+
+  static const offlineGrace = Duration(days: 7);
 
   final isPremium = false.obs;
 
@@ -44,20 +53,20 @@ class PremiumController extends GetxController {
   /// Whether a premium-only feature should be blocked.
   bool get isLocked => isSupported && !isPremium.value;
 
-  /// Plans of the paywall that Google Play sells, in Remote Config order.
+  /// Every enabled plan of the paywall, in Remote Config order. One that Google
+  /// Play does not name is shown without a price.
   List<PaywallPlanConfig> get paywallPlans =>
-      _onSale(RemoteConfigService.paywall.main);
+      RemoteConfigService.paywall.main.plans;
 
   /// The same for the "View all plans" sheet; empty while that is off.
   List<PaywallPlanConfig> get viewAllPlans {
     final config = RemoteConfigService.paywall;
-    return config.viewAllEnabled ? _onSale(config.viewAll) : const [];
+    return config.viewAllEnabled ? config.viewAll.plans : const [];
   }
 
-  List<PaywallPlanConfig> _onSale(PaywallPlanList list) => [
-        for (final plan in list.plans)
-          if (planOf(plan.productId) != null) plan,
-      ];
+  /// Whether anything on the paywall can really be bought.
+  bool get hasPlansForSale => [...paywallPlans, ...viewAllPlans]
+      .any((plan) => planOf(plan.productId) != null);
 
   PremiumPlanModel? planOf(String productId) =>
       plans.firstWhereOrNull((p) => p.productId == productId);
@@ -70,7 +79,8 @@ class PremiumController extends GetxController {
   PremiumPlanModel? get offerPlan =>
       planOf(RemoteConfigService.offer.plan.productId);
 
-  /// The plan the offer is cheaper than: paid as often, at the normal price.
+  /// The plan to show a saving against: paid as often, at the normal price.
+  /// Null when only the offer is, then no saving is shown.
   PremiumPlanModel? get offerRegularPlan {
     final offer = offerPlan;
     return plans.firstWhereOrNull(
@@ -82,7 +92,14 @@ class PremiumController extends GetxController {
   void onInit() {
     super.onInit();
     if (!isSupported) return;
-    isPremium.value = PrefService.getBool(PrefService.isPremium);
+    if (PrefService.getBool(PrefService.isPremium)) {
+      if (_savedPremiumIsFresh) {
+        isPremium.value = true;
+      } else {
+        // The ad placements read the saved flag.
+        unawaited(PrefService.setValue(PrefService.isPremium, false));
+      }
+    }
     _updates = _service.updates.listen(
       _onPurchaseUpdates,
       onError: (Object e) {
@@ -90,16 +107,47 @@ class PremiumController extends GetxController {
         isBusy.value = false;
       },
     );
+    // Splash asks again, and waits for the answer before the first ad.
     unawaited(refreshStatus());
+    // Finds out about a refund, an expiry or a purchase on another phone.
+    _lifecycle = AppLifecycleListener(onResume: refreshStatus);
+  }
+
+  /// A clock that was changed a lot does not count as fresh either.
+  bool get _savedPremiumIsFresh {
+    final confirmed = DateTime.fromMillisecondsSinceEpoch(
+      PrefService.getInt(PrefService.premiumConfirmedAt),
+    );
+    return DateTime.now().difference(confirmed).abs() < offlineGrace;
   }
 
   @override
   void onClose() {
     _updates?.cancel();
+    _lifecycle?.dispose();
     super.onClose();
   }
 
-  Future<void> loadPlans() async {
+  /// Also a plan that the paywall does not have. Null when Google Play does not
+  /// sell it. The short name, such as `yearly`, is fine too.
+  Future<PremiumPlanModel?> findPlan(String id) async {
+    final ids = [id, '${id}_pro'];
+    PremiumPlanModel? firstOf(List<PremiumPlanModel> list) => ids
+        .map((id) => list.firstWhereOrNull((plan) => plan.productId == id))
+        .nonNulls
+        .firstOrNull;
+    final known = firstOf(plans);
+    if (known != null) return known;
+    try {
+      return firstOf(await _service.loadPlans(ids.toSet()));
+    } catch (e) {
+      debugPrint('[Premium] loading $id failed: $e');
+      return null;
+    }
+  }
+
+  /// [select] is chosen on the paywall when it is there.
+  Future<void> loadPlans({String? select}) async {
     if (isLoadingPlans.value) return;
     isLoadingPlans.value = true;
     var loaded = const <PremiumPlanModel>[];
@@ -108,6 +156,7 @@ class PremiumController extends GetxController {
       if (RemoteConfigService.paywall.productIds.isEmpty) {
         await RemoteConfigService.refresh();
       }
+      _select(select);
       final ids = {
         ...RemoteConfigService.paywall.productIds,
         if (RemoteConfigService.offer.enabled)
@@ -118,9 +167,26 @@ class PremiumController extends GetxController {
       debugPrint('[Premium] loading plans failed: $e');
     }
     plans.assignAll(loaded);
-    selectedId.value =
-        RemoteConfigService.paywall.main.selectedOf(paywallPlans) ?? '';
+    // Another one may have been tapped in the meantime.
+    _select(selectedId.value);
     isLoadingPlans.value = false;
+  }
+
+  void _select(String? productId) =>
+      selectedId.value = paywallPlans.any((plan) => plan.productId == productId)
+          ? productId!
+          : RemoteConfigService.paywall.main.selectedOf(paywallPlans) ?? '';
+
+  /// The buy button of a plan without a price: asks Google Play again. It does
+  /// not buy, so that nobody pays a price that was not shown.
+  Future<void> retryPrice(String productId) async {
+    if (isBusy.value || isLoadingPlans.value) return;
+    isBusy.value = true;
+    await loadPlans(select: selectedId.value);
+    isBusy.value = false;
+    if (planOf(productId) == null) {
+      AppToast.show(AppTranslations.englishOf(AppStrings.storeUnavailable));
+    }
   }
 
   // ── Events ────────────────────────────────────────────────────────────────
@@ -148,7 +214,9 @@ class PremiumController extends GetxController {
     final plan = planOf(productId);
     final config = _configOf(productId);
     final comparedTo =
-        productId == offerPlan?.productId ? offerRegularPlan : monthlyPlan;
+        RemoteConfigService.paywall.productIds.contains(productId)
+            ? monthlyPlan
+            : offerRegularPlan;
     final texts = plan == null || config == null
         ? null
         : PlanCardTexts(config, plan, comparedTo);
@@ -202,6 +270,7 @@ class PremiumController extends GetxController {
       ...planDetails(plan.productId),
       'purchase_source': source,
     });
+    await _rememberStarted(plan, source);
     // Google Play may open another app to pay.
     ADService.suppressBackgroundOpenAdFor(const Duration(minutes: 10));
     Object? error;
@@ -247,20 +316,37 @@ class PremiumController extends GetxController {
     );
   }
 
+  Future<bool>? _refreshing;
+
+  /// Counts purchases, so that an answer asked for before one is not used.
+  int _bought = 0;
+
   /// Asks Google Play what is active. Returns false when Play could not be
-  /// reached, in which case the last known state is kept.
-  Future<bool> refreshStatus() async {
+  /// reached, in which case the last known state is kept for [offlineGrace].
+  Future<bool> refreshStatus() =>
+      _refreshing ??= _refresh().whenComplete(() => _refreshing = null);
+
+  Future<bool> _refresh() async {
+    final boughtBefore = _bought;
+    List<PurchaseDetails>? purchases;
     try {
-      final purchases = await _service.activePurchases();
-      if (purchases == null) return false;
-      final active = purchases.where(_isActive).toList();
-      await _setPremium(active.isNotEmpty);
-      await _acknowledge(active);
-      return true;
+      purchases = await _service.activePurchases();
     } catch (e) {
       debugPrint('[Premium] status check failed: $e');
+    }
+    if (purchases == null) {
+      if (isPremium.value && !_savedPremiumIsFresh) await _setPremium(false);
       return false;
     }
+    final active = purchases.where(_isActive).toList();
+    if (active.isEmpty && _bought != boughtBefore) return true;
+    await _setPremium(active.isNotEmpty);
+    for (final purchase in active) {
+      // Not acknowledged is new: paid while the app was closed.
+      if (purchase.pendingCompletePurchase) await _reportPurchase(purchase);
+    }
+    await _acknowledge(active);
+    return true;
   }
 
   Future<void> _onPurchaseUpdates(List<PurchaseDetails> purchases) async {
@@ -290,98 +376,140 @@ class PremiumController extends GetxController {
           _attempt = null;
         case PurchaseStatus.purchased:
         case PurchaseStatus.restored:
+          if (!_isActive(purchase)) {
+            // Play answers "ok" without a purchase now and then. Ask what is
+            // really owned instead of unlocking.
+            debugPrint('[Premium] empty purchase ignored');
+            _attempt = null;
+            await refreshStatus();
+            continue;
+          }
+          _bought++;
           await _setPremium(true);
           if (purchase.status == PurchaseStatus.purchased) {
-            _reportPurchase(purchase);
+            await _reportPurchase(purchase);
           }
-          try {
-            await _acknowledge([purchase]);
-          } catch (e) {
-            // Retried by refreshStatus on the next launch.
-            debugPrint('[Premium] acknowledge failed: $e');
-          }
+          await _acknowledge([purchase]);
       }
     }
   }
 
-  void _reportPurchase(PurchaseDetails purchase) {
+  /// Kept until the purchase is done, which can be days later and after a
+  /// restart. By then Google Play has no trial or intro price to report.
+  Future<void> _rememberStarted(PremiumPlanModel plan, String source) =>
+      PrefService.setValue(
+        PrefService.startedPurchase,
+        jsonEncode({
+          'details': {
+            ...planDetails(plan.productId),
+            'purchase_source': source,
+          },
+          ..._saleOf(plan),
+        }),
+      );
+
+  static Map<String, dynamic> _saleOf(PremiumPlanModel plan) => {
+        'type': plan.period == null ? 'lifetime' : 'subscription',
+        'amount': plan.firstPayment,
+        'regular_price': plan.rawPrice,
+        'currency': plan.currencyCode,
+        'is_trial': plan.trialDays > 0,
+      };
+
+  Map<String, dynamic>? _started(String productId) {
+    try {
+      final json = jsonDecode(PrefService.getString(PrefService.startedPurchase))
+          as Map<String, dynamic>;
+      return (json['details'] as Map)['product_id'] == productId ? json : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Sends the events of a new purchase exactly once, whoever finds it first:
+  /// Google Play's answer to [buy] or [refreshStatus].
+  Future<void> _reportPurchase(PurchaseDetails purchase) async {
     final productId = purchase.productID;
-    final details = _resultDetails(productId);
+    final key =
+        '$productId|${purchase.verificationData.serverVerificationData}';
+    if (PrefService.getString(PrefService.reportedPurchase) == key) return;
+    // Known at once, before the first wait.
+    unawaited(PrefService.setValue(PrefService.reportedPurchase, key));
+
+    final started = _started(productId);
+    final details = {
+      ..._resultDetails(productId),
+      ...?started?['details'] as Map<String, dynamic>?,
+    };
     _attempt = null;
     LogEventManager.logPaywall('purchase_success', {
       ...details,
       'transaction_id': ?purchase.purchaseID,
     });
-    final plan = planOf(productId);
-    if (plan == null) return;
-    final type = plan.period == null ? 'lifetime' : 'subscription';
-    // Unknown when it was started before the app was closed.
-    final source = details['purchase_source'] as String? ?? 'unknown';
+    var sale = started;
+    if (sale == null) {
+      // Not bought through the paywall, such as with a code in Google Play.
+      final plan = await findPlan(productId);
+      if (plan != null) sale = _saleOf(plan);
+    }
     LogEventManager.logPurchaseSuccess(
       planId: planIdOf(productId),
       productId: productId,
-      purchaseType: type,
-      amount: plan.firstPayment,
-      currency: plan.currencyCode,
-      isTrial: plan.trialDays > 0,
-      source: source,
+      purchaseType: sale?['type'] as String? ?? 'unknown',
+      amount: (sale?['amount'] as num?)?.toDouble(),
+      currency: sale?['currency'] as String?,
+      isTrial: sale?['is_trial'] == true,
+      source: details['purchase_source'] as String? ?? 'unknown',
     );
-    // Nothing is paid yet on the first day of a free trial.
-    if (plan.firstPayment <= 0) return;
-    LogEventManager.logPurchase(
-      planId: planIdOf(productId),
-      productId: productId,
-      planType: type,
-      amount: plan.firstPayment,
-      currency: plan.currencyCode,
-      source: source,
-      transactionId: purchase.purchaseID,
-    );
-    unawaited(
+    if (sale != null) {
       MetaService.logPurchase(
         planId: productId,
-        amount: plan.firstPayment,
-        currency: plan.currencyCode,
-      ),
-    );
+        amount: (sale['amount'] as num).toDouble(),
+        regularPrice: (sale['regular_price'] as num).toDouble(),
+        currency: sale['currency'] as String,
+      );
+    }
+    await PrefService.remove(PrefService.startedPurchase);
   }
 
-  /// The app sells nothing but premium, so every product counts. Users keep it
-  /// when a product ID is later replaced in Remote Config.
+  /// A completed purchase of a real product: not pending, and with the token
+  /// Google Play gives to each one. The app sells nothing but premium, so every
+  /// product counts. Users keep it when a product ID is later replaced in
+  /// Remote Config.
   bool _isActive(PurchaseDetails purchase) =>
-      purchase.status == PurchaseStatus.purchased ||
-      purchase.status == PurchaseStatus.restored;
+      (purchase.status == PurchaseStatus.purchased ||
+          purchase.status == PurchaseStatus.restored) &&
+      purchase.error == null &&
+      purchase.productID.isNotEmpty &&
+      purchase.verificationData.serverVerificationData.isNotEmpty;
 
   Future<void> _acknowledge(List<PurchaseDetails> purchases) async {
     for (final purchase in purchases) {
-      if (purchase.pendingCompletePurchase) await _service.acknowledge(purchase);
+      if (!purchase.pendingCompletePurchase) continue;
+      try {
+        await _service.acknowledge(purchase);
+      } catch (e) {
+        // Tried again by the next refreshStatus.
+        debugPrint('[Premium] acknowledge failed: $e');
+      }
     }
   }
 
   Future<void> _setPremium(bool value) async {
     // Saved first: the ad placements read the saved flag when they rebuild.
     await PrefService.setValue(PrefService.isPremium, value);
+    if (value) {
+      await PrefService.setValue(
+        PrefService.premiumConfirmedAt,
+        DateTime.now().millisecondsSinceEpoch,
+      );
+    }
     isPremium.value = value;
     if (value) ADService.disposeAds();
   }
 
-  /// On in debug builds so the offer can be checked on every close.
-  @visibleForTesting
-  bool showOfferEveryTime = kDebugMode;
-
-  /// The offer is shown at most once a day in release builds (and every close
-  /// in debug builds so it can be tested easily), and only when really cheaper.
-  bool get shouldShowOffer {
-    if (!RemoteConfigService.offer.enabled) return false;
-    final offer = offerPlan;
-    if (isPremium.value || offer == null) return false;
-    if (offer.percentOff(offerRegularPlan) == 0) return false;
-    if (showOfferEveryTime) return true;
-    return PrefService.getString(PrefService.offerShownDate) != _today;
-  }
-
-  Future<void> markOfferShown() =>
-      PrefService.setValue(PrefService.offerShownDate, _today);
-
-  String get _today => DateTime.now().toIso8601String().substring(0, 10);
+  /// Remote Config alone decides: the offer shows whenever it is on there, with
+  /// the product named there, also without a price from Google Play.
+  bool get shouldShowOffer =>
+      RemoteConfigService.offer.enabled && !isPremium.value;
 }

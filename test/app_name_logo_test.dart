@@ -32,7 +32,7 @@ void main() {
         final logo = tester.widget<Image>(find.byType(Image)).image;
         final file = (logo as ResizeImage).imageProvider as AssetImage;
         expect(file.assetName, AppAssets.logo);
-        expect(find.text(appName), findsOneWidget);
+        expect(find.text('Blood Sugar &\nDiabetes App'), findsOneWidget);
       },
     );
     await tester.pumpAndSettle();

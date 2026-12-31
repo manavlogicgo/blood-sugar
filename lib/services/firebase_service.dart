@@ -5,6 +5,7 @@ import 'package:firebase_performance/firebase_performance.dart';
 import 'package:flutter/foundation.dart';
 
 import '../firebase_options.dart';
+import '../firebase_options_live.dart';
 
 /// Single entry point for Firebase (Crashlytics, Performance, Analytics).
 ///
@@ -19,11 +20,17 @@ class FirebaseService {
   /// Personal health data. These never leave the device.
   static const _privateParams = {'id', 'value', 'status', 'condition'};
 
+  /// Debug builds must not mix test data into the live project.
+  @visibleForTesting
+  static FirebaseOptions optionsFor({required bool debug}) => debug
+      ? DefaultFirebaseOptions.currentPlatform
+      : LiveFirebaseOptions.currentPlatform;
+
   static Future<void> init() async {
     if (_ready) return;
     try {
       await Firebase.initializeApp(
-        options: DefaultFirebaseOptions.currentPlatform,
+        options: optionsFor(debug: kDebugMode),
       );
       _ready = true;
     } catch (e) {
@@ -67,33 +74,6 @@ class FirebaseService {
           'value': value,
           'currency': currency,
         },
-      ),
-    );
-  }
-
-  /// GA4 needs `items` to report which product was bought.
-  static void logPurchase({
-    required String productId,
-    required double amount,
-    required String currency,
-    String? transactionId,
-    Map<String, dynamic>? params,
-  }) {
-    if (!_ready) return;
-    _guard(
-      FirebaseAnalytics.instance.logPurchase(
-        value: amount,
-        currency: currency,
-        transactionId: transactionId,
-        items: [
-          AnalyticsEventItem(
-            itemId: productId,
-            itemName: productId,
-            price: amount,
-            quantity: 1,
-          ),
-        ],
-        parameters: analyticsParams(params),
       ),
     );
   }

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../constant/font_sizes.dart';
+import '../../controllers/info/info_controller.dart';
 import '../../data/models/blood_sugar_article_model.dart';
 import '../../services/ad_service/ad_label_key.dart';
 import '../../services/ad_service/back_ad_pop_scope.dart';
@@ -35,6 +36,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen>
 
   @override
   Widget build(BuildContext context) {
+    final library = Get.find<InfoController>().library;
     final isLightHeader = article.darkTitleText;
     final headerTextColor = isLightHeader
         ? AppColors.darkText
@@ -107,36 +109,37 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen>
                               ),
                             ),
                           ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 11,
-                              vertical: 5,
-                            ),
-                            decoration: BoxDecoration(
-                              color: overlayColor,
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.menu_book_rounded,
-                                  color: headerTextColor,
-                                  size: 13,
-                                ),
-                                const SizedBox(width: 5),
-                                Text(
-                                  'HEALTH GUIDE',
-                                  style: TextStyle(
+                          if (library.badge != null)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 11,
+                                vertical: 5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: overlayColor,
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.menu_book_rounded,
                                     color: headerTextColor,
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: 0.8,
+                                    size: 13,
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(width: 5),
+                                  Text(
+                                    library.badge!,
+                                    style: TextStyle(
+                                      color: headerTextColor,
+                                      fontSize: 10.5,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: 0.8,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
                         ],
                       ),
                       const SizedBox(height: 18),
@@ -147,7 +150,7 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen>
                         children: [
                           Expanded(
                             child: Text(
-                              article.title.replaceAll('\n', ' '),
+                              article.title,
                               style: TextStyle(
                                 color: headerTextColor,
                                 fontSize: FontSizes.text24,
@@ -265,6 +268,21 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen>
                           ),
                         );
                       }),
+                      if (library.note case final note?) _Note(note),
+                      if (article.sources.isNotEmpty &&
+                          library.sourcesLabel != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: Text(
+                            '${library.sourcesLabel}: '
+                            '${article.sources.join(', ')}',
+                            style: TextStyle(
+                              color: AppColors.mutedText,
+                              fontSize: FontSizes.text12,
+                              height: 1.5,
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -277,6 +295,41 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen>
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// That the article is no medical advice.
+class _Note extends StatelessWidget {
+  const _Note(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.accent.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.info_outline_rounded, color: AppColors.accent, size: 20),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyle(
+                color: AppColors.primaryText,
+                fontSize: FontSizes.text13,
+                height: 1.5,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -1,0 +1,281 @@
+{
+ "badge_text": "GESUNDHEITSTIPPS",
+ "note_text": "Dies sind allgemeine Informationen und kein ärztlicher Rat. Deine eigenen Zielwerte können anders sein. Frag immer deinen Arzt, bevor du deine Ernährung, deine Bewegung oder deine Medikamente änderst.",
+ "sources_text": "Quellen",
+ "articles": [
+  {
+   "id": "normal_levels",
+   "title": "Normale Blutzuckerwerte kennen",
+   "intro": "Der Blutzucker steigt und sinkt den ganzen Tag über. Meist ist er vor dem Frühstück am niedrigsten und nach dem Essen höher. Diese Zahlen helfen dir, deine Messwerte zu verstehen.",
+   "sections": [
+    {
+     "heading": "Ohne Diabetes",
+     "body": "• Nüchtern (mindestens 8 Stunden nichts gegessen): 99 mg/dL (5.5 mmol/L) oder niedriger\n• 2 Stunden nach einem Zuckerbelastungstest (Trinken einer Zuckerlösung): unter 140 mg/dL (7.8 mmol/L)"
+    },
+    {
+     "heading": "Übliche Zielwerte mit Diabetes",
+     "body": "• Vor einer Mahlzeit: 80 bis 130 mg/dL (4.4 bis 7.2 mmol/L)\n• 1 bis 2 Stunden nach Beginn einer Mahlzeit: unter 180 mg/dL (10.0 mmol/L)\n\nDiese Werte gelten für viele Erwachsene, die nicht schwanger sind. Für Kinder, ältere Menschen und Schwangere gelten oft andere Zielwerte."
+    },
+    {
+     "heading": "Wann der Wert zu niedrig oder zu hoch ist",
+     "body": "• Zu niedrig: unter 70 mg/dL (3.9 mmol/L)\n• Zu hoch für die meisten Menschen mit Diabetes: über 180 mg/dL (10.0 mmol/L)\n\nEin einzelner hoher Wert bedeutet nicht, dass du Diabetes hast. Sprich mit deinem Arzt, wenn das öfter vorkommt."
+    }
+   ]
+  },
+  {
+   "id": "learn_diabetes",
+   "title": "Was ist Diabetes?",
+   "intro": "Diabetes ist eine langfristige Krankheit, bei der zu viel Zucker im Blut ist. Im Jahr 2022 lebten weltweit etwa 830 Millionen Menschen damit.",
+   "sections": [
+    {
+     "heading": "Was im Körper passiert",
+     "body": "Dein Körper wandelt einen großen Teil der Nahrung in Zucker um, auch Glukose genannt. Insulin, ein Hormon aus der Bauchspeicheldrüse, bringt diesen Zucker aus dem Blut in deine Zellen. Dort liefert er Energie.\n\nBei Diabetes bildet der Körper zu wenig Insulin oder kann es nicht gut nutzen. Der Zucker bleibt dann im Blut."
+    },
+    {
+     "heading": "Wie Diabetes festgestellt wird",
+     "body": "Ein Arzt stellt Diabetes mit einem Bluttest im Labor sicher fest:\n• Nüchternblutzucker: 126 mg/dL (7.0 mmol/L) oder höher\n• HbA1c: 6.5% oder höher\n\nDer HbA1c zeigt deinen durchschnittlichen Blutzucker etwa der letzten 3 Monate. Mit einem Messgerät für zu Hause lässt sich Diabetes nicht sicher feststellen."
+    },
+    {
+     "heading": "Gut damit leben",
+     "body": "Gesundes Essen, regelmäßige Bewegung, die richtigen Medikamente und regelmäßige Kontrollen helfen vielen Menschen mit Diabetes, lange und aktiv zu leben."
+    }
+   ]
+  },
+  {
+   "id": "signs_diabetes",
+   "title": "Wichtige Anzeichen von Diabetes",
+   "intro": "Anzeichen von Typ-2-Diabetes können sich langsam über Jahre entwickeln, und viele Menschen haben gar keine. Bei Typ 1 können sie schnell auftreten, innerhalb von Tagen oder Wochen.",
+   "sections": [
+    {
+     "heading": "Häufige Anzeichen",
+     "body": "• Sehr starker Durst\n• Häufigeres Wasserlassen\n• Sehr großer Hunger, auch nach dem Essen\n• Starke Müdigkeit\n• Verschwommenes Sehen\n• Wunden, die nicht heilen\n• Viele Infektionen\n• Gewichtsverlust ohne Absicht"
+    },
+    {
+     "heading": "Wann du zum Arzt gehen solltest",
+     "body": "Bitte um einen Blutzuckertest, wenn du eines dieser Anzeichen bemerkst. Auch ohne Anzeichen ist ein Test sinnvoll, wenn Diabetes in deiner Familie vorkommt oder du Übergewicht hast."
+    },
+    {
+     "heading": "Hol sofort Hilfe",
+     "body": "Geh sofort zum Arzt oder ins Krankenhaus, wenn zu hohem Blutzucker Erbrechen, Bauchschmerzen, Atemnot, fruchtig riechender Atem oder Verwirrtheit hinzukommen."
+    }
+   ]
+  },
+  {
+   "id": "types_diabetes",
+   "title": "Häufige Diabetes-Typen",
+   "intro": "Es gibt verschiedene Arten von Diabetes. Deinen Typ zu kennen hilft dir und deinem Arzt, die richtige Behandlung zu wählen.",
+   "sections": [
+    {
+     "heading": "Typ 1",
+     "body": "Das Immunsystem greift die Zellen an, die Insulin bilden. Diese Form beginnt oft bei Kindern und jungen Erwachsenen, kann aber in jedem Alter beginnen. Menschen mit Typ 1 brauchen jeden Tag Insulin."
+    },
+    {
+     "heading": "Typ 2",
+     "body": "Das ist der häufigste Typ. Der Körper nutzt Insulin nicht gut und bildet vielleicht nicht genug davon. Gesundes Essen, Bewegung und Medikamente helfen, ihn unter Kontrolle zu halten."
+    },
+    {
+     "heading": "Diabetes in der Schwangerschaft",
+     "body": "Auch Schwangerschaftsdiabetes oder Gestationsdiabetes genannt. Ärzte testen meist zwischen Woche 24 und 28 darauf. Er verschwindet oft nach der Geburt, aber das Risiko für einen späteren Typ-2-Diabetes ist höher."
+    }
+   ]
+  },
+  {
+   "id": "low_blood_sugar",
+   "title": "Unterzuckerung: Was tun?",
+   "intro": "Ein Blutzucker unter 70 mg/dL (3.9 mmol/L) ist für die meisten Menschen mit Diabetes zu niedrig. Das kann schnell gefährlich werden, handle also sofort.",
+   "sections": [
+    {
+     "heading": "Anzeichen für zu niedrigen Blutzucker",
+     "body": "• Zittern oder Schwitzen\n• Schneller Herzschlag\n• Hunger\n• Kopfschmerzen oder Schwindel\n• Verwirrtheit oder Gereiztheit"
+    },
+    {
+     "heading": "Die 15-15-Regel",
+     "body": "• Iss oder trink 15 Gramm schnell wirkenden Zucker, zum Beispiel eine halbe Tasse Fruchtsaft (120 ml), 1 Esslöffel Zucker oder Honig oder Traubenzuckertabletten.\n• Warte 15 Minuten und miss noch einmal.\n• Immer noch unter 70 mg/dL (3.9 mmol/L)? Wiederhole es.\n• Wenn der Wert normal ist, iss einen kleinen Snack oder deine nächste Mahlzeit.\n\nKleine Kinder brauchen weniger Zucker. Frag deinen Arzt, wie viel."
+    },
+    {
+     "heading": "Wann es ein Notfall ist",
+     "body": "Wenn jemand bewusstlos wird, einen Krampfanfall hat oder nicht schlucken kann, gib ihm nichts zu essen oder zu trinken. Ruf sofort den Notruf an. Verwende Glukagon, wenn du es hast und weißt, wie es geht."
+    }
+   ]
+  },
+  {
+   "id": "high_blood_sugar",
+   "title": "Hoher Blutzucker: Was tun?",
+   "intro": "Für die meisten Menschen mit Diabetes ist ein Blutzucker über 180 mg/dL (10.0 mmol/L) zu hoch. Bleibt er lange Zeit hoch, kann das deinem Körper schaden.",
+   "sections": [
+    {
+     "heading": "Warum er steigt",
+     "body": "• Mehr gegessen als geplant\n• Weniger bewegt als sonst\n• Medikamente oder Insulin ausgelassen\n• Krankheit\n• Stress"
+    },
+    {
+     "heading": "Was du tun kannst",
+     "body": "• Trink Wasser.\n• Nimm deine Medikamente so, wie dein Arzt es dir gesagt hat.\n• Miss noch einmal und schreib den Wert auf.\n• Geh spazieren, wenn du dich gut fühlst.\n\nTeste bei Werten über 240 mg/dL (13.3 mmol/L) deinen Urin auf Ketone, wenn dein Arzt dir das gesagt hat. Treib keinen Sport, wenn du Ketone hast."
+    },
+    {
+     "heading": "Hol sofort Hilfe",
+     "body": "Erbrechen, Bauchschmerzen, Atemnot, fruchtig riechender Atem oder starke Schläfrigkeit können Anzeichen für ein ernstes Problem sein, die sogenannte Ketoazidose. Geh sofort ins Krankenhaus."
+    }
+   ]
+  },
+  {
+   "id": "test_at_home",
+   "title": "Blutzucker zu Hause messen",
+   "intro": "Messungen zu Hause zeigen, wie Essen, Bewegung, Stress und Medikamente deinen Blutzucker verändern. Dein Arzt kann dir sagen, wie oft du messen sollst.",
+   "sections": [
+    {
+     "heading": "So misst du",
+     "body": "• Wasch dir die Hände mit Seife und trockne sie gut ab.\n• Steck einen neuen Teststreifen in das Messgerät.\n• Stich seitlich in die Fingerkuppe. Dort tut es weniger weh.\n• Halte den Streifen an den Blutstropfen und warte auf das Ergebnis.\n• Speichere den Messwert in dieser App."
+    },
+    {
+     "heading": "Gute Zeiten zum Messen",
+     "body": "• Nach dem Aufwachen, bevor du etwas isst\n• Vor einer Mahlzeit\n• 2 Stunden nach Beginn einer Mahlzeit\n• Vor dem Schlafen"
+    },
+    {
+     "heading": "Für bessere Ergebnisse",
+     "body": "Prüfe das Haltbarkeitsdatum deiner Teststreifen und bewahre sie trocken auf. Teile deine Lanzette oder Stechhilfe nie mit einer anderen Person."
+    },
+    {
+     "heading": "Nutze deinen Verlauf",
+     "body": "Wähle in der App für jeden Messwert die passende Situation. So kannst du Muster erkennen und sie deinem Arzt zeigen."
+    }
+   ]
+  },
+  {
+   "id": "dietary_advice",
+   "title": "Ernährungstipps bei Diabetes",
+   "intro": "Du brauchst keine besonderen Lebensmittel. Einfache Mahlzeiten, die richtige Menge und feste Zeiten helfen, deinen Blutzucker stabil zu halten.",
+   "sections": [
+    {
+     "heading": "Die Tellermethode",
+     "body": "Nimm einen Teller mit etwa 9 Zoll (23 cm) Durchmesser:\n• Hälfte: Gemüse wie Blattgemüse, Paprika, Karotten oder grüne Bohnen\n• Ein Viertel: Eiweiß wie Fisch, Hähnchen, Eier, Tofu oder Bohnen\n• Ein Viertel: Kohlenhydrate mit Ballaststoffen wie Naturreis, Vollkornprodukte oder Obst"
+    },
+    {
+     "heading": "Davon weniger essen",
+     "body": "• Süße Getränke und Saft\n• Süßigkeiten und Kuchen\n• Weißbrot und weißer Reis\n• Frittiertes und sehr salziges Essen"
+    },
+    {
+     "heading": "Kleine Gewohnheiten, die helfen",
+     "body": "• Trink Wasser zu deinen Mahlzeiten.\n• Lass keine Mahlzeit aus, wenn du Insulin oder Medikamente nimmst, die eine Unterzuckerung auslösen können.\n• Miss 2 Stunden nach einer Mahlzeit, um zu sehen, wie ein Lebensmittel bei dir wirkt."
+    }
+   ]
+  },
+  {
+   "id": "carb_intake",
+   "title": "Diabetes und Kohlenhydrate",
+   "intro": "Kohlenhydrate verändern den Blutzucker stärker als andere Bestandteile der Nahrung. Du musst nicht auf sie verzichten. Auf die Art und die Menge kommt es an.",
+   "sections": [
+    {
+     "heading": "Wo Kohlenhydrate stecken",
+     "body": "• Stärke: Brot, Reis, Nudeln, Kartoffeln, Mais\n• Zucker: Süßigkeiten, süße Getränke, Obst, Milch\n• Ballaststoffe: Gemüse, Bohnen, Vollkornprodukte, Nüsse"
+    },
+    {
+     "heading": "Die bessere Wahl",
+     "body": "Wähle Lebensmittel mit vielen Ballaststoffen, zum Beispiel Bohnen, Vollkornprodukte und ganzes Obst. Ballaststoffe sorgen dafür, dass Zucker langsamer in dein Blut gelangt. Ganzes Obst ist besser als Saft."
+    },
+    {
+     "heading": "Kohlenhydrate zählen",
+     "body": "Such auf der Verpackung nach der Gesamtmenge an „Kohlenhydraten“ und achte auf die Portionsgröße. Wenn du zu den Mahlzeiten Insulin nimmst, kann dein Arzt oder deine Ernährungsberatung dir zeigen, wie du es an die Kohlenhydrate anpasst, die du isst."
+    }
+   ]
+  },
+  {
+   "id": "prediabetes",
+   "title": "Was ist Prädiabetes?",
+   "intro": "Bei Prädiabetes ist der Blutzucker höher als normal, aber nicht hoch genug für Diabetes. Das ist eine Warnung, und du kannst noch viel dagegen tun.",
+   "sections": [
+    {
+     "heading": "Die Werte",
+     "body": "• Nüchternblutzucker: 100 bis 125 mg/dL (5.6 bis 6.9 mmol/L)\n• HbA1c: 5.7% bis 6.4%\n\nDie meisten Menschen mit Prädiabetes haben keine Anzeichen. Deshalb kann ihn nur ein Bluttest zeigen."
+    },
+    {
+     "heading": "So senkst du dein Risiko",
+     "body": "In einer großen Studie mit Menschen mit hohem Risiko senkten gesundes Essen, mehr Bewegung und eine leichte Gewichtsabnahme die Wahrscheinlichkeit für Typ-2-Diabetes um 58%.\n\n• Wenn du Übergewicht hast, versuche 5% bis 7% deines Gewichts abzunehmen.\n• Beweg dich 150 Minuten pro Woche, zum Beispiel an 5 Tagen je 30 Minuten zügiges Gehen."
+    },
+    {
+     "heading": "Was du als Nächstes tun kannst",
+     "body": "Frag deinen Arzt, wie oft du dich testen lassen solltest. Rauche nicht und versuche, gut zu schlafen."
+    }
+   ]
+  },
+  {
+   "id": "sick_days",
+   "title": "Wenn du krank bist",
+   "intro": "Eine Erkältung, Grippe, COVID-19 oder eine andere Infektion kann deinen Blutzucker steigen lassen, auch wenn du weniger isst. Mach mit deinem Arzt einen Plan, bevor du krank wirst.",
+   "sections": [
+    {
+     "heading": "Was du tun solltest",
+     "body": "• Setz Insulin oder Medikamente nicht ab, außer dein Arzt sagt es dir.\n• Miss deinen Blutzucker öfter als sonst.\n• Trink viel Wasser.\n• Versuche, kleine Mahlzeiten zu essen.\n• Ruh dich aus."
+    },
+    {
+     "heading": "Das solltest du zu Hause haben",
+     "body": "• Genug Medikamente und Teststreifen\n• Keton-Teststreifen, wenn du sie brauchst\n• Etwas Süßes gegen Unterzuckerung\n• Die Telefonnummer deines Arztes"
+    },
+    {
+     "heading": "Ruf deinen Arzt an",
+     "body": "• Du musst dich immer wieder übergeben oder hast Durchfall.\n• Du hast seit 24 Stunden Fieber.\n• Dein Blutzucker bleibt hoch oder wird zu niedrig.\n• Du stellst Ketone fest.\n\nWenn dir das Atmen schwerfällt oder du dich verwirrt fühlst, geh sofort ins Krankenhaus."
+    }
+   ]
+  },
+  {
+   "id": "complications",
+   "title": "Folgeschäden vorbeugen",
+   "intro": "Hoher Blutzucker über viele Jahre kann Blutgefäße und Nerven schädigen. Eine gute Behandlung senkt dieses Risiko deutlich.",
+   "sections": [
+    {
+     "heading": "Was betroffen sein kann",
+     "body": "• Herz und Gehirn: Herzinfarkt und Schlaganfall\n• Augen: Verlust des Sehvermögens\n• Nieren: Nierenerkrankung\n• Nerven und Füße: Schmerzen, Taubheitsgefühl, Wunden, die langsam heilen\n• Mund: Zahnfleischerkrankung"
+    },
+    {
+     "heading": "So schützt du dich",
+     "body": "• Halte Blutzucker, Blutdruck und Cholesterin in deinem Zielbereich.\n• Rauche nicht.\n• Beweg dich mindestens 150 Minuten pro Woche.\n• Nimm deine Medikamente so, wie dein Arzt es dir gesagt hat."
+    },
+    {
+     "heading": "Kontrollen, an die du denken solltest",
+     "body": "• Schau dir jeden Tag deine Füße an.\n• Lass deine Augen mindestens einmal im Jahr untersuchen.\n• Frag deinen Arzt nach Tests für deine Nieren.\n• Geh regelmäßig zum Zahnarzt."
+    }
+   ]
+  },
+  {
+   "id": "break_myths",
+   "title": "Irrtümer über Diabetes",
+   "intro": "Viele Menschen glauben Dinge über Diabetes, die nicht stimmen. Hier sind die Fakten.",
+   "sections": [
+    {
+     "heading": "Irrtum: Nur Zucker verursacht Diabetes",
+     "body": "Fakt: Zucker allein ist nicht die Ursache. Typ 1 beginnt, wenn das Immunsystem Zellen angreift, die Insulin bilden. Bei Typ 2 spielen Familie, Gewicht und wenig Bewegung eine Rolle. Wer viele süße Getränke trinkt, erhöht aber trotzdem sein Risiko."
+    },
+    {
+     "heading": "Irrtum: Kohlenhydrate und Süßes sind für immer verboten",
+     "body": "Fakt: Du kannst Kohlenhydrate in der richtigen Menge essen. Ab und zu eine kleine Süßigkeit kann zu einem gesunden Plan passen."
+    },
+    {
+     "heading": "Irrtum: Insulin bedeutet, dass du versagt hast",
+     "body": "Fakt: Typ 2 kann sich mit der Zeit verändern, und viele Menschen brauchen später Insulin. Es ist eine Behandlung, keine Strafe."
+    },
+    {
+     "heading": "Irrtum: Du würdest es merken, wenn du Diabetes hättest",
+     "body": "Fakt: Viele Menschen mit Typ 2 haben keine Anzeichen. Nur ein Bluttest gibt Gewissheit."
+    }
+   ]
+  },
+  {
+   "id": "medicines",
+   "title": "Medikamente bei Diabetes",
+   "intro": "Manche Menschen brauchen neben gesundem Essen und Bewegung auch Medikamente. Dein Arzt wählt sie für dich aus.",
+   "sections": [
+    {
+     "heading": "Häufige Medikamente",
+     "body": "• Metformin: oft das erste Medikament bei Typ 2. Die Leber bildet weniger Zucker, und der Körper nutzt Insulin besser.\n• SGLT2-Hemmer: helfen den Nieren, Zucker mit dem Urin auszuscheiden.\n• GLP-1-Medikamente: verlangsamen die Verdauung und können den Hunger verringern.\n• DPP-4-Hemmer: helfen dem Körper, nach einer Mahlzeit mehr Insulin zu bilden.\n• Insulin: brauchen alle Menschen mit Typ 1 und manche mit Typ 2."
+    },
+    {
+     "heading": "Sicher einnehmen und anwenden",
+     "body": "• Nimm sie genau so, wie dein Arzt es dir gesagt hat.\n• Setz sie nicht eigenmächtig ab und ändere die Dosis nicht selbst.\n• Insulin und manche Tabletten können eine Unterzuckerung auslösen. Hab immer etwas Süßes dabei."
+    },
+    {
+     "heading": "Frag deinen Arzt",
+     "body": "Sag deinem Arzt, wenn du Nebenwirkungen hast, wenn du andere Medikamente nimmst und wenn du schwanger bist oder es werden möchtest."
+    }
+   ]
+  }
+ ]
+}

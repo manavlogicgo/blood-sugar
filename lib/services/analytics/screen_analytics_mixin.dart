@@ -17,16 +17,13 @@ mixin ScreenAnalyticsMixin<T extends StatefulWidget> on State<T>
   bool get canLogSystemBack => true;
   bool get canLogReturnView => true;
 
-  late final _SystemBackObserver _systemBackObserver =
-      _SystemBackObserver(_onSystemBack);
-
   PageRoute<dynamic>? _analyticsRoute;
 
   @override
   void initState() {
     super.initState();
     logAnalyticsView(entry: 'open');
-    WidgetsBinding.instance.addObserver(_systemBackObserver);
+    SystemBackObserver._listeners.add(_onSystemBack);
   }
 
   @override
@@ -43,7 +40,7 @@ mixin ScreenAnalyticsMixin<T extends StatefulWidget> on State<T>
   @override
   void dispose() {
     analyticsRouteObserver.unsubscribe(this);
-    WidgetsBinding.instance.removeObserver(_systemBackObserver);
+    SystemBackObserver._listeners.remove(_onSystemBack);
     super.dispose();
   }
 
@@ -93,13 +90,25 @@ mixin ScreenAnalyticsMixin<T extends StatefulWidget> on State<T>
   void didPushNext() {}
 }
 
-class _SystemBackObserver with WidgetsBindingObserver {
-  _SystemBackObserver(this._onBack);
-  final VoidCallback _onBack;
+/// Tells the screens about system back. The first observer that handles it
+/// ends the round, and the navigator does, so this one has to be registered
+/// before the app is built: see [start].
+class SystemBackObserver with WidgetsBindingObserver {
+  SystemBackObserver._();
+
+  static final _instance = SystemBackObserver._();
+  static final _listeners = <VoidCallback>[];
+
+  static void start() {
+    WidgetsBinding.instance.removeObserver(_instance);
+    WidgetsBinding.instance.addObserver(_instance);
+  }
 
   @override
   Future<bool> didPopRoute() async {
-    _onBack();
+    for (final listener in _listeners.toList()) {
+      listener();
+    }
     return false;
   }
 }

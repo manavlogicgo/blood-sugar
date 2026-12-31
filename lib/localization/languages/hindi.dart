@@ -17,6 +17,14 @@ const Map<String, String> hi = {
   AppStrings.languageOptions: 'भाषा के विकल्प',
   AppStrings.chooseLanguage: 'अपनी भाषा चुनें',
   AppStrings.chooseLanguageDesc: 'इसे बाद में सेटिंग्स में बदल सकते हैं',
+  AppStrings.skip: 'छोड़ें',
+  AppStrings.getStarted: 'शुरू करें',
+  AppStrings.onboardingTitle1: 'आसानी से ब्लड शुगर दर्ज करें',
+  AppStrings.onboardingSubtitle1: 'कुछ ही सेकंड में भोजन की स्थिति और नोट्स के साथ अपनी दैनिक रीडिंग सेव करें',
+  AppStrings.onboardingTitle2: 'ट्रेंड और रेंज ट्रैक करें',
+  AppStrings.onboardingSubtitle2: 'अपनी प्रगति समझने के लिए साफ़ चार्ट और रंग-कोडित स्टेटस रेंज देखें',
+  AppStrings.onboardingTitle3: 'स्वास्थ्य जानकारी और निजी रिकॉर्ड',
+  AppStrings.onboardingSubtitle3: 'उपयोगी स्वास्थ्य गाइड पढ़ें और अपना सारा डेटा अपने डिवाइस पर सुरक्षित रखें',
   AppStrings.selectUnitTitle: 'ब्लड शुगर की\nइकाई चुनें',
   AppStrings.selectUnitSubtitle: 'आप इसे कभी भी "सेटिंग्स"\nमें बदल सकते हैं',
   AppStrings.navTracker: 'ट्रैकर',
@@ -42,6 +50,14 @@ const Map<String, String> hi = {
   AppStrings.recordSaved: 'रिकॉर्ड सेव हो गया',
   AppStrings.recordUpdated: 'रिकॉर्ड अपडेट हो गया',
   AppStrings.recordDeleted: 'रिकॉर्ड हटा दिया गया',
+  AppStrings.badgeAdded: 'टैग जोड़ा गया',
+  AppStrings.badgeRemoved: 'टैग हटाया गया',
+  AppStrings.badgeExists: 'यह टैग पहले से मौजूद है',
+  AppStrings.pressBackAgainToExit: 'बाहर निकलने के लिए फिर से वापस दबाएं',
+  AppStrings.noInternetTitle: 'इंटरनेट कनेक्शन नहीं है',
+  AppStrings.noInternetMsg:
+      'आगे बढ़ने के लिए वाई-फ़ाई या मोबाइल डेटा चालू करें।',
+  AppStrings.stillNoInternet: 'अभी भी इंटरनेट कनेक्शन नहीं है',
   AppStrings.statusLow: 'कम',
   AppStrings.statusNormal: 'सामान्य',
   AppStrings.statusPreDiabetes: 'प्री-डायबिटीज',
@@ -75,7 +91,7 @@ const Map<String, String> hi = {
   AppStrings.noRecordsToExport:
       'एक्सपोर्ट करने के लिए कम से कम 1 रिकॉर्ड जोड़ें',
   AppStrings.goPremium: 'प्रीमियम लें',
-  AppStrings.premiumCardDesc: 'विज्ञापन हटाएं और अपने रिकॉर्ड एक्सपोर्ट करें',
+  AppStrings.premiumCardDesc: 'पूरा ऐप बिना विज्ञापन के इस्तेमाल करें',
   AppStrings.premiumActive: 'प्रीमियम चालू है',
   AppStrings.premiumActiveDesc: 'आपके सहयोग के लिए धन्यवाद!',
   AppStrings.continueBtn: 'जारी रखें',
@@ -97,8 +113,6 @@ const Map<String, String> hi = {
   AppStrings.shortcutUninstall: 'अनइंस्टॉल करें',
   AppStrings.uninstallWaitTitle: 'रुकिए! जाने से पहले',
   AppStrings.uninstallWaitDesc: 'अनइंस्टॉल करने पर आप यह सब खो देंगे:',
-  AppStrings.uninstallRecordsWarning:
-      'इस फ़ोन से {count} सेव किए गए रिकॉर्ड हट जाएंगे',
   AppStrings.perkTrack: 'ब्लड शुगर ट्रैकिंग',
   AppStrings.perkTrackDesc: 'कुछ ही सेकंड में रीडिंग सेव करें',
   AppStrings.perkHistory: 'चार्ट और इतिहास',
@@ -170,7 +184,29 @@ const Map<String, String> hi = {
   AppStrings.tagMorning: 'सुबह',
   AppStrings.tagDaytime: 'दिन में',
   AppStrings.tagEvening: 'शाम',
-  AppStrings.shareText: '{app} के साथ आसानी से अपना ब्लड शुगर ट्रैक करें!',
+  AppStrings.shareText: '🩸 {app} के साथ आसानी से अपना ब्लड शुगर ट्रैक करें!\n\n'
+      'कुछ ही सेकंड में रीडिंग सेव करें, चार्ट और हिस्ट्री देखें, और आसान हेल्थ गाइड पढ़ें।\n\n'
+      'ऐप यहाँ से डाउनलोड करें:',
+  AppStrings.articlesUnavailable:
+      'लेख लोड नहीं हो सके। कृपया फिर से कोशिश करें।',
+
+  // Export
+  AppStrings.reportTitle: 'ब्लड शुगर रिपोर्ट',
+  AppStrings.reportCreated: 'बनाने की तारीख',
+  AppStrings.reportPeriod: 'अवधि',
+  AppStrings.highest: 'सबसे ज़्यादा',
+  AppStrings.lowest: 'सबसे कम',
+  AppStrings.reportNumber: 'क्रम',
+  AppStrings.date: 'तारीख',
+  AppStrings.time: 'समय',
+  AppStrings.weekday: 'दिन',
+  AppStrings.status: 'स्थिति',
+  AppStrings.normalRange: 'सामान्य रेंज',
+  AppStrings.madeWith: '{app} से बनाई गई',
+  AppStrings.exportShareText: '📊 यह मेरी ब्लड शुगर रिपोर्ट है।\n\n'
+      '{app} से बनाई गई। अपनी रीडिंग सेव करें, चार्ट देखें और ऐसी ही रिपोर्ट शेयर करें।\n\n'
+      'ऐप यहाँ से डाउनलोड करें:',
+
   AppStrings.updateReady: 'अपडेट तैयार है',
   AppStrings.restart: 'रीस्टार्ट करें',
 };

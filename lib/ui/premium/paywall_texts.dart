@@ -29,6 +29,8 @@ class PaywallDirection extends StatelessWidget {
 
 const _featureIcons = {
   'no ads': Icons.block_rounded,
+  'interruption': Icons.bolt_rounded,
+  'clean': Icons.auto_awesome_rounded,
   'export': Icons.file_download_outlined,
   'share': Icons.share_rounded,
   'cancel': Icons.event_available_rounded,
@@ -48,6 +50,10 @@ String periodText(PlanPeriod period) => period.count == 1
     ? period.unit.name
     : '${period.count} ${period.unit.name}s';
 
+/// `1 day` or `3 days`.
+String periodCountText(PlanPeriod period) =>
+    period.count == 1 ? '1 ${periodText(period)}' : periodText(period);
+
 /// `3 days`, `1st week`, or `first 3 months`.
 String introPeriodText(PlanPeriod period) => switch (period) {
   PlanPeriod(unit: PeriodUnit.day) => periodText(period),
@@ -55,31 +61,75 @@ String introPeriodText(PlanPeriod period) => switch (period) {
   _ => 'first ${periodText(period)}',
 };
 
-Map<String, String> _values(PremiumPlanModel plan, {int percent = 0}) => {
-  'price_per_month': plan.pricePerMonth,
-  'price': plan.price,
-  'period': plan.period == null ? '' : periodText(plan.period!),
-  'intro_price': plan.intro?.price ?? '',
-  'intro_period': plan.intro == null ? '' : introPeriodText(plan.intro!.period),
-  'trial_days': '${plan.trialDays}',
-  'percent': '$percent',
+/// What `{name}` in a text about [plan] stands for; empty when it has none, or
+/// without an answer from Google Play.
+Map<String, String> planValues(PremiumPlanModel? plan, {int percent = 0}) => {
+  if (plan == null)
+    for (final name in const [
+      'price_per_month',
+      'price',
+      'period',
+      'intro_price',
+      'intro_period',
+      'trial_days',
+      'trial',
+      'percent',
+    ])
+      name: ''
+  else ...{
+    'price_per_month': plan.pricePerMonth,
+    'price': plan.price,
+    'period': plan.period == null ? '' : periodText(plan.period!),
+    'intro_price': plan.intro?.price ?? '',
+    'intro_period': plan.intro == null
+        ? ''
+        : introPeriodText(plan.intro!.period),
+    'trial_days': '${plan.trialDays}',
+    'trial': plan.trialDays == 0
+        ? ''
+        : periodCountText(PlanPeriod(plan.trialDays, PeriodUnit.day)),
+    'percent': '$percent',
+  },
 };
 
 /// What a plan says, on the paywall and in the offer.
-/// A saving is shown against [comparedTo].
+/// A saving is shown against [comparedTo]. Without a plan from Google Play every
+/// text is still shown, with nothing where a value of Google Play goes.
 class PlanCardTexts {
   PlanCardTexts(this._config, this._plan, [PremiumPlanModel? comparedTo])
-    : _percent = _plan.percentOff(comparedTo);
+    : _percent = _plan?.percentOff(comparedTo) ?? 0;
 
   final PaywallPlanConfig _config;
-  final PremiumPlanModel _plan;
+  final PremiumPlanModel? _plan;
   final int _percent;
 
-  bool get _hasTrial => _plan.trialDays > 0;
-  bool get _hasIntro => _plan.intro != null;
+  bool get _hasTrial => (_plan?.trialDays ?? 0) > 0;
+  bool get _hasIntro => _plan?.intro != null;
 
-  String _text(String key) =>
-      remoteText(_config.text(key), _values(_plan, percent: _percent));
+  /// Empty when it needs something this plan does not have, such as the
+  /// `{period}` of a lifetime plan.
+  String _text(String key) {
+    final text = _config.text(key);
+    final values = planValues(_plan, percent: _percent);
+    if (_plan == null) return _withoutValues(text ?? '', values.keys);
+    final incomplete = values.entries.any(
+      (value) => value.value.isEmpty && (text ?? '').contains('{${value.key}}'),
+    );
+    return incomplete ? '' : remoteText(text, values);
+  }
+
+  /// `{price}/{period}. Auto-renews.` becomes `Auto-renews.`, and
+  /// `SAVE {percent}%` becomes `SAVE`.
+  static String _withoutValues(String text, Iterable<String> names) {
+    final value = RegExp('/?\\{(?:${names.join('|')})\\}%?');
+    if (!value.hasMatch(text)) return text;
+    return text
+        .replaceAll(value, '')
+        .replaceAll(RegExp(r' {2,}'), ' ')
+        .replaceAllMapped(RegExp(r' ([.,;:!?])'), (match) => match[1]!)
+        .replaceFirst(RegExp(r'^[\s.,;:/-]+'), '')
+        .trim();
+  }
 
   /// The text that fits what Google Play offers this user.
   String _byOffer({
@@ -97,7 +147,7 @@ class PlanCardTexts {
   String get title => _text('plan_title');
 
   /// The amount in large text.
-  String get price => _plan.intro?.price ?? _plan.price;
+  String get price => _plan?.intro?.price ?? _plan?.price ?? '';
 
   /// Follows [price], such as `/month`.
   String get priceNote => _byOffer(
@@ -121,7 +171,10 @@ class PlanCardTexts {
   String? get badge {
     final text = _config.text('badge_text');
     if (!_config.showBadge || text == null) return null;
-    if (_percent == 0 && text.contains('{percent}')) return null;
-    return _text('badge_text');
+    if (_plan != null && _percent == 0 && text.contains('{percent}')) {
+      return null;
+    }
+    final badge = _text('badge_text');
+    return badge.isEmpty ? null : badge;
   }
 }

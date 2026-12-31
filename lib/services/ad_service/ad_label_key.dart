@@ -23,6 +23,12 @@ class ADLabelKey {
   static const settingLanguage = 'setting_language';
   static const onboarding1 = 'onboarding_1';
   static const onboarding1NextPage = 'onboarding_1_next_page';
+  static const onboarding2 = 'onboarding_2';
+  static const onboarding2NextPage = 'onboarding_2_next_page';
+  static const onboarding3 = 'onboarding_3';
+  static const onboarding3NextPage = 'onboarding_3_next_page';
+  static const unitScreen = 'unit_screen';
+  static const unitScreenNextPage = 'unit_screen_next_page';
 
   // ── Home ──────────────────────────────────────────────────────────────────
   static const homeBottom = 'home_bottom';
@@ -77,6 +83,12 @@ class ADLabelKey {
     settingLanguage: AdPlacement('native_large', _bottomOrTop),
     onboarding1: AdPlacement('native_large', _bottomOrTop),
     onboarding1NextPage: AdPlacement('full_native'),
+    onboarding2: AdPlacement('native_large', _bottomOrTop),
+    onboarding2NextPage: AdPlacement('full_native'),
+    onboarding3: AdPlacement('native_large', _bottomOrTop),
+    onboarding3NextPage: AdPlacement('full_native'),
+    unitScreen: AdPlacement('native_large', _bottomOrTop),
+    unitScreenNextPage: AdPlacement('full_native'),
     homeBottom: AdPlacement('banner', _bottomOrTop),
     homeBottomNavTap: AdPlacement('interstitial'),
     exitSheetAd: AdPlacement('native_exit', [AdPosition.bottom]),

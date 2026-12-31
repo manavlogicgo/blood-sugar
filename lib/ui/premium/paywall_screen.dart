@@ -15,6 +15,7 @@ import '../../services/analytics/analytics_screen.dart';
 import '../../services/analytics/screen_analytics_mixin.dart';
 import '../../services/log_event_manager.dart';
 import '../../services/marketing/attribution_service.dart';
+import '../../services/notifications/local_notification_service.dart';
 import '../../services/remote_config_service.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/pref_service.dart';
@@ -25,7 +26,8 @@ import 'paywall_texts.dart';
 import 'premium_button.dart';
 import 'premium_offer_dialog.dart';
 
-/// Pass a [PaywallEntry] as route argument; without one it is `inapp`.
+/// Pass a [PaywallEntry] as route argument; without one it is `inapp`. Or
+/// `{'product_id': ...}` for `inapp` with that plan selected.
 class PaywallScreen extends StatefulWidget {
   const PaywallScreen({super.key});
 
@@ -39,6 +41,10 @@ class _PaywallScreenState extends State<PaywallScreen>
   late final PaywallEntry _entry = switch (Get.arguments) {
     final PaywallEntry entry => entry,
     _ => PaywallEntry.inapp,
+  };
+  final String? _select = switch (Get.arguments) {
+    {'product_id': final String id} => id,
+    _ => null,
   };
   late final PaywallFlow _flow = RemoteConfigService.paywallFlow[_entry];
   Timer? _closeDelay;
@@ -61,9 +67,10 @@ class _PaywallScreenState extends State<PaywallScreen>
   void initState() {
     controller.paywallSource = _entry;
     super.initState();
+    LogEventManager.logPaywallShow(_entry.name, analyticsViewParams);
     // After the first frame: loading changes state that build listens to.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!controller.isPremium.value) controller.loadPlans();
+      if (!controller.isPremium.value) controller.loadPlans(select: _select);
     });
     if (!_delayOver) {
       _closeDelay = Timer(
@@ -91,8 +98,7 @@ class _PaywallScreenState extends State<PaywallScreen>
 
   /// Nobody may get stuck because Google Play has no plans to sell.
   bool get _nothingToBuy =>
-      controller.paywallPlans.isEmpty &&
-      controller.viewAllPlans.isEmpty &&
+      !controller.hasPlansForSale &&
       !controller.isLoadingPlans.value;
 
   Future<void> _close([BackSource source = BackSource.button]) async {
@@ -102,8 +108,8 @@ class _PaywallScreenState extends State<PaywallScreen>
       'source': source.name,
       'paywall_source': _entry.name,
     });
-    if (_flow.openOfferOnClose && controller.shouldShowOffer) {
-      await controller.markOfferShown();
+    final hasOffer = _flow.openOfferOnClose && controller.shouldShowOffer;
+    if (hasOffer) {
       // The status bar strip is outside the dialog's dark barrier.
       statusBarBgColor.value = Color.alphaBlend(
         offerBarrierColor,
@@ -116,6 +122,9 @@ class _PaywallScreenState extends State<PaywallScreen>
         _closing = false;
         return;
       }
+    }
+    if (!controller.isPremium.value) {
+      unawaited(LocalNotificationService.onPaywallClosed(fromOffer: hasOffer));
     }
     final firstCloseAd =
         _entry == PaywallEntry.inapp &&

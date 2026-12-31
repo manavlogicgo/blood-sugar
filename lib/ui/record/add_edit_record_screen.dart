@@ -137,7 +137,6 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
         note: _noteController.text.trim(),
         tags: _selectedTags,
       );
-      AppToast.show(AppStrings.recordSaved.tr);
     } else {
       await tracker.updateRecord(
         _editing!.copyWith(
@@ -148,12 +147,17 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
           tags: _selectedTags,
         ),
       );
-      AppToast.show(AppStrings.recordUpdated.tr);
     }
 
     if (!mounted) return;
     await ADService.showInterstitial(ADLabelKey.recordSaveAd);
     if (!mounted) return;
+    // After the ad, which would cover it.
+    AppToast.show(
+      _editing == null
+          ? AppStrings.recordSaved.tr
+          : AppStrings.recordUpdated.tr,
+    );
     Get.back();
 
     if (showRatePrompt) RateUsPrompt.onRecordSaved();

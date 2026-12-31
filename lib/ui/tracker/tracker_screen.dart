@@ -14,6 +14,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/app_sheet.dart';
 import '../../utils/common_button.dart';
+import '../premium/crown_button.dart';
 import '../record/condition_picker_sheet.dart';
 import '../../utils/app_date.dart';
 import '../record/notes_tag_sheet.dart';
@@ -76,19 +77,21 @@ class _TrackerScreenState extends State<TrackerScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(18, 16, 12, 8),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    AppStrings.bloodSugar.tr,
-                    style: TextStyle(
-                      color: AppColors.primaryText,
-                      fontSize: FontSizes.text22,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.4,
+                  Expanded(
+                    child: Text(
+                      AppStrings.bloodSugar.tr,
+                      style: TextStyle(
+                        color: AppColors.primaryText,
+                        fontSize: FontSizes.text22,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.4,
+                      ),
                     ),
                   ),
                   if (hasRecords)
-                    TextButton(
+                    IconButton(
+                      tooltip: AppStrings.history.tr,
                       onPressed: () {
                         LogEventManager.logTrackerHistoryClick();
                         ADService.showInterstitial(
@@ -96,15 +99,13 @@ class _TrackerScreenState extends State<TrackerScreen> {
                           onComplete: () => Get.toNamed(AppRoutes.history),
                         );
                       },
-                      child: Text(
-                        AppStrings.history.tr,
-                        style: TextStyle(
-                          color: AppColors.primaryText,
-                          fontSize: FontSizes.text15,
-                          fontWeight: FontWeight.w500,
-                        ),
+                      icon: Icon(
+                        Icons.history_rounded,
+                        color: AppColors.primaryText,
+                        size: 26,
                       ),
                     ),
+                  const CrownButton(),
                 ],
               ),
             ),

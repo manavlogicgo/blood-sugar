@@ -109,7 +109,8 @@ class ADHelper {
               ? config.splashNativeAdList
               : adLabel.contains('language')
                   ? config.languageNativeList
-                  : adLabel.contains('onboarding')
+                  : adLabel.contains('onboarding') ||
+                          adLabel.startsWith(ADLabelKey.unitScreen)
                       ? config.onboardingNativeList
                       : const [],
           config.nativeAdList,

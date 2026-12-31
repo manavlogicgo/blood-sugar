@@ -1,0 +1,281 @@
+{
+ "badge_text": "GUIDE SANTÉ",
+ "note_text": "Ces informations sont générales et ne remplacent pas un avis médical. Vos propres objectifs peuvent être différents. Demandez toujours l’avis de votre médecin avant de modifier votre alimentation, votre activité physique ou vos médicaments.",
+ "sources_text": "Sources",
+ "articles": [
+  {
+   "id": "normal_levels",
+   "title": "Valeurs normales de la glycémie",
+   "intro": "La glycémie (le taux de sucre dans le sang) monte et descend toute la journée. Elle est généralement au plus bas avant le petit-déjeuner et plus élevée après un repas. Ces chiffres vous aident à comprendre vos mesures.",
+   "sections": [
+    {
+     "heading": "Sans diabète",
+     "body": "• À jeun (sans manger depuis au moins 8 heures) : 99 mg/dL (5.5 mmol/L) ou moins\n• 2 heures après avoir bu le glucose du test : moins de 140 mg/dL (7.8 mmol/L)"
+    },
+    {
+     "heading": "Objectifs courants avec un diabète",
+     "body": "• Avant un repas : de 80 à 130 mg/dL (4.4 à 7.2 mmol/L)\n• De 1 à 2 heures après le début d’un repas : moins de 180 mg/dL (10.0 mmol/L)\n\nCes valeurs concernent de nombreux adultes, hors grossesse. Les enfants, les personnes âgées et les femmes enceintes ont souvent d’autres objectifs."
+    },
+    {
+     "heading": "Quand elle est trop basse ou trop élevée",
+     "body": "• Trop basse : moins de 70 mg/dL (3.9 mmol/L)\n• Trop élevée pour la plupart des personnes diabétiques : plus de 180 mg/dL (10.0 mmol/L)\n\nUne seule mesure élevée ne veut pas dire que vous avez un diabète. Parlez-en à votre médecin si cela arrive souvent."
+    }
+   ]
+  },
+  {
+   "id": "learn_diabetes",
+   "title": "Comprendre le diabète",
+   "intro": "Le diabète est une maladie de longue durée dans laquelle il y a trop de sucre dans le sang. En 2022, environ 830 millions de personnes dans le monde vivaient avec cette maladie.",
+   "sections": [
+    {
+     "heading": "Ce qui se passe dans le corps",
+     "body": "Votre corps transforme une grande partie de vos aliments en sucre, aussi appelé glucose. L’insuline, une hormone fabriquée par le pancréas, fait passer ce sucre du sang vers vos cellules pour leur donner de l’énergie.\n\nEn cas de diabète, le corps fabrique trop peu d’insuline ou ne l’utilise pas bien. Le sucre reste alors dans le sang."
+    },
+    {
+     "heading": "Comment on le découvre",
+     "body": "Un médecin confirme le diabète par une prise de sang analysée en laboratoire :\n• Glycémie à jeun : 126 mg/dL (7.0 mmol/L) ou plus\n• HbA1c : 6.5% ou plus\n\nL’HbA1c indique votre glycémie moyenne sur les 3 derniers mois environ. Un lecteur de glycémie à domicile ne peut pas confirmer un diabète."
+    },
+    {
+     "heading": "Bien vivre avec le diabète",
+     "body": "Une alimentation saine, une activité régulière, le bon traitement et un suivi médical régulier aident de nombreuses personnes diabétiques à vivre longtemps et à rester actives."
+    }
+   ]
+  },
+  {
+   "id": "signs_diabetes",
+   "title": "Les principaux signes du diabète",
+   "intro": "Les signes du diabète de type 2 peuvent apparaître lentement, au fil des années, et beaucoup de personnes n’en ont aucun. Les signes du type 1 peuvent apparaître vite, en quelques jours ou semaines.",
+   "sections": [
+    {
+     "heading": "Signes courants",
+     "body": "• Avoir très soif\n• Uriner plus souvent\n• Avoir très faim, même après avoir mangé\n• Être très fatigué\n• Vision floue\n• Plaies qui ne guérissent pas\n• Infections nombreuses\n• Perdre du poids sans le vouloir"
+    },
+    {
+     "heading": "Quand consulter un médecin",
+     "body": "Demandez un test de glycémie si vous remarquez l’un de ces signes. Un test est aussi utile sans aucun signe s’il y a du diabète dans votre famille ou si vous êtes en surpoids."
+    },
+    {
+     "heading": "Demandez de l’aide immédiatement",
+     "body": "Allez tout de suite chez un médecin ou à l’hôpital si une glycémie élevée s’accompagne de vomissements, de maux de ventre, de difficultés à respirer, d’une haleine à l’odeur de fruit ou de confusion."
+    }
+   ]
+  },
+  {
+   "id": "types_diabetes",
+   "title": "Les types de diabète courants",
+   "intro": "Il existe différents types de diabète. Connaître le vôtre vous aide, vous et votre médecin, à choisir les bons soins.",
+   "sections": [
+    {
+     "heading": "Diabète de type 1",
+     "body": "Le système immunitaire attaque les cellules qui fabriquent l’insuline. Il commence souvent chez l’enfant et le jeune adulte, mais il peut apparaître à tout âge. Les personnes atteintes du type 1 ont besoin d’insuline tous les jours."
+    },
+    {
+     "heading": "Diabète de type 2",
+     "body": "C’est le type le plus courant. Le corps utilise mal l’insuline et n’en fabrique parfois pas assez. Une alimentation saine, l’activité physique et les médicaments aident à le contrôler."
+    },
+    {
+     "heading": "Diabète pendant la grossesse",
+     "body": "On l’appelle aussi diabète gestationnel. Les médecins le recherchent généralement entre les semaines 24 et 28. Il disparaît souvent après l’accouchement, mais le risque d’avoir plus tard un diabète de type 2 est plus élevé."
+    }
+   ]
+  },
+  {
+   "id": "low_blood_sugar",
+   "title": "Hypoglycémie : que faire ?",
+   "intro": "Une glycémie de moins de 70 mg/dL (3.9 mmol/L) est trop basse pour la plupart des personnes diabétiques : c’est l’hypoglycémie. Elle peut vite devenir dangereuse, agissez donc immédiatement.",
+   "sections": [
+    {
+     "heading": "Signes d’une hypoglycémie",
+     "body": "• Tremblements ou sueurs\n• Cœur qui bat vite\n• Faim\n• Maux de tête ou vertiges\n• Confusion ou irritabilité"
+    },
+    {
+     "heading": "La règle des 15-15",
+     "body": "• Mangez ou buvez 15 grammes de sucre rapide, par exemple un demi-verre de jus de fruits (120 ml), 1 cuillère à soupe de sucre ou de miel, ou des comprimés de glucose.\n• Attendez 15 minutes et mesurez à nouveau.\n• Toujours moins de 70 mg/dL (3.9 mmol/L) ? Recommencez.\n• Quand elle est redevenue normale, prenez une petite collation ou votre prochain repas.\n\nLes jeunes enfants ont besoin de moins de sucre. Demandez la quantité à votre médecin."
+    },
+    {
+     "heading": "Quand c’est une urgence",
+     "body": "Si une personne perd connaissance, fait des convulsions ou ne peut pas avaler, ne lui donnez ni à manger ni à boire. Appelez immédiatement les secours. Utilisez du glucagon si vous en avez et si vous savez comment faire."
+    }
+   ]
+  },
+  {
+   "id": "high_blood_sugar",
+   "title": "Glycémie trop élevée : que faire ?",
+   "intro": "Pour la plupart des personnes diabétiques, une glycémie de plus de 180 mg/dL (10.0 mmol/L) est trop élevée. Si elle reste élevée longtemps, elle peut abîmer votre corps.",
+   "sections": [
+    {
+     "heading": "Pourquoi elle monte",
+     "body": "• Manger plus que prévu\n• Bouger moins que d’habitude\n• Ne pas prendre ses médicaments ou son insuline\n• Être malade\n• Stress"
+    },
+    {
+     "heading": "Ce que vous pouvez faire",
+     "body": "• Buvez de l’eau.\n• Prenez vos médicaments comme votre médecin vous l’a indiqué.\n• Mesurez à nouveau et notez le résultat.\n• Allez marcher si vous vous sentez bien.\n\nAu-dessus de 240 mg/dL (13.3 mmol/L), recherchez les corps cétoniques (cétones) dans vos urines si votre médecin vous l’a demandé. Ne faites pas d’exercice si vous avez des cétones."
+    },
+    {
+     "heading": "Demandez de l’aide immédiatement",
+     "body": "Des vomissements, des maux de ventre, des difficultés à respirer, une haleine à l’odeur de fruit ou une forte somnolence peuvent être les signes d’un problème grave appelé acidocétose. Allez tout de suite à l’hôpital."
+    }
+   ]
+  },
+  {
+   "id": "test_at_home",
+   "title": "Mesurer sa glycémie à la maison",
+   "intro": "Mesurer à la maison montre comment l’alimentation, l’activité, le stress et les médicaments modifient votre glycémie. Votre médecin peut vous dire à quelle fréquence la mesurer.",
+   "sections": [
+    {
+     "heading": "Comment mesurer",
+     "body": "• Lavez-vous les mains avec du savon et séchez-les bien.\n• Insérez une bandelette neuve dans le lecteur.\n• Piquez le côté du bout du doigt. Cela fait moins mal à cet endroit.\n• Mettez la bandelette en contact avec la goutte de sang et attendez le résultat.\n• Enregistrez la mesure dans cette appli."
+    },
+    {
+     "heading": "Les bons moments pour mesurer",
+     "body": "• Au réveil, avant de manger\n• Avant un repas\n• 2 heures après le début d’un repas\n• Avant de dormir"
+    },
+    {
+     "heading": "Pour de meilleurs résultats",
+     "body": "Vérifiez la date de vos bandelettes et gardez-les au sec. Ne partagez jamais votre lancette ni votre autopiqueur avec une autre personne."
+    },
+    {
+     "heading": "Utilisez votre historique",
+     "body": "Choisissez la bonne situation pour chaque mesure dans l’appli. Vous pourrez ainsi repérer des tendances et les montrer à votre médecin."
+    }
+   ]
+  },
+  {
+   "id": "dietary_advice",
+   "title": "Diabète : conseils d’alimentation",
+   "intro": "Vous n’avez pas besoin d’aliments spéciaux. Des repas simples, en bonne quantité et à heures régulières aident à garder une glycémie stable.",
+   "sections": [
+    {
+     "heading": "La méthode de l’assiette",
+     "body": "Prenez une assiette d’environ 9 pouces (23 cm) :\n• La moitié : des légumes comme des légumes verts à feuilles, des poivrons, des carottes ou des haricots verts\n• Un quart : des protéines comme du poisson, du poulet, des œufs, du tofu ou des haricots secs\n• Un quart : des glucides riches en fibres comme du riz complet, des céréales complètes ou des fruits"
+    },
+    {
+     "heading": "À manger en moins grande quantité",
+     "body": "• Boissons sucrées et jus\n• Sucreries et gâteaux\n• Pain blanc et riz blanc\n• Aliments frits et très salés"
+    },
+    {
+     "heading": "De petites habitudes qui aident",
+     "body": "• Buvez de l’eau pendant les repas.\n• Ne sautez pas de repas si vous prenez de l’insuline ou un médicament qui peut provoquer une hypoglycémie.\n• Mesurez 2 heures après un repas pour voir l’effet d’un aliment sur vous."
+    }
+   ]
+  },
+  {
+   "id": "carb_intake",
+   "title": "Diabète et glucides",
+   "intro": "Les glucides modifient la glycémie plus que les autres composants des aliments. Vous n’avez pas à les supprimer. Le type et la quantité comptent.",
+   "sections": [
+    {
+     "heading": "Où se trouvent les glucides",
+     "body": "• Amidon : pain, riz, pâtes, pommes de terre, maïs\n• Sucre : sucreries, boissons sucrées, fruits, lait\n• Fibres : légumes, haricots secs, céréales complètes, fruits à coque"
+    },
+    {
+     "heading": "De meilleurs choix",
+     "body": "Choisissez des aliments riches en fibres, comme les haricots secs, les céréales complètes et les fruits entiers. Les fibres ralentissent le passage du sucre dans le sang. Un fruit entier est meilleur qu’un jus."
+    },
+    {
+     "heading": "Compter les glucides",
+     "body": "Cherchez la quantité totale de « glucides » sur l’étiquette de l’aliment et vérifiez la taille de la portion. Si vous prenez de l’insuline aux repas, votre médecin ou votre diététicien peut vous apprendre à l’adapter aux glucides que vous mangez."
+    }
+   ]
+  },
+  {
+   "id": "prediabetes",
+   "title": "Comprendre le prédiabète",
+   "intro": "En cas de prédiabète, la glycémie est plus élevée que la normale, mais pas assez pour parler de diabète. C’est un avertissement, et vous pouvez encore faire beaucoup.",
+   "sections": [
+    {
+     "heading": "Les chiffres",
+     "body": "• Glycémie à jeun : de 100 à 125 mg/dL (5.6 à 6.9 mmol/L)\n• HbA1c : de 5.7% à 6.4%\n\nLa plupart des personnes qui ont un prédiabète n’ont aucun signe : seule une prise de sang peut le révéler."
+    },
+    {
+     "heading": "Comment réduire votre risque",
+     "body": "Dans une grande étude menée chez des personnes à haut risque, une alimentation saine, plus d’activité et une légère perte de poids ont réduit le risque de diabète de type 2 de 58%.\n\n• Si vous êtes en surpoids, essayez de perdre 5% à 7% de votre poids.\n• Bougez 150 minutes par semaine, par exemple 30 minutes de marche rapide 5 jours par semaine."
+    },
+    {
+     "heading": "Et maintenant ?",
+     "body": "Demandez à votre médecin à quelle fréquence faire le test. Ne fumez pas et essayez de bien dormir."
+    }
+   ]
+  },
+  {
+   "id": "sick_days",
+   "title": "Quand vous êtes malade",
+   "intro": "Un rhume, la grippe, le COVID-19 ou une autre infection peuvent faire monter votre glycémie, même si vous mangez moins. Préparez un plan avec votre médecin avant de tomber malade.",
+   "sections": [
+    {
+     "heading": "Que faire",
+     "body": "• N’arrêtez pas l’insuline ni les médicaments, sauf si votre médecin vous le dit.\n• Mesurez votre glycémie plus souvent que d’habitude.\n• Buvez beaucoup d’eau.\n• Essayez de prendre de petits repas.\n• Reposez-vous."
+    },
+    {
+     "heading": "À garder à la maison",
+     "body": "• Assez de médicaments et de bandelettes\n• Des bandelettes pour les cétones, si vous en avez besoin\n• Quelque chose de sucré en cas d’hypoglycémie\n• Le numéro de téléphone de votre médecin"
+    },
+    {
+     "heading": "Appelez votre médecin",
+     "body": "• Vous n’arrêtez pas de vomir ou vous avez la diarrhée.\n• Vous avez de la fièvre depuis 24 heures.\n• Votre glycémie reste élevée ou devient trop basse.\n• Vous trouvez des cétones.\n\nSi vous avez du mal à respirer ou si vous vous sentez confus, allez immédiatement à l’hôpital."
+    }
+   ]
+  },
+  {
+   "id": "complications",
+   "title": "Comment éviter les complications",
+   "intro": "Une glycémie élevée pendant de nombreuses années peut abîmer les vaisseaux sanguins et les nerfs. De bons soins réduisent beaucoup ce risque.",
+   "sections": [
+    {
+     "heading": "Ce qui peut être touché",
+     "body": "• Cœur et cerveau : infarctus et AVC\n• Yeux : perte de la vue\n• Reins : maladie rénale\n• Nerfs et pieds : douleurs, engourdissement, plaies qui guérissent lentement\n• Bouche : maladie des gencives"
+    },
+    {
+     "heading": "Comment vous protéger",
+     "body": "• Gardez votre glycémie, votre tension artérielle et votre cholestérol dans vos objectifs.\n• Ne fumez pas.\n• Soyez actif au moins 150 minutes par semaine.\n• Prenez vos médicaments comme votre médecin vous l’a indiqué."
+    },
+    {
+     "heading": "Les contrôles à ne pas oublier",
+     "body": "• Regardez vos pieds tous les jours.\n• Faites contrôler vos yeux au moins une fois par an.\n• Demandez à votre médecin quels examens faire pour vos reins.\n• Consultez un dentiste régulièrement."
+    }
+   ]
+  },
+  {
+   "id": "break_myths",
+   "title": "Idées reçues sur le diabète",
+   "intro": "Beaucoup de gens croient sur le diabète des choses qui ne sont pas vraies. Voici les faits.",
+   "sections": [
+    {
+     "heading": "Idée reçue : seul le sucre cause le diabète",
+     "body": "Fait : le sucre seul n’est pas la cause. Le type 1 commence quand le système immunitaire attaque les cellules qui fabriquent l’insuline. Dans le type 2, la famille, le poids et le manque d’activité jouent un rôle. Mais boire beaucoup de boissons sucrées augmente quand même le risque."
+    },
+    {
+     "heading": "Idée reçue : les glucides et les sucreries sont interdits à vie",
+     "body": "Fait : vous pouvez manger des glucides en bonne quantité. Une petite sucrerie de temps en temps peut avoir sa place dans une alimentation saine."
+    },
+    {
+     "heading": "Idée reçue : l’insuline veut dire que vous avez échoué",
+     "body": "Fait : le type 2 peut évoluer avec le temps, et beaucoup de personnes ont besoin d’insuline plus tard. C’est un traitement, pas une punition."
+    },
+    {
+     "heading": "Idée reçue : si vous aviez un diabète, vous le sentiriez",
+     "body": "Fait : beaucoup de personnes atteintes du type 2 n’ont aucun signe. Une prise de sang est le seul moyen de le savoir."
+    }
+   ]
+  },
+  {
+   "id": "medicines",
+   "title": "Les médicaments du diabète",
+   "intro": "Certaines personnes ont besoin de médicaments en plus d’une alimentation saine et d’une activité physique. C’est votre médecin qui les choisit pour vous.",
+   "sections": [
+    {
+     "heading": "Médicaments courants",
+     "body": "• Metformine : souvent le premier médicament du type 2. Le foie fabrique moins de sucre et le corps utilise mieux l’insuline.\n• Inhibiteurs de SGLT2 : aident les reins à éliminer le sucre dans les urines.\n• Médicaments GLP-1 : ralentissent la digestion et peuvent réduire la faim.\n• Inhibiteurs de la DPP-4 : aident le corps à fabriquer plus d’insuline après un repas.\n• Insuline : nécessaire à toutes les personnes atteintes du type 1 et à certaines personnes atteintes du type 2."
+    },
+    {
+     "heading": "Prenez-les en toute sécurité",
+     "body": "• Prenez-les exactement comme votre médecin vous l’a indiqué.\n• N’arrêtez pas et ne changez pas la dose de vous-même.\n• L’insuline et certains comprimés peuvent provoquer une hypoglycémie. Ayez toujours quelque chose de sucré sur vous."
+    },
+    {
+     "heading": "Parlez-en à votre médecin",
+     "body": "Signalez à votre médecin les effets secondaires, les autres médicaments que vous prenez, et si vous êtes enceinte ou souhaitez l’être."
+    }
+   ]
+  }
+ ]
+}

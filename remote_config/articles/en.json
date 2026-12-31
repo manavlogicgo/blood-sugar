@@ -1,0 +1,375 @@
+{
+ "badge_text": "HEALTH GUIDE",
+ "note_text": "This is general information, not medical advice. Your own targets can be different. Always ask your doctor before you change your food, exercise or medicine.",
+ "sources_text": "Sources",
+ "articles": [
+  {
+   "id": "normal_levels",
+   "enabled": true,
+   "icon": "drop",
+   "color": "#FFB84D",
+   "sources": [
+    "NIDDK",
+    "American Diabetes Association"
+   ],
+   "title": "Know Normal Blood Sugar Levels",
+   "intro": "Blood sugar goes up and down all day. It is usually lowest before breakfast and higher after a meal. These numbers help you understand your readings.",
+   "sections": [
+    {
+     "heading": "Without diabetes",
+     "body": "• Fasting (no food for at least 8 hours): 99 mg/dL (5.5 mmol/L) or lower\n• 2 hours after a glucose drink test: below 140 mg/dL (7.8 mmol/L)"
+    },
+    {
+     "heading": "Common targets with diabetes",
+     "body": "• Before a meal: 80 to 130 mg/dL (4.4 to 7.2 mmol/L)\n• 1 to 2 hours after a meal starts: below 180 mg/dL (10.0 mmol/L)\n\nThese are for many adults who are not pregnant. Children, older people and pregnant women often have other targets."
+    },
+    {
+     "heading": "When it is too low or too high",
+     "body": "• Too low: below 70 mg/dL (3.9 mmol/L)\n• Too high for most people with diabetes: above 180 mg/dL (10.0 mmol/L)\n\nOne high reading does not mean that you have diabetes. Talk with your doctor if it happens often."
+    }
+   ]
+  },
+  {
+   "id": "learn_diabetes",
+   "enabled": true,
+   "icon": "medical",
+   "color": "#0663EC",
+   "sources": [
+    "NIDDK",
+    "World Health Organization"
+   ],
+   "title": "Learn about Diabetes",
+   "intro": "Diabetes is a long-term disease in which there is too much sugar in the blood. In 2022, about 830 million people in the world were living with it.",
+   "sections": [
+    {
+     "heading": "What happens in the body",
+     "body": "Your body turns much of your food into sugar, also called glucose. Insulin, a hormone made in the pancreas, moves this sugar from the blood into your cells for energy.\n\nIn diabetes, the body makes too little insulin or cannot use it well. The sugar then stays in the blood."
+    },
+    {
+     "heading": "How it is found",
+     "body": "A doctor confirms diabetes with a blood test in a lab:\n• Fasting blood sugar: 126 mg/dL (7.0 mmol/L) or higher\n• HbA1c: 6.5% or higher\n\nHbA1c shows your average blood sugar over about the last 3 months. A home meter cannot confirm diabetes."
+    },
+    {
+     "heading": "Living well with it",
+     "body": "Healthy food, regular movement, the right medicine and regular checkups help many people with diabetes live a long and active life."
+    }
+   ]
+  },
+  {
+   "id": "signs_diabetes",
+   "enabled": true,
+   "icon": "warning",
+   "color": "#C2410C",
+   "sources": [
+    "NIDDK"
+   ],
+   "title": "Main Signs of Diabetes",
+   "intro": "Signs of type 2 diabetes can grow slowly over years, and many people have none. Signs of type 1 can start quickly, within days or weeks.",
+   "sections": [
+    {
+     "heading": "Common signs",
+     "body": "• Feeling very thirsty\n• Passing urine more often\n• Feeling very hungry, even after eating\n• Feeling very tired\n• Blurred vision\n• Sores that do not heal\n• Many infections\n• Losing weight without trying"
+    },
+    {
+     "heading": "When to see a doctor",
+     "body": "Ask for a blood sugar test if you notice any of these signs. A test is also a good idea without signs if diabetes runs in your family or you are overweight."
+    },
+    {
+     "heading": "Get help at once",
+     "body": "Go to a doctor or hospital right away if high blood sugar comes with vomiting, stomach pain, trouble breathing, breath that smells like fruit, or confusion."
+    }
+   ]
+  },
+  {
+   "id": "types_diabetes",
+   "enabled": true,
+   "icon": "list",
+   "color": "#15803D",
+   "sources": [
+    "NIDDK"
+   ],
+   "title": "Common Types of Diabetes",
+   "intro": "There are different types of diabetes. Knowing your type helps you and your doctor choose the right care.",
+   "sections": [
+    {
+     "heading": "Type 1",
+     "body": "The immune system attacks the cells that make insulin. It often starts in children and young adults, but it can start at any age. People with type 1 need insulin every day."
+    },
+    {
+     "heading": "Type 2",
+     "body": "This is the most common type. The body does not use insulin well and may not make enough of it. Healthy food, movement and medicine help to control it."
+    },
+    {
+     "heading": "Diabetes in pregnancy",
+     "body": "Also called gestational diabetes. Doctors usually test for it between weeks 24 and 28. It often goes away after the birth, but the risk of type 2 later is higher."
+    }
+   ]
+  },
+  {
+   "id": "low_blood_sugar",
+   "enabled": true,
+   "icon": "down",
+   "color": "#0663EC",
+   "sources": [
+    "NIDDK",
+    "American Diabetes Association"
+   ],
+   "title": "Low Blood Sugar: What to Do",
+   "intro": "Blood sugar below 70 mg/dL (3.9 mmol/L) is too low for most people with diabetes. It can become dangerous quickly, so act at once.",
+   "sections": [
+    {
+     "heading": "Signs of low blood sugar",
+     "body": "• Shaking or sweating\n• A fast heartbeat\n• Hunger\n• Headache or dizziness\n• Feeling confused or irritable"
+    },
+    {
+     "heading": "The 15-15 rule",
+     "body": "• Eat or drink 15 grams of fast sugar, such as half a cup of fruit juice (120 ml), 1 tablespoon of sugar or honey, or glucose tablets.\n• Wait 15 minutes and test again.\n• Still below 70 mg/dL (3.9 mmol/L)? Do it again.\n• When it is normal, eat a small snack or your next meal.\n\nSmall children need less sugar. Ask your doctor how much."
+    },
+    {
+     "heading": "When it is an emergency",
+     "body": "If a person passes out, has a seizure or cannot swallow, do not give food or drink. Call emergency services at once. Use glucagon if you have it and know how."
+    }
+   ]
+  },
+  {
+   "id": "high_blood_sugar",
+   "enabled": true,
+   "icon": "up",
+   "color": "#C2410C",
+   "sources": [
+    "NIDDK",
+    "American Diabetes Association"
+   ],
+   "title": "High Blood Sugar: What to Do",
+   "intro": "For most people with diabetes, blood sugar above 180 mg/dL (10.0 mmol/L) is too high. If it stays high for a long time, it can harm your body.",
+   "sections": [
+    {
+     "heading": "Why it goes up",
+     "body": "• Eating more than planned\n• Moving less than usual\n• Missing medicine or insulin\n• Being sick\n• Stress"
+    },
+    {
+     "heading": "What you can do",
+     "body": "• Drink water.\n• Take your medicine as your doctor told you.\n• Test again and write it down.\n• Go for a walk if you feel well.\n\nAbove 240 mg/dL (13.3 mmol/L), test your urine for ketones if your doctor told you to. Do not exercise if you have ketones."
+    },
+    {
+     "heading": "Get help at once",
+     "body": "Vomiting, stomach pain, trouble breathing, breath that smells like fruit, or strong sleepiness can be signs of a serious problem called ketoacidosis. Go to a hospital right away."
+    }
+   ]
+  },
+  {
+   "id": "test_at_home",
+   "enabled": true,
+   "icon": "home",
+   "color": "#0E7490",
+   "sources": [
+    "American Diabetes Association",
+    "NIDDK"
+   ],
+   "title": "Test Blood Sugar at Home",
+   "intro": "Testing at home shows how food, movement, stress and medicine change your blood sugar. Your doctor can tell you how often to test.",
+   "sections": [
+    {
+     "heading": "How to test",
+     "body": "• Wash your hands with soap and dry them well.\n• Put a new test strip in the meter.\n• Prick the side of your fingertip. It hurts less there.\n• Touch the strip to the drop of blood and wait for the result.\n• Save the reading in this app."
+    },
+    {
+     "heading": "Good times to test",
+     "body": "• After waking up, before you eat\n• Before a meal\n• 2 hours after a meal starts\n• Before you sleep"
+    },
+    {
+     "heading": "For better results",
+     "body": "Check the date on your test strips and keep them dry. Never share your lancet or lancing device with another person."
+    },
+    {
+     "heading": "Use your history",
+     "body": "Choose the right condition for each reading in the app. Then you can see patterns and show them to your doctor."
+    }
+   ]
+  },
+  {
+   "id": "dietary_advice",
+   "enabled": true,
+   "icon": "food",
+   "color": "#15803D",
+   "sources": [
+    "NIDDK",
+    "American Diabetes Association"
+   ],
+   "title": "Food Tips for Diabetes",
+   "intro": "You do not need special food. Simple meals, the right amount and regular times help to keep your blood sugar steady.",
+   "sections": [
+    {
+     "heading": "The plate method",
+     "body": "Take a plate of about 9 inches (23 cm):\n• Half: vegetables such as leafy greens, peppers, carrots or green beans\n• One quarter: protein such as fish, chicken, eggs, tofu or beans\n• One quarter: carbs with fiber such as brown rice, whole grains or fruit"
+    },
+    {
+     "heading": "Eat less of these",
+     "body": "• Sweet drinks and juice\n• Sweets and cakes\n• White bread and white rice\n• Fried and very salty food"
+    },
+    {
+     "heading": "Small habits that help",
+     "body": "• Drink water with your meals.\n• Do not skip meals if you take insulin or medicine that can cause low blood sugar.\n• Test 2 hours after a meal to see how a food affects you."
+    }
+   ]
+  },
+  {
+   "id": "carb_intake",
+   "enabled": true,
+   "icon": "bread",
+   "color": "#FFB84D",
+   "sources": [
+    "American Diabetes Association",
+    "NIDDK"
+   ],
+   "title": "Diabetes and Carbs",
+   "intro": "Carbs change blood sugar more than other parts of food. You do not have to stop eating them. The type and the amount matter.",
+   "sections": [
+    {
+     "heading": "Where carbs are",
+     "body": "• Starch: bread, rice, pasta, potatoes, corn\n• Sugar: sweets, sweet drinks, fruit, milk\n• Fiber: vegetables, beans, whole grains, nuts"
+    },
+    {
+     "heading": "Better choices",
+     "body": "Choose food with a lot of fiber, such as beans, whole grains and whole fruit. Fiber slows down how fast sugar gets into your blood. Whole fruit is better than juice."
+    },
+    {
+     "heading": "Counting carbs",
+     "body": "Look for \"total carbohydrate\" on the food label and check the serving size. If you take insulin at meals, your doctor or dietitian can teach you to match it to the carbs you eat."
+    }
+   ]
+  },
+  {
+   "id": "prediabetes",
+   "enabled": true,
+   "icon": "shield",
+   "color": "#0663EC",
+   "sources": [
+    "NIDDK"
+   ],
+   "title": "Learn about Prediabetes",
+   "intro": "In prediabetes, blood sugar is higher than normal but not high enough to be diabetes. It is a warning, and you can still do a lot about it.",
+   "sections": [
+    {
+     "heading": "The numbers",
+     "body": "• Fasting blood sugar: 100 to 125 mg/dL (5.6 to 6.9 mmol/L)\n• HbA1c: 5.7% to 6.4%\n\nMost people with prediabetes have no signs, so only a blood test can show it."
+    },
+    {
+     "heading": "How to lower your risk",
+     "body": "In a large study of people with a high risk, healthy food, more movement and losing a little weight lowered the chance of type 2 diabetes by 58%.\n\n• If you are overweight, try to lose 5% to 7% of your weight.\n• Move for 150 minutes a week, such as 30 minutes of fast walking on 5 days."
+    },
+    {
+     "heading": "What to do next",
+     "body": "Ask your doctor how often you should be tested. Do not smoke, and try to sleep well."
+    }
+   ]
+  },
+  {
+   "id": "sick_days",
+   "enabled": true,
+   "icon": "sick",
+   "color": "#0E7490",
+   "sources": [
+    "American Diabetes Association",
+    "NIDDK"
+   ],
+   "title": "When You Are Sick",
+   "intro": "A cold, flu, COVID-19 or another infection can push your blood sugar up, even if you eat less. Make a plan with your doctor before you get sick.",
+   "sections": [
+    {
+     "heading": "What to do",
+     "body": "• Do not stop insulin or medicine unless your doctor tells you to.\n• Test your blood sugar more often than usual.\n• Drink a lot of water.\n• Try to eat small meals.\n• Rest."
+    },
+    {
+     "heading": "Keep these at home",
+     "body": "• Enough medicine and test strips\n• Ketone strips, if you need them\n• Something sweet for low blood sugar\n• The phone number of your doctor"
+    },
+    {
+     "heading": "Call your doctor",
+     "body": "• You keep vomiting or have diarrhea.\n• You have had a fever for 24 hours.\n• Your blood sugar stays high or gets too low.\n• You find ketones.\n\nIf breathing is hard or you feel confused, go to a hospital at once."
+    }
+   ]
+  },
+  {
+   "id": "complications",
+   "enabled": true,
+   "icon": "heart",
+   "color": "#C2410C",
+   "sources": [
+    "NIDDK",
+    "World Health Organization"
+   ],
+   "title": "How to Prevent Problems",
+   "intro": "High blood sugar over many years can harm blood vessels and nerves. Good care lowers this risk a lot.",
+   "sections": [
+    {
+     "heading": "What can be affected",
+     "body": "• Heart and brain: heart attack and stroke\n• Eyes: loss of vision\n• Kidneys: kidney disease\n• Nerves and feet: pain, numbness, wounds that heal slowly\n• Mouth: gum disease"
+    },
+    {
+     "heading": "How to protect yourself",
+     "body": "• Keep blood sugar, blood pressure and cholesterol in your target.\n• Do not smoke.\n• Be active for at least 150 minutes a week.\n• Take your medicine as your doctor told you."
+    },
+    {
+     "heading": "Checks to remember",
+     "body": "• Look at your feet every day.\n• Have your eyes checked at least once a year.\n• Ask your doctor about tests for your kidneys.\n• See a dentist regularly."
+    }
+   ]
+  },
+  {
+   "id": "break_myths",
+   "enabled": true,
+   "icon": "check",
+   "color": "#15803D",
+   "sources": [
+    "NIDDK",
+    "American Diabetes Association"
+   ],
+   "title": "Myths about Diabetes",
+   "intro": "Many people believe things about diabetes that are not true. Here are the facts.",
+   "sections": [
+    {
+     "heading": "Myth: Only sugar causes diabetes",
+     "body": "Fact: Sugar alone is not the cause. Type 1 starts when the immune system attacks cells that make insulin. In type 2, family, weight and little movement play a part. Many sweet drinks still raise the risk."
+    },
+    {
+     "heading": "Myth: You can never eat carbs or sweets",
+     "body": "Fact: You can eat carbs in the right amount. Small sweets now and then can fit into a healthy plan."
+    },
+    {
+     "heading": "Myth: Insulin means you have failed",
+     "body": "Fact: Type 2 can change over time, and many people need insulin later. It is a treatment, not a punishment."
+    },
+    {
+     "heading": "Myth: You would feel it if you had diabetes",
+     "body": "Fact: Many people with type 2 have no signs. A blood test is the only way to know."
+    }
+   ]
+  },
+  {
+   "id": "medicines",
+   "enabled": true,
+   "icon": "pill",
+   "color": "#0E7490",
+   "sources": [
+    "NIDDK"
+   ],
+   "title": "Medicines for Diabetes",
+   "intro": "Some people need medicine together with healthy food and movement. Your doctor chooses it for you.",
+   "sections": [
+    {
+     "heading": "Common medicines",
+     "body": "• Metformin: often the first medicine for type 2. The liver makes less sugar, and the body uses insulin better.\n• SGLT2 inhibitors: help the kidneys remove sugar with the urine.\n• GLP-1 medicines: slow down digestion and can reduce hunger.\n• DPP-4 inhibitors: help the body make more insulin after a meal.\n• Insulin: needed by everyone with type 1, and by some people with type 2."
+    },
+    {
+     "heading": "Take them safely",
+     "body": "• Take them exactly as your doctor told you.\n• Do not stop or change the dose on your own.\n• Insulin and some pills can cause low blood sugar. Always carry something sweet."
+    },
+    {
+     "heading": "Ask your doctor",
+     "body": "Tell your doctor about side effects, about other medicines you take, and if you are pregnant or want to be."
+    }
+   ]
+  }
+ ]
+}

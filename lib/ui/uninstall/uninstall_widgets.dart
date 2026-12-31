@@ -36,12 +36,25 @@ class UninstallScaffold extends StatelessWidget {
   final VoidCallback onBackClick;
   final Widget footer;
   final List<Widget> children;
+
   /// Back always opens home, not the screen below.
   final bool backToHome;
 
   @override
   Widget build(BuildContext context) {
     final canPop = !backToHome && Navigator.of(context).canPop();
+    // While typing, the note needs the space of the ad.
+    final typing = MediaQuery.viewInsetsOf(context).bottom > 0;
+    Widget ad(AdPosition position, EdgeInsets padding) => Visibility(
+          visible: !typing,
+          // Keeps the loaded ad.
+          maintainState: true,
+          child: DynamicAdWidget(
+            adLabel: adLabel,
+            position: position,
+            padding: padding,
+          ),
+        );
     return PopScope(
       canPop: canPop,
       onPopInvokedWithResult: (didPop, _) {
@@ -60,11 +73,7 @@ class UninstallScaffold extends StatelessWidget {
           top: false,
           child: Column(
             children: [
-              DynamicAdWidget(
-                adLabel: adLabel,
-                position: AdPosition.top,
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-              ),
+              ad(AdPosition.top, const EdgeInsets.fromLTRB(16, 4, 16, 4)),
               Expanded(
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
@@ -75,11 +84,7 @@ class UninstallScaffold extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                 child: footer,
               ),
-              DynamicAdWidget(
-                adLabel: adLabel,
-                position: AdPosition.bottom,
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-              ),
+              ad(AdPosition.bottom, const EdgeInsets.fromLTRB(16, 4, 16, 8)),
             ],
           ),
         ),

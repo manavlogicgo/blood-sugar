@@ -17,6 +17,14 @@ const Map<String, String> pt = {
   AppStrings.languageOptions: 'Opções de idioma',
   AppStrings.chooseLanguage: 'Escolha seu idioma',
   AppStrings.chooseLanguageDesc: 'Você pode mudar depois em Ajustes',
+  AppStrings.skip: 'Pular',
+  AppStrings.getStarted: 'COMEÇAR',
+  AppStrings.onboardingTitle1: 'Registre a glicemia facilmente',
+  AppStrings.onboardingSubtitle1: 'Salve suas medições diárias com refeições e notas em segundos',
+  AppStrings.onboardingTitle2: 'Acompanhe tendências e faixas',
+  AppStrings.onboardingSubtitle2: 'Veja gráficos claros e faixas coloridas para entender seu progresso',
+  AppStrings.onboardingTitle3: 'Dicas e registros privados',
+  AppStrings.onboardingSubtitle3: 'Explore guias de saúde úteis mantendo todos os dados seguros no seu aparelho',
   AppStrings.selectUnitTitle: 'Selecione a unidade\nda glicemia',
   AppStrings.selectUnitSubtitle:
       'Você também pode alterá-la em "Ajustes"\na qualquer momento',
@@ -43,6 +51,13 @@ const Map<String, String> pt = {
   AppStrings.recordSaved: 'Registro salvo',
   AppStrings.recordUpdated: 'Registro atualizado',
   AppStrings.recordDeleted: 'Registro excluído',
+  AppStrings.badgeAdded: 'Etiqueta adicionada',
+  AppStrings.badgeRemoved: 'Etiqueta removida',
+  AppStrings.badgeExists: 'Esta etiqueta já existe',
+  AppStrings.pressBackAgainToExit: 'Pressione voltar novamente para sair',
+  AppStrings.noInternetTitle: 'Sem conexão com a internet',
+  AppStrings.noInternetMsg: 'Ative o Wi-Fi ou os dados móveis para continuar.',
+  AppStrings.stillNoInternet: 'Ainda sem conexão com a internet',
   AppStrings.statusLow: 'Baixa',
   AppStrings.statusNormal: 'Normal',
   AppStrings.statusPreDiabetes: 'Pré-diabetes',
@@ -75,7 +90,7 @@ const Map<String, String> pt = {
   AppStrings.version: 'Versão {version}',
   AppStrings.noRecordsToExport: 'Adicione pelo menos 1 registro para exportar',
   AppStrings.goPremium: 'Seja Premium',
-  AppStrings.premiumCardDesc: 'Remova os anúncios e exporte seus registros',
+  AppStrings.premiumCardDesc: 'Use o aplicativo inteiro sem anúncios',
   AppStrings.premiumActive: 'O Premium está ativo',
   AppStrings.premiumActiveDesc: 'Obrigado pelo seu apoio!',
   AppStrings.continueBtn: 'CONTINUAR',
@@ -98,8 +113,6 @@ const Map<String, String> pt = {
   AppStrings.shortcutUninstall: 'Desinstalar',
   AppStrings.uninstallWaitTitle: 'Espere! Antes de ir',
   AppStrings.uninstallWaitDesc: 'Veja o que você vai perder se desinstalar:',
-  AppStrings.uninstallRecordsWarning:
-      'Registros salvos que serão apagados deste telefone: {count}',
   AppStrings.perkTrack: 'Controle da glicemia',
   AppStrings.perkTrackDesc: 'Salve uma medição em segundos',
   AppStrings.perkHistory: 'Gráficos e histórico',
@@ -171,7 +184,29 @@ const Map<String, String> pt = {
   AppStrings.tagMorning: 'Manhã',
   AppStrings.tagDaytime: 'Durante o dia',
   AppStrings.tagEvening: 'Noite',
-  AppStrings.shareText: 'Acompanhe sua glicemia com facilidade usando {app}!',
+  AppStrings.shareText: '🩸 Acompanhe sua glicemia com facilidade usando {app}!\n\n'
+      'Salve medições em segundos, veja gráficos e histórico e leia guias de saúde simples.\n\n'
+      'Baixe o aplicativo aqui:',
+  AppStrings.articlesUnavailable:
+      'Não foi possível carregar os artigos. Tente novamente.',
+
+  // Export
+  AppStrings.reportTitle: 'Relatório de glicemia',
+  AppStrings.reportCreated: 'Criado em',
+  AppStrings.reportPeriod: 'Período',
+  AppStrings.highest: 'Mais alto',
+  AppStrings.lowest: 'Mais baixo',
+  AppStrings.reportNumber: 'N.º',
+  AppStrings.date: 'Data',
+  AppStrings.time: 'Hora',
+  AppStrings.weekday: 'Dia',
+  AppStrings.status: 'Status',
+  AppStrings.normalRange: 'Faixa normal',
+  AppStrings.madeWith: 'Feito com {app}',
+  AppStrings.exportShareText: '📊 Este é o meu relatório de glicemia.\n\n'
+      'Feito com {app}. Salve suas medições, veja seus gráficos e compartilhe um relatório como este.\n\n'
+      'Baixe o aplicativo aqui:',
+
   AppStrings.updateReady: 'Atualização pronta',
   AppStrings.restart: 'Reiniciar',
 };

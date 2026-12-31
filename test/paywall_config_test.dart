@@ -13,6 +13,7 @@ import 'package:blood_sugar_tracker/ui/premium/paywall_screen.dart';
 import 'package:blood_sugar_tracker/ui/premium/paywall_texts.dart';
 import 'package:blood_sugar_tracker/ui/premium/premium_offer_dialog.dart';
 import 'package:blood_sugar_tracker/utils/app_sheet.dart';
+import 'package:blood_sugar_tracker/services/log_event_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
@@ -76,6 +77,9 @@ PremiumPlanModel weekly(
 
 String? tokenOf(PremiumPlanModel plan) =>
     (plan.product as GooglePlayProductDetails).offerToken;
+
+FakePurchaseService store(PremiumController premium) =>
+    premium.service as FakePurchaseService;
 
 void main() {
   tearDown(resetApp);
@@ -386,9 +390,111 @@ void main() {
       plans: const [],
     );
     await openPaywall(tester);
-    expect(find.textContaining(r'$'), findsNothing);
-    expect(titlesInOrder(tester, all), isEmpty);
-    expect(find.text(AppStrings.storeUnavailable.tr), findsOneWidget);
+    // The plans are there, with nothing where the price goes.
+    void expectNoPrice() {
+      expect(find.textContaining(RegExp(r'[${}%]')), findsNothing);
+      expect(find.textContaining('/'), findsNothing);
+    }
+
+    expectNoPrice();
+    expect(titlesInOrder(tester, all), ['Yearly', 'Weekly', 'Monthly']);
+    // Everything else of Remote Config is there.
+    for (final text in [
+      'About per month',
+      'SAVE',
+      'Auto-renews. Cancel anytime in Google Play.',
+    ]) {
+      expect(find.text(text), findsOneWidget, reason: text);
+    }
+    final premium = Get.find<PremiumController>();
+    expect(premium.selectedId.value, 'yearly_pro');
+    await tester.tap(find.text('Weekly'));
+    await tester.pumpAndSettle();
+    expect(premium.selectedId.value, 'weekly_pro');
+
+    // The button asks Google Play again, buys nothing and keeps the choice.
+    final sent = <String>[];
+    LogEventManager.onEvent = (name, _) => sent.add(name);
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expectNoPrice();
+    // The sheet shows a price that comes while it is open.
+    await tester.tap(find.text('View all plans'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pay once, keep it forever'), findsNothing);
+    await tester.tap(find.text('Lifetime'));
+    await tester.pumpAndSettle();
+    expect(find.text('Pay once, keep it forever'), findsOneWidget);
+    expect(find.text('one-time payment. It does not renew.'), findsOneWidget);
+    expectNoPrice();
+    store(premium).plans = fakePlans;
+    await premium.loadPlans(select: 'weekly_pro');
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.byType(AppSheet),
+        matching: find.textContaining(r'$1.49'),
+      ),
+      findsWidgets,
+    );
+    await tester.binding.handlePopRoute();
+    premium.plans.clear();
+    await tester.pumpAndSettle();
+    expectNoPrice();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(sent, contains('paywall_continue_click'));
+    expect(sent, isNot(contains('paywall_purchase_started')));
+    expect(find.textContaining(r'$1.49'), findsWidgets);
+    expect(premium.selectedId.value, 'weekly_pro');
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(sent, contains('paywall_purchase_started'));
+  });
+
+  testWidgets('the offer comes without a price too', (tester) async {
+    final closed = <String>[];
+    await startApp(
+      tester,
+      homePrefs,
+      plans: const [],
+      remoteConfig: {
+        ...config(published(paywallKey)),
+        offerKey: jsonEncode(published(offerKey)),
+        'organic_paywall_flow_v1_0_1': '{"reopen_flow": {"enabled": false}, '
+            '"inapp_flow": {"is_hard_paywall": true, '
+            '"close_button_delay_seconds": 0, '
+            '"open_special_offer_on_close": true}}',
+      },
+    );
+    LogEventManager.onEvent = (name, _) => closed.add(name);
+    await openPaywall(tester);
+    // Nobody gets stuck on a hard paywall that sells nothing.
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.pumpAndSettle();
+    final offer = find.byType(PremiumOfferDialog);
+    expect(offer, findsOneWidget);
+    Finder inOffer(Pattern text) =>
+        find.descendant(of: offer, matching: find.textContaining(text));
+    for (final text in ['OFF', 'About per month', 'Auto-renews. Cancel']) {
+      expect(inOffer(text), findsWidgets, reason: text);
+    }
+    expect(inOffer('Claim Discount Now'), findsOneWidget);
+    expect(inOffer(RegExp(r'[${}%/]')), findsNothing);
+    await tester.tap(inOffer('Claim Discount Now'));
+    await tester.pumpAndSettle();
+    expect(offer, findsOneWidget);
+    expect(closed, isNot(contains('paywall_purchase_started')));
+
+    // The price comes while it is open.
+    final premium = Get.find<PremiumController>();
+    store(premium).plans = fakePlans;
+    await premium.loadPlans();
+    await tester.pumpAndSettle();
+    expect(inOffer(r'$11.99'), findsWidgets);
+    await tester.tap(find.text('Maybe Later'));
+    await tester.pumpAndSettle();
+    expect(Get.currentRoute, AppRoutes.home);
   });
 
   Future<void> openOffer(
@@ -429,8 +535,8 @@ void main() {
     // Every feature takes two lines.
     for (final text in [
       'No\nads',
-      'Export\nrecords',
-      'Share with\ndoctor',
+      'No\ninterruptions',
+      'Clean\nscreens',
       'Cancel\nanytime',
     ]) {
       expect(inDialog(text), findsOneWidget, reason: text);
@@ -443,7 +549,7 @@ void main() {
     );
     // The subtitle of the offer is in the letter, above the timer.
     expect(
-      tester.getBottomLeft(inDialog('Get every premium benefit')).dy,
+      tester.getBottomLeft(inDialog('Go ad-free')).dy,
       lessThan(tester.getTopLeft(inDialog('Offer ends in')).dy),
     );
     await tester.tap(find.text('Maybe Later'));
@@ -491,6 +597,36 @@ void main() {
     await tester.tap(find.text('Not today'));
     await tester.pumpAndSettle();
   });
+
+  for (final (id, price) in [
+    ('yearly_pro', r'$19.99 /year'),
+    ('monthly_pro', r'$2.99 /month'),
+    ('weekly_pro', r'$1.49 /week'),
+    ('lifetime_pro', r'$39.99'),
+  ]) {
+    testWidgets('only the product ID of the offer changed to $id',
+        (tester) async {
+      final offer = published(offerKey);
+      (offer['plan'] as Map)['product_id'] = id;
+      await openOffer(tester, offer);
+      Finder inDialog(Pattern text) => find.descendant(
+            of: find.byType(PremiumOfferDialog),
+            matching: find.textContaining(text),
+          );
+      expect(inDialog(price), findsOneWidget);
+      // Nothing to compare with, so no saving; and no half sentences.
+      expect(inDialog('%'), findsNothing);
+      expect(inDialog('{'), findsNothing);
+      if (id == 'lifetime_pro') {
+        expect(inDialog('/'), findsNothing);
+        expect(inDialog('per month'), findsNothing);
+        expect(inDialog('Auto-renews'), findsNothing);
+      }
+      expect(inDialog('Claim Discount Now'), findsOneWidget);
+      await tester.tap(find.text('Maybe Later'));
+      await tester.pumpAndSettle();
+    });
+  }
 
   testWidgets('offer switched off in Remote Config', (tester) async {
     await openOffer(tester, {...published(offerKey), 'enabled': false});

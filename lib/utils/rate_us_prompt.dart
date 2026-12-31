@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../routes/app_routes.dart';
-import '../services/ad_service/ad_services.dart';
 import '../services/rate_us_service.dart';
+import 'app_idle.dart';
 import 'rate_us_sheet.dart';
 
 /// Opens the rating sheet by itself, as soon as nothing else is in the way.
@@ -41,27 +41,11 @@ class RateUsPrompt {
     final context = Get.key.currentContext;
     // The user may have rated from Settings in the meantime.
     if (context == null || !RateUsService.canAsk) return;
-    if (_isFree) {
+    if (isAppIdleOn(_screens)) {
       showRateUsSheet(context);
     } else if (checksLeft > 0) {
       _timer = Timer(_checkEvery, () => _ask(checksLeft - 1));
     }
-  }
-
-  /// No ad, dialog, sheet or other screen is on top.
-  static bool get _isFree {
-    final lifecycle = WidgetsBinding.instance.lifecycleState;
-    if (lifecycle != null && lifecycle != AppLifecycleState.resumed) {
-      return false;
-    }
-    if (ADService.isFullScreenAdShowing) return false;
-    Route<dynamic>? top;
-    // Only looks at the top route, closes nothing.
-    Get.key.currentState?.popUntil((route) {
-      top = route;
-      return true;
-    });
-    return top is PageRoute && _screens.contains(top?.settings.name);
   }
 
   @visibleForTesting

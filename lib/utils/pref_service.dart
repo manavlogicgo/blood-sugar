@@ -21,11 +21,23 @@ class PrefService {
 
   // ── Premium ───────────────────────────────────────────────────────────────
   static const String isPremium = 'is_premium';
-  static const String offerShownDate = 'offer_shown_date';
+
+  /// When Google Play last said so, in milliseconds.
+  static const String premiumConfirmedAt = 'premium_confirmed_at';
+  /// JSON of what the user was about to buy, for the purchase events.
+  static const String startedPurchase = 'started_purchase';
+
+  /// Purchase whose events were sent last.
+  static const String reportedPurchase = 'reported_purchase';
   static const String paywallCloseAdShown = 'paywall_close_ad_shown';
 
   /// Name of an `InstallSource`; empty until Google Play has answered.
   static const String installSource = 'install_source';
+
+  static const String isNotificationAsked = 'is_notification_asked';
+
+  /// JSON of `NotificationState`.
+  static const String notificationState = 'notification_state';
 
   // ── Rate Us ───────────────────────────────────────────────────────────────
   static const String rateUsSaveCount = 'rate_us_save_count';

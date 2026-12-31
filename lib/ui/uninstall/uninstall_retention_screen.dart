@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 
 import '../../constant/app_strings.dart';
 import '../../constant/font_sizes.dart';
-import '../../controllers/tracker/tracker_controller.dart';
 import '../../routes/app_routes.dart';
 import '../../services/ad_service/ad_label_key.dart';
 import '../../services/analytics/analytics_screen.dart';
@@ -36,7 +35,6 @@ class _UninstallRetentionScreenState extends State<UninstallRetentionScreen>
 
   @override
   Widget build(BuildContext context) {
-    final recordCount = Get.find<TrackerController>().records.length;
     return UninstallScaffold(
       adLabel: ADLabelKey.uninstallRetentionNative,
       onBackClick: logBackClick,
@@ -99,38 +97,6 @@ class _UninstallRetentionScreenState extends State<UninstallRetentionScreen>
             ],
           ),
         ),
-        // The records are only on this phone.
-        if (recordCount > 0) ...[
-          const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: AppColors.danger.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.warning_amber_rounded,
-                  color: AppColors.danger,
-                  size: 22,
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    AppStrings.uninstallRecordsWarning
-                        .trParams({'count': '$recordCount'}),
-                    style: TextStyle(
-                      color: AppColors.primaryText,
-                      fontSize: FontSizes.text14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
       ],
     );
   }

@@ -17,6 +17,14 @@ const Map<String, String> pl = {
   AppStrings.languageOptions: 'Opcje języka',
   AppStrings.chooseLanguage: 'Wybierz język',
   AppStrings.chooseLanguageDesc: 'Możesz go później zmienić w Ustawieniach',
+  AppStrings.skip: 'Pomiń',
+  AppStrings.getStarted: 'ROZPOCZNIJ',
+  AppStrings.onboardingTitle1: 'Łatwo zapisuj poziom cukru',
+  AppStrings.onboardingSubtitle1: 'Zapisuj codzienne pomiary z warunkami posiłku i notatkami w kilka sekund',
+  AppStrings.onboardingTitle2: 'Śledź trendy i zakresy',
+  AppStrings.onboardingSubtitle2: 'Zobacz czytelne wykresy i kolorowe zakresy statusu, aby śledzić postępy',
+  AppStrings.onboardingTitle3: 'Wiedza i prywatne dane',
+  AppStrings.onboardingSubtitle3: 'Odkrywaj przydatne poradniki zdrowotne, trzymając dane bezpiecznie na urządzeniu',
   AppStrings.selectUnitTitle: 'Wybierz jednostkę\nstężenia cukru we krwi',
   AppStrings.selectUnitSubtitle:
       'Możesz ją też zmienić w „Ustawieniach”\nw dowolnej chwili',
@@ -43,6 +51,13 @@ const Map<String, String> pl = {
   AppStrings.recordSaved: 'Pomiar zapisany',
   AppStrings.recordUpdated: 'Pomiar zaktualizowany',
   AppStrings.recordDeleted: 'Pomiar usunięty',
+  AppStrings.badgeAdded: 'Etykieta dodana',
+  AppStrings.badgeRemoved: 'Etykieta usunięta',
+  AppStrings.badgeExists: 'Ta etykieta już istnieje',
+  AppStrings.pressBackAgainToExit: 'Naciśnij wstecz ponownie, aby wyjść',
+  AppStrings.noInternetTitle: 'Brak połączenia z internetem',
+  AppStrings.noInternetMsg: 'Włącz Wi-Fi lub dane komórkowe, aby kontynuować.',
+  AppStrings.stillNoInternet: 'Nadal brak połączenia z internetem',
   AppStrings.statusLow: 'Niski',
   AppStrings.statusNormal: 'W normie',
   AppStrings.statusPreDiabetes: 'Stan przedcukrzycowy',
@@ -60,6 +75,7 @@ const Map<String, String> pl = {
   AppStrings.forUnspecified: 'Dla wszystkich nieokreślonych sytuacji',
   AppStrings.specified: 'Określone',
   AppStrings.unitLabel: 'jednostka: {unit}',
+  AppStrings.infoAndKnowledge: 'INFORMACJE I PORADY',
   AppStrings.settings: 'Ustawienia',
   AppStrings.more: 'Więcej',
   AppStrings.sugarTargetRange: 'Docelowy zakres cukru',
@@ -74,7 +90,7 @@ const Map<String, String> pl = {
   AppStrings.version: 'Wersja {version}',
   AppStrings.noRecordsToExport: 'Dodaj co najmniej 1 pomiar, aby eksportować',
   AppStrings.goPremium: 'Przejdź na Premium',
-  AppStrings.premiumCardDesc: 'Usuń reklamy i eksportuj swoje pomiary',
+  AppStrings.premiumCardDesc: 'Korzystaj z całej aplikacji bez reklam',
   AppStrings.premiumActive: 'Premium jest aktywne',
   AppStrings.premiumActiveDesc: 'Dziękujemy za wsparcie!',
   AppStrings.continueBtn: 'KONTYNUUJ',
@@ -96,8 +112,6 @@ const Map<String, String> pl = {
   AppStrings.shortcutUninstall: 'Odinstaluj',
   AppStrings.uninstallWaitTitle: 'Poczekaj! Zanim odejdziesz',
   AppStrings.uninstallWaitDesc: 'Oto co stracisz po odinstalowaniu:',
-  AppStrings.uninstallRecordsWarning:
-      'Liczba zapisów, które zostaną usunięte z telefonu: {count}',
   AppStrings.perkTrack: 'Kontrola cukru we krwi',
   AppStrings.perkTrackDesc: 'Zapisz pomiar w kilka sekund',
   AppStrings.perkHistory: 'Wykresy i historia',
@@ -170,7 +184,29 @@ const Map<String, String> pl = {
   AppStrings.tagMorning: 'Rano',
   AppStrings.tagDaytime: 'W ciągu dnia',
   AppStrings.tagEvening: 'Wieczorem',
-  AppStrings.shareText: 'Łatwo kontroluj cukier we krwi z aplikacją {app}!',
+  AppStrings.shareText: '🩸 Łatwo kontroluj cukier we krwi z aplikacją {app}!\n\n'
+      'Zapisuj pomiary w kilka sekund, przeglądaj wykresy i historię oraz czytaj proste poradniki zdrowotne.\n\n'
+      'Pobierz aplikację tutaj:',
+  AppStrings.articlesUnavailable:
+      'Nie udało się wczytać artykułów. Spróbuj ponownie.',
+
+  // Export
+  AppStrings.reportTitle: 'Raport cukru we krwi',
+  AppStrings.reportCreated: 'Utworzono',
+  AppStrings.reportPeriod: 'Okres',
+  AppStrings.highest: 'Najwyższy',
+  AppStrings.lowest: 'Najniższy',
+  AppStrings.reportNumber: 'Nr',
+  AppStrings.date: 'Data',
+  AppStrings.time: 'Godzina',
+  AppStrings.weekday: 'Dzień',
+  AppStrings.status: 'Status',
+  AppStrings.normalRange: 'Zakres normy',
+  AppStrings.madeWith: 'Utworzono w {app}',
+  AppStrings.exportShareText: '📊 Oto mój raport cukru we krwi.\n\n'
+      'Utworzono w {app}. Zapisuj pomiary, przeglądaj wykresy i udostępniaj takie raporty.\n\n'
+      'Pobierz aplikację tutaj:',
+
   AppStrings.updateReady: 'Aktualizacja gotowa',
   AppStrings.restart: 'Uruchom ponownie',
 };

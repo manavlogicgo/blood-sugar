@@ -1,0 +1,281 @@
+{
+ "badge_text": "SAĞLIK REHBERİ",
+ "note_text": "Bunlar genel bilgilerdir, tıbbi tavsiye değildir. Senin hedeflerin farklı olabilir. Beslenmeni, egzersizini veya ilaçlarını değiştirmeden önce her zaman doktoruna danış.",
+ "sources_text": "Kaynaklar",
+ "articles": [
+  {
+   "id": "normal_levels",
+   "title": "Normal kan şekeri değerleri",
+   "intro": "Kan şekeri gün boyunca yükselir ve düşer. Genellikle kahvaltıdan önce en düşük, yemekten sonra daha yüksektir. Bu sayılar ölçümlerini anlamana yardımcı olur.",
+   "sections": [
+    {
+     "heading": "Diyabeti olmayanlarda",
+     "body": "• Açlık (en az 8 saat yemek yemeden): 99 mg/dL (5.5 mmol/L) veya altı\n• Şeker yükleme testinde şekerli sıvı içtikten 2 saat sonra: 140 mg/dL (7.8 mmol/L) değerinin altı"
+    },
+    {
+     "heading": "Diyabette yaygın hedefler",
+     "body": "• Yemekten önce: 80 ile 130 mg/dL arası (4.4 ile 7.2 mmol/L arası)\n• Yemeğe başladıktan 1 ila 2 saat sonra: 180 mg/dL (10.0 mmol/L) değerinin altı\n\nBunlar hamile olmayan birçok yetişkin için geçerlidir. Çocukların, yaşlıların ve hamile kadınların hedefleri çoğu zaman farklıdır."
+    },
+    {
+     "heading": "Çok düşük veya çok yüksek olduğunda",
+     "body": "• Çok düşük: 70 mg/dL (3.9 mmol/L) değerinin altı\n• Diyabetli çoğu kişi için çok yüksek: 180 mg/dL (10.0 mmol/L) değerinin üstü\n\nTek bir yüksek ölçüm diyabetin olduğu anlamına gelmez. Bu sık sık oluyorsa doktorunla konuş."
+    }
+   ]
+  },
+  {
+   "id": "learn_diabetes",
+   "title": "Diyabeti tanıyalım",
+   "intro": "Diyabet (şeker hastalığı), kanda çok fazla şeker bulunan, uzun süreli bir hastalıktır. 2022 yılında dünyada yaklaşık 830 milyon kişi diyabetle yaşıyordu.",
+   "sections": [
+    {
+     "heading": "Vücutta ne olur?",
+     "body": "Vücudun, yediklerinin büyük bölümünü glukoz da denen şekere dönüştürür. Pankreasta üretilen bir hormon olan insülin, enerji sağlamak için bu şekeri kandan hücrelerine taşır.\n\nDiyabette vücut çok az insülin üretir veya insülini iyi kullanamaz. Bu durumda şeker kanda kalır."
+    },
+    {
+     "heading": "Nasıl anlaşılır?",
+     "body": "Doktor, diyabet tanısını laboratuvarda yapılan kan testiyle kesinleştirir:\n• Açlık kan şekeri: 126 mg/dL (7.0 mmol/L) veya üstü\n• HbA1c: 6.5% veya üstü\n\nHbA1c, yaklaşık son 3 aydaki ortalama kan şekerini gösterir. Evde kullanılan ölçüm cihazı diyabet tanısını kesinleştiremez."
+    },
+    {
+     "heading": "Diyabetle iyi yaşamak",
+     "body": "Sağlıklı beslenme, düzenli hareket, doğru ilaç ve düzenli kontroller, diyabetli birçok kişinin uzun ve aktif bir yaşam sürmesine yardımcı olur."
+    }
+   ]
+  },
+  {
+   "id": "signs_diabetes",
+   "title": "Diyabetin başlıca belirtileri",
+   "intro": "Tip 2 diyabetin belirtileri yıllar içinde yavaş yavaş ortaya çıkabilir ve birçok kişide hiç belirti olmaz. Tip 1 belirtileri ise günler veya haftalar içinde hızla başlayabilir.",
+   "sections": [
+    {
+     "heading": "Sık görülen belirtiler",
+     "body": "• Çok susamak\n• Daha sık idrara çıkmak\n• Yemek yedikten sonra bile çok acıkmak\n• Çok yorgun hissetmek\n• Bulanık görmek\n• İyileşmeyen yaralar\n• Sık sık enfeksiyon geçirmek\n• İstemeden kilo vermek"
+    },
+    {
+     "heading": "Ne zaman doktora gitmeli?",
+     "body": "Bu belirtilerden herhangi birini fark edersen kan şekeri testi iste. Ailende diyabet varsa veya fazla kiloluysan, belirti olmasa da test yaptırmak iyi olur."
+    },
+    {
+     "heading": "Hemen yardım al",
+     "body": "Yüksek kan şekeriyle birlikte kusma, karın ağrısı, nefes darlığı, meyve gibi kokan nefes veya kafa karışıklığı varsa hemen doktora veya hastaneye git."
+    }
+   ]
+  },
+  {
+   "id": "types_diabetes",
+   "title": "Yaygın diyabet tipleri",
+   "intro": "Diyabetin farklı tipleri vardır. Kendi tipini bilmek, senin ve doktorunun doğru tedaviyi seçmesine yardımcı olur.",
+   "sections": [
+    {
+     "heading": "Tip 1",
+     "body": "Bağışıklık sistemi, insülin üreten hücrelere saldırır. Çoğu zaman çocuklarda ve genç yetişkinlerde başlar, ama her yaşta başlayabilir. Tip 1 diyabetli kişilerin her gün insülin alması gerekir."
+    },
+    {
+     "heading": "Tip 2",
+     "body": "En yaygın tiptir. Vücut insülini iyi kullanamaz ve yeterince üretemeyebilir. Sağlıklı beslenme, hareket ve ilaçlar onu kontrol altında tutmaya yardımcı olur."
+    },
+    {
+     "heading": "Hamilelikte diyabet",
+     "body": "Gebelik diyabeti (gebelik şekeri) de denir. Doktorlar bunun için genellikle 24 ile 28. haftalar arasında test yapar. Çoğu zaman doğumdan sonra geçer, ama ileride tip 2 diyabet riski daha yüksektir."
+    }
+   ]
+  },
+  {
+   "id": "low_blood_sugar",
+   "title": "Düşük kan şekeri: Ne yapmalı?",
+   "intro": "70 mg/dL (3.9 mmol/L) değerinin altındaki kan şekeri, diyabetli çoğu kişi için çok düşüktür. Hızla tehlikeli hâle gelebilir, bu yüzden hemen harekete geç.",
+   "sections": [
+    {
+     "heading": "Düşük kan şekerinin belirtileri",
+     "body": "• Titreme veya terleme\n• Hızlı kalp atışı\n• Açlık hissi\n• Baş ağrısı veya baş dönmesi\n• Kafa karışıklığı veya sinirlilik"
+    },
+    {
+     "heading": "15-15 kuralı",
+     "body": "• 15 gram hızlı etki eden şeker al: örneğin yarım su bardağı meyve suyu (120 ml), 1 yemek kaşığı şeker veya bal ya da glukoz tableti.\n• 15 dakika bekle ve tekrar ölç.\n• Hâlâ 70 mg/dL (3.9 mmol/L) değerinin altında mı? Aynısını tekrar yap.\n• Normale dönünce küçük bir ara öğün ye veya sıradaki öğününü ye.\n\nKüçük çocuklara daha az şeker yeterlidir. Ne kadar gerektiğini doktoruna sor."
+    },
+    {
+     "heading": "Ne zaman acil durumdur?",
+     "body": "Kişi bayılırsa, nöbet geçirirse veya yutamıyorsa ona yiyecek ya da içecek verme. Hemen acil yardımı ara. Glukagon varsa ve nasıl kullanılacağını biliyorsan uygula."
+    }
+   ]
+  },
+  {
+   "id": "high_blood_sugar",
+   "title": "Yüksek kan şekeri: Ne yapmalı?",
+   "intro": "Diyabetli çoğu kişi için 180 mg/dL (10.0 mmol/L) değerinin üstündeki kan şekeri çok yüksektir. Uzun süre yüksek kalırsa vücuduna zarar verebilir.",
+   "sections": [
+    {
+     "heading": "Neden yükselir?",
+     "body": "• Planlanandan fazla yemek\n• Her zamankinden az hareket etmek\n• İlacı veya insülini atlamak\n• Hasta olmak\n• Stres"
+    },
+    {
+     "heading": "Neler yapabilirsin?",
+     "body": "• Su iç.\n• İlaçlarını doktorunun söylediği şekilde al.\n• Tekrar ölç ve sonucu yaz.\n• Kendini iyi hissediyorsan yürüyüşe çık.\n\nKan şekerin 240 mg/dL (13.3 mmol/L) değerinin üstündeyse ve doktorun söylediyse idrarında keton testi yap. Keton varsa egzersiz yapma."
+    },
+    {
+     "heading": "Hemen yardım al",
+     "body": "Kusma, karın ağrısı, nefes darlığı, meyve gibi kokan nefes veya aşırı uyku hâli, ketoasidoz denen ciddi bir sorunun belirtileri olabilir. Hemen hastaneye git."
+    }
+   ]
+  },
+  {
+   "id": "test_at_home",
+   "title": "Evde kan şekeri ölçümü",
+   "intro": "Evde ölçüm yapmak; yemeğin, hareketin, stresin ve ilaçların kan şekerini nasıl değiştirdiğini gösterir. Ne sıklıkta ölçmen gerektiğini doktorun söyleyebilir.",
+   "sections": [
+    {
+     "heading": "Nasıl ölçülür?",
+     "body": "• Ellerini sabunla yıka ve iyice kurula.\n• Cihaza yeni bir test çubuğu tak.\n• Parmak ucunun yan tarafını del. Orası daha az acır.\n• Çubuğu kan damlasına değdir ve sonucu bekle.\n• Ölçümü bu uygulamaya kaydet."
+    },
+    {
+     "heading": "Ölçüm için uygun zamanlar",
+     "body": "• Uyandıktan sonra, yemek yemeden önce\n• Yemekten önce\n• Yemeğe başladıktan 2 saat sonra\n• Uyumadan önce"
+    },
+    {
+     "heading": "Daha iyi sonuçlar için",
+     "body": "Test çubuklarının son kullanma tarihini kontrol et ve onları kuru yerde sakla. Lansetini veya parmak delme cihazını asla başkasıyla paylaşma."
+    },
+    {
+     "heading": "Geçmişini kullan",
+     "body": "Uygulamada her ölçüm için doğru durumu seç. Böylece tekrar eden düzenleri görebilir ve doktoruna gösterebilirsin."
+    }
+   ]
+  },
+  {
+   "id": "dietary_advice",
+   "title": "Diyabette beslenme önerileri",
+   "intro": "Özel yiyeceklere ihtiyacın yok. Basit öğünler, doğru miktar ve düzenli saatler kan şekerini dengede tutmaya yardımcı olur.",
+   "sections": [
+    {
+     "heading": "Tabak yöntemi",
+     "body": "Yaklaşık 9 inç (23 cm) çapında bir tabak al:\n• Yarısı: yeşil yapraklı sebzeler, biber, havuç veya taze fasulye gibi sebzeler\n• Dörtte biri: balık, tavuk, yumurta, tofu veya kuru fasulye gibi protein kaynakları\n• Dörtte biri: esmer pirinç, tam tahıllar veya meyve gibi lifli karbonhidratlar"
+    },
+    {
+     "heading": "Bunları daha az tüket",
+     "body": "• Şekerli içecekler ve meyve suyu\n• Tatlılar ve kekler\n• Beyaz ekmek ve beyaz pirinç\n• Kızartmalar ve çok tuzlu yiyecekler"
+    },
+    {
+     "heading": "Yardımcı olan küçük alışkanlıklar",
+     "body": "• Yemeklerde su iç.\n• İnsülin veya düşük kan şekerine yol açabilecek bir ilaç kullanıyorsan öğün atlama.\n• Bir yiyeceğin seni nasıl etkilediğini görmek için yemekten 2 saat sonra ölç."
+    }
+   ]
+  },
+  {
+   "id": "carb_intake",
+   "title": "Diyabet ve karbonhidratlar",
+   "intro": "Karbonhidratlar kan şekerini diğer besin ögelerinden daha çok değiştirir. Onları tamamen bırakman gerekmez. Önemli olan türü ve miktarıdır.",
+   "sections": [
+    {
+     "heading": "Karbonhidratlar nerede bulunur?",
+     "body": "• Nişasta: ekmek, pirinç, makarna, patates, mısır\n• Şeker: tatlılar, şekerli içecekler, meyve, süt\n• Lif: sebzeler, kuru fasulye, tam tahıllar, kuruyemişler"
+    },
+    {
+     "heading": "Daha iyi seçimler",
+     "body": "Kuru fasulye, tam tahıllar ve bütün meyve gibi lifi bol yiyecekleri seç. Lif, şekerin kana karışmasını yavaşlatır. Meyvenin kendisi, suyundan daha iyidir."
+    },
+    {
+     "heading": "Karbonhidrat sayımı",
+     "body": "Gıda etiketinde “toplam karbonhidrat” değerine bak ve porsiyon miktarını kontrol et. Yemeklerde insülin kullanıyorsan, doktorun veya diyetisyenin insülini yediğin karbonhidrata göre ayarlamayı sana öğretebilir."
+    }
+   ]
+  },
+  {
+   "id": "prediabetes",
+   "title": "Prediyabeti tanıyalım",
+   "intro": "Prediyabette (gizli şeker) kan şekeri normalden yüksektir, ama diyabet denecek kadar yüksek değildir. Bu bir uyarıdır ve hâlâ yapabileceğin çok şey var.",
+   "sections": [
+    {
+     "heading": "Değerler",
+     "body": "• Açlık kan şekeri: 100 ile 125 mg/dL arası (5.6 ile 6.9 mmol/L arası)\n• HbA1c: 5.7% ile 6.4% arası\n\nPrediyabeti olan çoğu kişide belirti yoktur, bu yüzden onu yalnızca kan testi gösterebilir."
+    },
+    {
+     "heading": "Riskini nasıl azaltırsın?",
+     "body": "Riski yüksek kişilerle yapılan büyük bir araştırmada sağlıklı beslenme, daha çok hareket ve biraz kilo vermek, tip 2 diyabet olasılığını 58% azalttı.\n\n• Fazla kiloluysan, kilonun 5% ile 7% arasında bir kısmını vermeye çalış.\n• Haftada 150 dakika hareket et; örneğin 5 gün, günde 30 dakika hızlı yürü."
+    },
+    {
+     "heading": "Bundan sonra ne yapmalı?",
+     "body": "Ne sıklıkta test yaptırman gerektiğini doktoruna sor. Sigara içme ve iyi uyumaya çalış."
+    }
+   ]
+  },
+  {
+   "id": "sick_days",
+   "title": "Hasta olduğunda",
+   "intro": "Soğuk algınlığı, grip, COVID-19 veya başka bir enfeksiyon, daha az yesen bile kan şekerini yükseltebilir. Hastalanmadan önce doktorunla bir plan yap.",
+   "sections": [
+    {
+     "heading": "Ne yapmalı?",
+     "body": "• Doktorun söylemedikçe insülini veya ilaçlarını bırakma.\n• Kan şekerini her zamankinden daha sık ölç.\n• Bol su iç.\n• Küçük öğünler yemeye çalış.\n• Dinlen."
+    },
+    {
+     "heading": "Bunları evde bulundur",
+     "body": "• Yeterli ilaç ve test çubuğu\n• Gerekiyorsa keton test çubukları\n• Düşük kan şekeri için tatlı bir şey\n• Doktorunun telefon numarası"
+    },
+    {
+     "heading": "Doktorunu ara",
+     "body": "• Sürekli kusuyorsan veya ishalsen.\n• 24 saattir ateşin varsa.\n• Kan şekerin yüksek kalıyorsa veya çok düşüyorsa.\n• Keton tespit edersen.\n\nNefes almakta zorlanıyorsan veya kafan karışıksa hemen hastaneye git."
+    }
+   ]
+  },
+  {
+   "id": "complications",
+   "title": "Diyabetin zararlarını önleme",
+   "intro": "Uzun yıllar süren yüksek kan şekeri, damarlara ve sinirlere zarar verebilir. İyi bakım bu riski çok azaltır.",
+   "sections": [
+    {
+     "heading": "Neler etkilenebilir?",
+     "body": "• Kalp ve beyin: kalp krizi ve inme (felç)\n• Gözler: görme kaybı\n• Böbrekler: böbrek hastalığı\n• Sinirler ve ayaklar: ağrı, uyuşma, yavaş iyileşen yaralar\n• Ağız: diş eti hastalığı"
+    },
+    {
+     "heading": "Kendini nasıl korursun?",
+     "body": "• Kan şekerini, tansiyonunu ve kolesterolünü hedef aralığında tut.\n• Sigara içme.\n• Haftada en az 150 dakika hareket et.\n• İlaçlarını doktorunun söylediği şekilde al."
+    },
+    {
+     "heading": "Unutmaman gereken kontroller",
+     "body": "• Ayaklarına her gün bak.\n• Gözlerini yılda en az bir kez muayene ettir.\n• Böbreklerin için gereken testleri doktoruna sor.\n• Düzenli olarak diş hekimine git."
+    }
+   ]
+  },
+  {
+   "id": "break_myths",
+   "title": "Diyabet hakkında yanlış inanışlar",
+   "intro": "Birçok kişi diyabet hakkında doğru olmayan şeylere inanıyor. İşte gerçekler.",
+   "sections": [
+    {
+     "heading": "Yanlış: Diyabete yalnızca şeker neden olur",
+     "body": "Gerçek: Şeker tek başına neden değildir. Tip 1, bağışıklık sistemi insülin üreten hücrelere saldırdığında başlar. Tip 2 diyabette aile, kilo ve az hareket rol oynar. Yine de çok fazla şekerli içecek riski artırır."
+    },
+    {
+     "heading": "Yanlış: Karbonhidrat veya tatlı asla yiyemezsin",
+     "body": "Gerçek: Doğru miktarda karbonhidrat yiyebilirsin. Ara sıra küçük bir tatlı, sağlıklı bir plana uyabilir."
+    },
+    {
+     "heading": "Yanlış: İnsülin, başarısız olduğun anlamına gelir",
+     "body": "Gerçek: Tip 2 zamanla değişebilir ve birçok kişinin ileride insüline ihtiyacı olur. Bu bir tedavidir, ceza değildir."
+    },
+    {
+     "heading": "Yanlış: Diyabetin olsaydı bunu hissederdin",
+     "body": "Gerçek: Tip 2 diyabetli birçok kişide belirti yoktur. Bunu öğrenmenin tek yolu kan testidir."
+    }
+   ]
+  },
+  {
+   "id": "medicines",
+   "title": "Diyabet ilaçları",
+   "intro": "Bazı kişilerin sağlıklı beslenme ve hareketin yanında ilaca da ihtiyacı vardır. İlacını senin için doktorun seçer.",
+   "sections": [
+    {
+     "heading": "Yaygın ilaçlar",
+     "body": "• Metformin: tip 2 için çoğu zaman ilk ilaçtır. Karaciğer daha az şeker üretir ve vücut insülini daha iyi kullanır.\n• SGLT2 inhibitörleri: böbreklerin şekeri idrarla atmasına yardımcı olur.\n• GLP-1 ilaçları: sindirimi yavaşlatır ve açlığı azaltabilir.\n• DPP-4 inhibitörleri: vücudun yemekten sonra daha çok insülin üretmesine yardımcı olur.\n• İnsülin: tip 1 diyabetli herkes ve tip 2 diyabetli bazı kişiler için gereklidir."
+    },
+    {
+     "heading": "Güvenle kullan",
+     "body": "• İlaçlarını tam olarak doktorunun söylediği şekilde al.\n• Kendi başına ilacı bırakma veya dozu değiştirme.\n• İnsülin ve bazı haplar düşük kan şekerine yol açabilir. Yanında her zaman tatlı bir şey taşı."
+    },
+    {
+     "heading": "Doktoruna danış",
+     "body": "Yan etkileri, kullandığın diğer ilaçları ve hamileysen ya da hamile kalmak istiyorsan bunu doktoruna söyle."
+    }
+   ]
+  }
+ ]
+}

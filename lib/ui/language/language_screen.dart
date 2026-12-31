@@ -12,6 +12,7 @@ import '../../services/analytics/screen_analytics_mixin.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/common_appbar.dart';
 import '../../utils/common_button.dart';
+import '../../utils/double_back_to_exit.dart';
 
 /// Language picker, used on first launch and from Settings.
 class LanguageScreen extends StatefulWidget {
@@ -39,60 +40,63 @@ class _LanguageScreenState extends State<LanguageScreen>
   @override
   Widget build(BuildContext context) {
     final isFirstTime = controller.isFirstTime;
-    return Scaffold(
-      backgroundColor: AppColors.appBackground,
-      appBar: isFirstTime
-          ? null
-          : CommonAppBar(
-              title: AppStrings.language.tr,
-              onBack: goBack,
-              backAdKey: backAdKey,
-            ),
-      body: Column(
-        children: [
-          if (isFirstTime) const _Header(),
-          DynamicAdWidget(
-            adLabel: controller.adLabel,
-            position: AdPosition.top,
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
-          ),
-          Expanded(
-            child: GridView.builder(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                mainAxisExtent: 72,
+    return DoubleBackToExit(
+      enabled: isFirstTime,
+      child: Scaffold(
+        backgroundColor: AppColors.appBackground,
+        appBar: isFirstTime
+            ? null
+            : CommonAppBar(
+                title: AppStrings.language.tr,
+                onBack: goBack,
+                backAdKey: backAdKey,
               ),
-              itemCount: controller.languages.length,
-              itemBuilder: (context, index) {
-                final lang = controller.languages[index];
-                return Obx(
-                  () => _LanguageCard(
-                    language: lang,
-                    selected: controller.selectedCode.value == lang.code,
-                    onTap: () => controller.selectLanguage(lang.code),
-                  ),
-                );
-              },
+        body: Column(
+          children: [
+            if (isFirstTime) const _Header(),
+            DynamicAdWidget(
+              adLabel: controller.adLabel,
+              position: AdPosition.top,
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-            child: CommonButton(
-              text: isFirstTime ? AppStrings.next.tr : AppStrings.save.tr,
-              height: 52,
-              borderRadius: 16,
-              onTap: controller.confirmLanguage,
+            Expanded(
+              child: GridView.builder(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  mainAxisExtent: 72,
+                ),
+                itemCount: controller.languages.length,
+                itemBuilder: (context, index) {
+                  final lang = controller.languages[index];
+                  return Obx(
+                    () => _LanguageCard(
+                      language: lang,
+                      selected: controller.selectedCode.value == lang.code,
+                      onTap: () => controller.selectLanguage(lang.code),
+                    ),
+                  );
+                },
+              ),
             ),
-          ),
-          DynamicAdWidget(
-            adLabel: controller.adLabel,
-            position: AdPosition.bottom,
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              child: CommonButton(
+                text: isFirstTime ? AppStrings.next.tr : AppStrings.save.tr,
+                height: 52,
+                borderRadius: 16,
+                onTap: controller.confirmLanguage,
+              ),
+            ),
+            DynamicAdWidget(
+              adLabel: controller.adLabel,
+              position: AdPosition.bottom,
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            ),
+          ],
+        ),
       ),
     );
   }

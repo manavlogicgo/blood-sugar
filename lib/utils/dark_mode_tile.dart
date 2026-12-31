@@ -7,7 +7,7 @@ import '../controllers/theme/theme_controller.dart';
 import '../theme/app_colors.dart';
 import 'common_switch.dart';
 
-/// Row with the dark mode switch, shared by onboarding and settings.
+/// Row with the dark mode switch, in settings.
 class DarkModeTile extends StatelessWidget {
   const DarkModeTile({super.key});
 

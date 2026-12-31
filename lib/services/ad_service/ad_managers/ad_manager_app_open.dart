@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../../../routes/app_routes.dart';
+import '../../connectivity_service.dart';
 import '../ad_format.dart';
 import '../ad_helper.dart';
 import '../ad_label_key.dart';
@@ -58,11 +59,20 @@ class AdManagerAppOpen extends FullScreenAdManager<AppOpenAd>
 
   static const _label = ADLabelKey.backgroundOpenApp;
 
-  /// Splash has its own ad.
-  static const _noAdRoutes = {AppRoutes.splash, AppRoutes.paywall};
+  /// Splash has its own ad. The uninstall shortcut brings the app back to an
+  /// uninstall screen, which must not be covered.
+  static const _noAdRoutes = {
+    AppRoutes.splash,
+    AppRoutes.paywall,
+    AppRoutes.uninstallRetention,
+    AppRoutes.uninstallReason,
+    AppRoutes.uninstallThankYou,
+  };
 
   bool get _allowed =>
-      ADHelper.isAdEnable(_label) && !_noAdRoutes.contains(Get.currentRoute);
+      ADHelper.isAdEnable(_label) &&
+      ConnectivityService.isOnline.value &&
+      !_noAdRoutes.contains(Get.currentRoute);
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {

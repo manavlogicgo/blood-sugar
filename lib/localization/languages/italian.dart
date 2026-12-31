@@ -17,6 +17,14 @@ const Map<String, String> it = {
   AppStrings.languageOptions: 'Opzioni lingua',
   AppStrings.chooseLanguage: 'Scegli la tua lingua',
   AppStrings.chooseLanguageDesc: 'Puoi cambiarla più tardi nelle Impostazioni',
+  AppStrings.skip: 'Salta',
+  AppStrings.getStarted: 'INIZIA',
+  AppStrings.onboardingTitle1: 'Registra la glicemia facilmente',
+  AppStrings.onboardingSubtitle1: 'Salva i valori giornalieri con pasti e note in pochi secondi',
+  AppStrings.onboardingTitle2: 'Monitora trend e intervalli',
+  AppStrings.onboardingSubtitle2: 'Consulta grafici chiari e fasce di stato colorate per capire i tuoi progressi',
+  AppStrings.onboardingTitle3: 'Guide e dati privati',
+  AppStrings.onboardingSubtitle3: 'Esplora utili articoli sulla salute mantenendo i dati al sicuro sul dispositivo',
   AppStrings.selectUnitTitle: 'Seleziona l\'unità\ndella glicemia',
   AppStrings.selectUnitSubtitle:
       'Puoi anche modificarla in "Impostazioni"\nin qualsiasi momento',
@@ -43,6 +51,13 @@ const Map<String, String> it = {
   AppStrings.recordSaved: 'Misurazione salvata',
   AppStrings.recordUpdated: 'Misurazione aggiornata',
   AppStrings.recordDeleted: 'Misurazione eliminata',
+  AppStrings.badgeAdded: 'Etichetta aggiunta',
+  AppStrings.badgeRemoved: 'Etichetta rimossa',
+  AppStrings.badgeExists: 'Questa etichetta esiste già',
+  AppStrings.pressBackAgainToExit: 'Premi di nuovo Indietro per uscire',
+  AppStrings.noInternetTitle: 'Nessuna connessione a Internet',
+  AppStrings.noInternetMsg: 'Attiva il Wi-Fi o i dati mobili per continuare.',
+  AppStrings.stillNoInternet: 'Ancora nessuna connessione a Internet',
   AppStrings.statusLow: 'Bassa',
   AppStrings.statusNormal: 'Normale',
   AppStrings.statusPreDiabetes: 'Prediabete',
@@ -60,6 +75,7 @@ const Map<String, String> it = {
   AppStrings.forUnspecified: 'Per tutte le condizioni non specificate',
   AppStrings.specified: 'Specificate',
   AppStrings.unitLabel: 'unità: {unit}',
+  AppStrings.infoAndKnowledge: 'INFO E CONSIGLI',
   AppStrings.settings: 'Impostazioni',
   AppStrings.more: 'Altro',
   AppStrings.sugarTargetRange: 'Intervallo ideale di glicemia',
@@ -74,7 +90,7 @@ const Map<String, String> it = {
   AppStrings.version: 'Versione {version}',
   AppStrings.noRecordsToExport: 'Aggiungi almeno 1 misurazione per esportare',
   AppStrings.goPremium: 'Passa a Premium',
-  AppStrings.premiumCardDesc: 'Rimuovi la pubblicità ed esporta le misurazioni',
+  AppStrings.premiumCardDesc: 'Usa tutta l’app senza pubblicità',
   AppStrings.premiumActive: 'Premium è attivo',
   AppStrings.premiumActiveDesc: 'Grazie per il tuo supporto!',
   AppStrings.continueBtn: 'CONTINUA',
@@ -97,8 +113,6 @@ const Map<String, String> it = {
   AppStrings.shortcutUninstall: 'Disinstalla',
   AppStrings.uninstallWaitTitle: 'Aspetta! Prima di andare',
   AppStrings.uninstallWaitDesc: 'Ecco cosa perderai se disinstalli:',
-  AppStrings.uninstallRecordsWarning:
-      'Misurazioni salvate che saranno eliminate da questo telefono: {count}',
   AppStrings.perkTrack: 'Controllo della glicemia',
   AppStrings.perkTrackDesc: 'Salva una misurazione in pochi secondi',
   AppStrings.perkHistory: 'Grafici e cronologia',
@@ -171,8 +185,29 @@ const Map<String, String> it = {
   AppStrings.tagMorning: 'Mattina',
   AppStrings.tagDaytime: 'Giorno',
   AppStrings.tagEvening: 'Sera',
-  AppStrings.shareText:
-      'Tieni sotto controllo la glicemia facilmente con {app}!',
+  AppStrings.shareText: '🩸 Tieni sotto controllo la glicemia facilmente con {app}!\n\n'
+      'Salva le misurazioni in pochi secondi, guarda grafici e cronologia e leggi semplici guide sulla salute.\n\n'
+      'Scarica l’app qui:',
+  AppStrings.articlesUnavailable:
+      'Impossibile caricare gli articoli. Riprova.',
+
+  // Export
+  AppStrings.reportTitle: 'Report della glicemia',
+  AppStrings.reportCreated: 'Creato il',
+  AppStrings.reportPeriod: 'Periodo',
+  AppStrings.highest: 'Più alto',
+  AppStrings.lowest: 'Più basso',
+  AppStrings.reportNumber: 'N.',
+  AppStrings.date: 'Data',
+  AppStrings.time: 'Ora',
+  AppStrings.weekday: 'Giorno',
+  AppStrings.status: 'Stato',
+  AppStrings.normalRange: 'Intervallo normale',
+  AppStrings.madeWith: 'Creato con {app}',
+  AppStrings.exportShareText: '📊 Ecco il mio report della glicemia.\n\n'
+      'Creato con {app}. Salva le tue misurazioni, guarda i grafici e condividi un report come questo.\n\n'
+      'Scarica l’app qui:',
+
   AppStrings.updateReady: 'Aggiornamento pronto',
   AppStrings.restart: 'Riavvia',
 };

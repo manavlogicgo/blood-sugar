@@ -1,0 +1,281 @@
+{
+ "badge_text": "GUÍA DE SALUD",
+ "note_text": "Esta es información general, no un consejo médico. Tus propios objetivos pueden ser diferentes. Consulta siempre a tu médico antes de cambiar tu alimentación, tu ejercicio o tus medicamentos.",
+ "sources_text": "Fuentes",
+ "articles": [
+  {
+   "id": "normal_levels",
+   "title": "Niveles normales de azúcar en sangre",
+   "intro": "El azúcar en sangre sube y baja durante todo el día. Suele estar en su punto más bajo antes del desayuno y más alto después de comer. Estos números te ayudan a entender tus mediciones.",
+   "sections": [
+    {
+     "heading": "Sin diabetes",
+     "body": "• En ayunas (sin comer durante al menos 8 horas): 99 mg/dL (5.5 mmol/L) o menos\n• 2 horas después de tomar la bebida de la prueba de glucosa: menos de 140 mg/dL (7.8 mmol/L)"
+    },
+    {
+     "heading": "Objetivos comunes con diabetes",
+     "body": "• Antes de comer: de 80 a 130 mg/dL (de 4.4 a 7.2 mmol/L)\n• De 1 a 2 horas después de empezar a comer: menos de 180 mg/dL (10.0 mmol/L)\n\nEstos valores son para muchos adultos, excepto mujeres embarazadas. Los niños, las personas mayores y las mujeres embarazadas suelen tener otros objetivos."
+    },
+    {
+     "heading": "Cuándo está demasiado bajo o alto",
+     "body": "• Demasiado bajo: menos de 70 mg/dL (3.9 mmol/L)\n• Demasiado alto para la mayoría de las personas con diabetes: más de 180 mg/dL (10.0 mmol/L)\n\nUna sola medición alta no significa que tengas diabetes. Habla con tu médico si ocurre con frecuencia."
+    }
+   ]
+  },
+  {
+   "id": "learn_diabetes",
+   "title": "Conoce la diabetes",
+   "intro": "La diabetes es una enfermedad de larga duración en la que hay demasiado azúcar en la sangre. En 2022, unos 830 millones de personas en el mundo vivían con ella.",
+   "sections": [
+    {
+     "heading": "Qué pasa en el cuerpo",
+     "body": "Tu cuerpo convierte gran parte de los alimentos en azúcar, también llamada glucosa. La insulina, una hormona que se produce en el páncreas, lleva este azúcar de la sangre a las células para darles energía.\n\nEn la diabetes, el cuerpo produce muy poca insulina o no puede usarla bien. Entonces el azúcar se queda en la sangre."
+    },
+    {
+     "heading": "Cómo se detecta",
+     "body": "El médico confirma la diabetes con un análisis de sangre en un laboratorio:\n• Azúcar en sangre en ayunas: 126 mg/dL (7.0 mmol/L) o más\n• HbA1c: 6.5% o más\n\nLa HbA1c muestra tu promedio de azúcar en sangre de aproximadamente los últimos 3 meses. Un medidor casero no puede confirmar la diabetes."
+    },
+    {
+     "heading": "Vivir bien con diabetes",
+     "body": "La alimentación saludable, el movimiento regular, los medicamentos adecuados y los controles médicos periódicos ayudan a muchas personas con diabetes a tener una vida larga y activa."
+    }
+   ]
+  },
+  {
+   "id": "signs_diabetes",
+   "title": "Principales señales de la diabetes",
+   "intro": "Las señales de la diabetes tipo 2 pueden aparecer poco a poco a lo largo de años, y muchas personas no tienen ninguna. Las señales de la tipo 1 pueden empezar rápido, en días o semanas.",
+   "sections": [
+    {
+     "heading": "Señales comunes",
+     "body": "• Tener mucha sed\n• Orinar con más frecuencia\n• Tener mucha hambre, incluso después de comer\n• Sentir mucho cansancio\n• Visión borrosa\n• Llagas que no sanan\n• Muchas infecciones\n• Bajar de peso sin proponérselo"
+    },
+    {
+     "heading": "Cuándo ir al médico",
+     "body": "Pide una prueba de azúcar en sangre si notas alguna de estas señales. La prueba también es buena idea aunque no tengas señales, si hay casos de diabetes en tu familia o si tienes sobrepeso."
+    },
+    {
+     "heading": "Busca ayuda de inmediato",
+     "body": "Ve de inmediato al médico o al hospital si el azúcar alto en sangre se presenta con vómito, dolor de estómago, dificultad para respirar, aliento con olor a fruta o confusión."
+    }
+   ]
+  },
+  {
+   "id": "types_diabetes",
+   "title": "Tipos comunes de diabetes",
+   "intro": "Hay diferentes tipos de diabetes. Saber cuál tienes les ayuda a ti y a tu médico a elegir la atención adecuada.",
+   "sections": [
+    {
+     "heading": "Tipo 1",
+     "body": "El sistema inmunitario ataca las células que producen insulina. Suele empezar en niños y adultos jóvenes, pero puede aparecer a cualquier edad. Las personas con diabetes tipo 1 necesitan insulina todos los días."
+    },
+    {
+     "heading": "Tipo 2",
+     "body": "Es el tipo más común. El cuerpo no usa bien la insulina y es posible que no produzca suficiente. La alimentación saludable, el movimiento y los medicamentos ayudan a controlarla."
+    },
+    {
+     "heading": "Diabetes en el embarazo",
+     "body": "También se llama diabetes gestacional. Los médicos suelen hacer la prueba para detectarla entre las semanas 24 y 28. Muchas veces desaparece después del parto, pero el riesgo de tener diabetes tipo 2 más adelante es mayor."
+    }
+   ]
+  },
+  {
+   "id": "low_blood_sugar",
+   "title": "Nivel bajo de azúcar: qué hacer",
+   "intro": "Para la mayoría de las personas con diabetes, un nivel de azúcar en sangre de menos de 70 mg/dL (3.9 mmol/L) es demasiado bajo. Puede volverse peligroso rápidamente, así que actúa de inmediato.",
+   "sections": [
+    {
+     "heading": "Señales de azúcar bajo en sangre",
+     "body": "• Temblores o sudor\n• Latidos rápidos del corazón\n• Hambre\n• Dolor de cabeza o mareo\n• Confusión o irritabilidad"
+    },
+    {
+     "heading": "La regla de 15-15",
+     "body": "• Come o bebe 15 gramos de azúcar de acción rápida, como media taza de jugo de fruta (120 ml), 1 cucharada de azúcar o miel, o tabletas de glucosa.\n• Espera 15 minutos y vuelve a medir.\n• ¿Sigue por debajo de 70 mg/dL (3.9 mmol/L)? Repite los pasos.\n• Cuando esté normal, come un refrigerio pequeño o tu siguiente comida.\n\nLos niños pequeños necesitan menos azúcar. Pregúntale a tu médico cuánto."
+    },
+    {
+     "heading": "Cuándo es una emergencia",
+     "body": "Si una persona se desmaya, tiene convulsiones o no puede tragar, no le des comida ni bebida. Llama de inmediato a los servicios de emergencia. Usa glucagón si lo tienes y sabes cómo hacerlo."
+    }
+   ]
+  },
+  {
+   "id": "high_blood_sugar",
+   "title": "Nivel alto de azúcar: qué hacer",
+   "intro": "Para la mayoría de las personas con diabetes, un nivel de azúcar en sangre de más de 180 mg/dL (10.0 mmol/L) es demasiado alto. Si se mantiene alto durante mucho tiempo, puede dañar tu cuerpo.",
+   "sections": [
+    {
+     "heading": "Por qué sube",
+     "body": "• Comer más de lo planeado\n• Moverte menos de lo habitual\n• No tomar los medicamentos o no ponerte la insulina\n• Estar enfermo\n• Estrés"
+    },
+    {
+     "heading": "Qué puedes hacer",
+     "body": "• Bebe agua.\n• Toma tus medicamentos como te indicó tu médico.\n• Vuelve a medir y anota el resultado.\n• Sal a caminar si te sientes bien.\n\nSi tienes más de 240 mg/dL (13.3 mmol/L), hazte una prueba de cetonas en la orina si tu médico te lo indicó. No hagas ejercicio si tienes cetonas."
+    },
+    {
+     "heading": "Busca ayuda de inmediato",
+     "body": "El vómito, el dolor de estómago, la dificultad para respirar, el aliento con olor a fruta o la somnolencia intensa pueden ser señales de un problema grave llamado cetoacidosis. Ve al hospital de inmediato."
+    }
+   ]
+  },
+  {
+   "id": "test_at_home",
+   "title": "Mide tu azúcar en sangre en casa",
+   "intro": "Medirte en casa te muestra cómo la comida, el movimiento, el estrés y los medicamentos cambian tu azúcar en sangre. Tu médico puede decirte con qué frecuencia medirte.",
+   "sections": [
+    {
+     "heading": "Cómo medir",
+     "body": "• Lávate las manos con jabón y sécalas bien.\n• Coloca una tira reactiva nueva en el medidor.\n• Pínchate a un lado de la yema del dedo. Ahí duele menos.\n• Toca la gota de sangre con la tira y espera el resultado.\n• Guarda la medición en esta app."
+    },
+    {
+     "heading": "Buenos momentos para medir",
+     "body": "• Al despertar, antes de comer\n• Antes de una comida\n• 2 horas después de empezar a comer\n• Antes de dormir"
+    },
+    {
+     "heading": "Para obtener mejores resultados",
+     "body": "Revisa la fecha de tus tiras reactivas y mantenlas secas. Nunca compartas tu lanceta ni tu dispositivo de punción con otra persona."
+    },
+    {
+     "heading": "Usa tu historial",
+     "body": "Elige la condición correcta para cada medición en la app. Así podrás ver patrones y mostrárselos a tu médico."
+    }
+   ]
+  },
+  {
+   "id": "dietary_advice",
+   "title": "Alimentación y diabetes: consejos",
+   "intro": "No necesitas alimentos especiales. Las comidas sencillas, en la cantidad adecuada y a horas regulares, ayudan a mantener estable tu azúcar en sangre.",
+   "sections": [
+    {
+     "heading": "El método del plato",
+     "body": "Usa un plato de unas 9 pulgadas (23 cm):\n• La mitad: verduras como hojas verdes, pimientos, zanahorias o judías verdes\n• Una cuarta parte: proteínas como pescado, pollo, huevos, tofu o frijoles\n• Una cuarta parte: carbohidratos con fibra como arroz integral, granos integrales o fruta"
+    },
+    {
+     "heading": "Come menos de esto",
+     "body": "• Bebidas azucaradas y jugos\n• Dulces y pasteles\n• Pan blanco y arroz blanco\n• Alimentos fritos y muy salados"
+    },
+    {
+     "heading": "Pequeños hábitos que ayudan",
+     "body": "• Bebe agua con las comidas.\n• No te saltes comidas si usas insulina o medicamentos que pueden causar un nivel bajo de azúcar en sangre.\n• Mide 2 horas después de comer para ver cómo te afecta un alimento."
+    }
+   ]
+  },
+  {
+   "id": "carb_intake",
+   "title": "La diabetes y los carbohidratos",
+   "intro": "Los carbohidratos cambian el azúcar en sangre más que otros componentes de los alimentos. No tienes que dejar de comerlos. Importan el tipo y la cantidad.",
+   "sections": [
+    {
+     "heading": "Dónde hay carbohidratos",
+     "body": "• Almidón: pan, arroz, pasta, papas, maíz\n• Azúcar: dulces, bebidas azucaradas, fruta, leche\n• Fibra: verduras, frijoles, granos integrales, nueces"
+    },
+    {
+     "heading": "Mejores opciones",
+     "body": "Elige alimentos con mucha fibra, como frijoles, granos integrales y fruta entera. La fibra hace que el azúcar llegue más despacio a la sangre. La fruta entera es mejor que el jugo."
+    },
+    {
+     "heading": "Contar carbohidratos",
+     "body": "Busca “carbohidratos totales” en la etiqueta del alimento y revisa el tamaño de la porción. Si te pones insulina con las comidas, tu médico o nutricionista puede enseñarte a ajustarla a los carbohidratos que comes."
+    }
+   ]
+  },
+  {
+   "id": "prediabetes",
+   "title": "Conoce la prediabetes",
+   "intro": "En la prediabetes, el azúcar en sangre está más alto de lo normal, pero no lo suficiente para ser diabetes. Es una advertencia, y todavía puedes hacer mucho al respecto.",
+   "sections": [
+    {
+     "heading": "Los números",
+     "body": "• Azúcar en sangre en ayunas: de 100 a 125 mg/dL (de 5.6 a 6.9 mmol/L)\n• HbA1c: de 5.7% a 6.4%\n\nLa mayoría de las personas con prediabetes no tienen señales, así que solo un análisis de sangre puede detectarla."
+    },
+    {
+     "heading": "Cómo reducir tu riesgo",
+     "body": "En un estudio grande de personas con riesgo alto, comer sano, moverse más y bajar un poco de peso redujo la probabilidad de tener diabetes tipo 2 en un 58%.\n\n• Si tienes sobrepeso, intenta bajar entre 5% y 7% de tu peso.\n• Muévete 150 minutos a la semana, por ejemplo, 30 minutos de caminata rápida 5 días."
+    },
+    {
+     "heading": "Qué hacer ahora",
+     "body": "Pregúntale a tu médico con qué frecuencia debes hacerte la prueba. No fumes y procura dormir bien."
+    }
+   ]
+  },
+  {
+   "id": "sick_days",
+   "title": "Cuando estás enfermo",
+   "intro": "Un resfriado, la gripe, el COVID-19 u otra infección pueden subir tu azúcar en sangre, aunque comas menos. Haz un plan con tu médico antes de enfermarte.",
+   "sections": [
+    {
+     "heading": "Qué hacer",
+     "body": "• No dejes la insulina ni los medicamentos, a menos que tu médico te lo indique.\n• Mide tu azúcar en sangre con más frecuencia de lo habitual.\n• Bebe mucha agua.\n• Intenta comer porciones pequeñas.\n• Descansa."
+    },
+    {
+     "heading": "Ten esto en casa",
+     "body": "• Suficientes medicamentos y tiras reactivas\n• Tiras para medir cetonas, si las necesitas\n• Algo dulce por si te baja el azúcar en sangre\n• El número de teléfono de tu médico"
+    },
+    {
+     "heading": "Llama a tu médico",
+     "body": "• No dejas de vomitar o tienes diarrea.\n• Has tenido fiebre durante 24 horas.\n• Tu azúcar en sangre sigue alto o baja demasiado.\n• Detectas cetonas.\n\nSi te cuesta respirar o sientes confusión, ve al hospital de inmediato."
+    }
+   ]
+  },
+  {
+   "id": "complications",
+   "title": "Cómo prevenir complicaciones",
+   "intro": "El azúcar alto en sangre durante muchos años puede dañar los vasos sanguíneos y los nervios. Un buen cuidado reduce mucho este riesgo.",
+   "sections": [
+    {
+     "heading": "Qué puede verse afectado",
+     "body": "• Corazón y cerebro: ataque al corazón y derrame cerebral\n• Ojos: pérdida de la visión\n• Riñones: enfermedad de los riñones\n• Nervios y pies: dolor, adormecimiento, heridas que sanan lentamente\n• Boca: enfermedad de las encías"
+    },
+    {
+     "heading": "Cómo protegerte",
+     "body": "• Mantén el azúcar en sangre, la presión arterial y el colesterol dentro de tus objetivos.\n• No fumes.\n• Mantente activo al menos 150 minutos a la semana.\n• Toma tus medicamentos como te indicó tu médico."
+    },
+    {
+     "heading": "Revisiones que debes recordar",
+     "body": "• Revisa tus pies todos los días.\n• Hazte un examen de los ojos al menos una vez al año.\n• Pregúntale a tu médico por las pruebas para los riñones.\n• Ve al dentista con regularidad."
+    }
+   ]
+  },
+  {
+   "id": "break_myths",
+   "title": "Mitos sobre la diabetes",
+   "intro": "Muchas personas creen cosas sobre la diabetes que no son ciertas. Estos son los hechos.",
+   "sections": [
+    {
+     "heading": "Mito: Solo el azúcar causa diabetes",
+     "body": "Realidad: El azúcar por sí solo no es la causa. La tipo 1 empieza cuando el sistema inmunitario ataca las células que producen insulina. En la tipo 2 influyen la familia, el peso y la falta de movimiento. Aun así, tomar muchas bebidas azucaradas aumenta el riesgo."
+    },
+    {
+     "heading": "Mito: Nunca puedes comer carbohidratos ni dulces",
+     "body": "Realidad: Puedes comer carbohidratos en la cantidad adecuada. Un dulce pequeño de vez en cuando puede formar parte de un plan saludable."
+    },
+    {
+     "heading": "Mito: Usar insulina significa que fracasaste",
+     "body": "Realidad: La diabetes tipo 2 puede cambiar con el tiempo, y muchas personas necesitan insulina más adelante. Es un tratamiento, no un castigo."
+    },
+    {
+     "heading": "Mito: Si tuvieras diabetes, lo sentirías",
+     "body": "Realidad: Muchas personas con diabetes tipo 2 no tienen señales. Un análisis de sangre es la única forma de saberlo."
+    }
+   ]
+  },
+  {
+   "id": "medicines",
+   "title": "Medicamentos para la diabetes",
+   "intro": "Algunas personas necesitan medicamentos además de una alimentación saludable y movimiento. Tu médico elige los adecuados para ti.",
+   "sections": [
+    {
+     "heading": "Medicamentos comunes",
+     "body": "• Metformina: suele ser el primer medicamento para la diabetes tipo 2. El hígado produce menos azúcar y el cuerpo usa mejor la insulina.\n• Inhibidores de SGLT2: ayudan a los riñones a eliminar azúcar por la orina.\n• Medicamentos GLP-1: hacen más lenta la digestión y pueden reducir el hambre.\n• Inhibidores de DPP-4: ayudan al cuerpo a producir más insulina después de comer.\n• Insulina: la necesitan todas las personas con diabetes tipo 1 y algunas con tipo 2."
+    },
+    {
+     "heading": "Tómalos de forma segura",
+     "body": "• Tómalos exactamente como te indicó tu médico.\n• No los dejes ni cambies la dosis por tu cuenta.\n• La insulina y algunas pastillas pueden causar un nivel bajo de azúcar en sangre. Lleva siempre algo dulce contigo."
+    },
+    {
+     "heading": "Consulta a tu médico",
+     "body": "Informa a tu médico sobre los efectos secundarios, sobre otros medicamentos que tomas y si estás embarazada o quieres estarlo."
+    }
+   ]
+  }
+ ]
+}

@@ -17,6 +17,14 @@ const Map<String, String> ar = {
   AppStrings.languageOptions: 'خيارات اللغة',
   AppStrings.chooseLanguage: 'اختر لغتك',
   AppStrings.chooseLanguageDesc: 'يمكنك تغييرها لاحقًا من الإعدادات',
+  AppStrings.skip: 'تخطي',
+  AppStrings.getStarted: 'ابدأ الآن',
+  AppStrings.onboardingTitle1: 'سجّل سكر الدم بسهولة',
+  AppStrings.onboardingSubtitle1: 'سجّل قراءاتك اليومية مع حالة الوجبة والملاحظات في ثوانٍ',
+  AppStrings.onboardingTitle2: 'تتبّع الاتجاهات والنطاقات',
+  AppStrings.onboardingSubtitle2: 'شاهد رسوماً بيانية واضحة ونطاقات حالة ملوّنة لفهم تقدمك',
+  AppStrings.onboardingTitle3: 'نصائح صحية وسجلات خاصة',
+  AppStrings.onboardingSubtitle3: 'استكشف أدلة صحية مفيدة مع حفظ جميع سجلاتك بأمان على جهازك',
   AppStrings.selectUnitTitle: 'اختر وحدة قياس\nسكر الدم',
   AppStrings.selectUnitSubtitle:
       'يمكنك أيضًا تغييرها من «الإعدادات»\nفي أي وقت',
@@ -42,6 +50,13 @@ const Map<String, String> ar = {
   AppStrings.recordSaved: 'تم حفظ القراءة',
   AppStrings.recordUpdated: 'تم تحديث القراءة',
   AppStrings.recordDeleted: 'تم حذف القراءة',
+  AppStrings.badgeAdded: 'تمت إضافة الوسم',
+  AppStrings.badgeRemoved: 'تمت إزالة الوسم',
+  AppStrings.badgeExists: 'هذا الوسم موجود بالفعل',
+  AppStrings.pressBackAgainToExit: 'اضغط رجوع مرة أخرى للخروج',
+  AppStrings.noInternetTitle: 'لا يوجد اتصال بالإنترنت',
+  AppStrings.noInternetMsg: 'شغّل Wi-Fi أو بيانات الهاتف للمتابعة.',
+  AppStrings.stillNoInternet: 'لا يزال الاتصال بالإنترنت غير متوفر',
   AppStrings.statusLow: 'منخفض',
   AppStrings.statusNormal: 'طبيعي',
   AppStrings.statusPreDiabetes: 'ما قبل السكري',
@@ -59,6 +74,7 @@ const Map<String, String> ar = {
   AppStrings.forUnspecified: 'لجميع الحالات غير المحددة',
   AppStrings.specified: 'المحددة',
   AppStrings.unitLabel: 'الوحدة: {unit}',
+  AppStrings.infoAndKnowledge: 'معلومات ومعرفة',
   AppStrings.settings: 'الإعدادات',
   AppStrings.more: 'المزيد',
   AppStrings.sugarTargetRange: 'النطاق المستهدف للسكر',
@@ -73,7 +89,7 @@ const Map<String, String> ar = {
   AppStrings.version: 'الإصدار {version}',
   AppStrings.noRecordsToExport: 'أضف قراءة واحدة على الأقل للتصدير',
   AppStrings.goPremium: 'الترقية إلى Premium',
-  AppStrings.premiumCardDesc: 'أزل الإعلانات وصدّر قراءاتك',
+  AppStrings.premiumCardDesc: 'استخدم التطبيق كاملًا بدون إعلانات',
   AppStrings.premiumActive: 'اشتراك Premium مفعّل',
   AppStrings.premiumActiveDesc: 'شكرًا لدعمك!',
   AppStrings.continueBtn: 'متابعة',
@@ -95,8 +111,6 @@ const Map<String, String> ar = {
   AppStrings.shortcutUninstall: 'إلغاء التثبيت',
   AppStrings.uninstallWaitTitle: 'انتظر! قبل أن تغادر',
   AppStrings.uninstallWaitDesc: 'هذا ما ستفقده عند إلغاء التثبيت:',
-  AppStrings.uninstallRecordsWarning:
-      'سيتم حذف {count} من القراءات المحفوظة من هذا الهاتف',
   AppStrings.perkTrack: 'متابعة سكر الدم',
   AppStrings.perkTrackDesc: 'احفظ القراءة في ثوانٍ',
   AppStrings.perkHistory: 'الرسوم البيانية والسجل',
@@ -167,7 +181,29 @@ const Map<String, String> ar = {
   AppStrings.tagMorning: 'صباحًا',
   AppStrings.tagDaytime: 'نهارًا',
   AppStrings.tagEvening: 'مساءً',
-  AppStrings.shareText: 'تابع مستوى سكر الدم بسهولة مع {app}!',
+  AppStrings.shareText: '🩸 تابع مستوى سكر الدم بسهولة مع {app}!\n\n'
+      'احفظ القراءات في ثوانٍ، وشاهد الرسوم البيانية والسجل، واقرأ أدلة صحية بسيطة.\n\n'
+      'حمّل التطبيق من هنا:',
+  AppStrings.articlesUnavailable:
+      'تعذّر تحميل المقالات. يرجى المحاولة مرة أخرى.',
+
+  // Export
+  AppStrings.reportTitle: 'تقرير سكر الدم',
+  AppStrings.reportCreated: 'تاريخ الإنشاء',
+  AppStrings.reportPeriod: 'الفترة',
+  AppStrings.highest: 'الأعلى',
+  AppStrings.lowest: 'الأدنى',
+  AppStrings.reportNumber: 'الرقم',
+  AppStrings.date: 'التاريخ',
+  AppStrings.time: 'الوقت',
+  AppStrings.weekday: 'اليوم',
+  AppStrings.status: 'الحالة',
+  AppStrings.normalRange: 'النطاق الطبيعي',
+  AppStrings.madeWith: 'تم الإنشاء بواسطة {app}',
+  AppStrings.exportShareText: '📊 هذا تقرير سكر الدم الخاص بي.\n\n'
+      'تم إنشاؤه بواسطة {app}. احفظ قراءاتك، وشاهد الرسوم البيانية، وشارك تقريرًا مثل هذا.\n\n'
+      'حمّل التطبيق من هنا:',
+
   AppStrings.updateReady: 'التحديث جاهز',
   AppStrings.restart: 'إعادة التشغيل',
 };

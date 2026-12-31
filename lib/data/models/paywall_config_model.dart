@@ -109,7 +109,9 @@ class PaywallConfig {
 /// Remote Config `<source>_offer_dialog_config_v1_0_1`. Off without a `plan`.
 class OfferConfig {
   OfferConfig.fromJson(this._json)
-    : enabled = _json.flag('enabled', true) && _json['plan'] is Map,
+    : enabled = _json.flag('enabled', true) &&
+          _json['plan'] is Map &&
+          _json.child('plan').flag('enabled', true),
       timerSeconds = _json.whole(
         'timer_duration_seconds',
         3600,
@@ -118,7 +120,6 @@ class OfferConfig {
       ),
       plan = PaywallPlanConfig.parse({
         'plan_id': 'yearly',
-        'product_id': 'yearly_pro_offer',
         for (final MapEntry(:key, :value) in _json.child('plan').entries)
           if (value is! String || value.trim().isNotEmpty) key: value,
       }) ??
@@ -128,7 +129,8 @@ class OfferConfig {
   final bool enabled;
   final int timerSeconds;
 
-  /// The cheaper product this dialog sells.
+  /// The product this dialog sells: weekly, monthly, yearly, lifetime or a new
+  /// one, also when the paywall has it too or has it switched off.
   final PaywallPlanConfig plan;
 
   String? text(String key) => _json.textOrNull(key);

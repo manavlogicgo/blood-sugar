@@ -24,7 +24,7 @@ Map<String, dynamic> get _offerIds {
   return {'plan_id': plan.planId, 'product_id': plan.productId};
 }
 
-/// Discounted yearly plan, shown when the paywall is closed without buying.
+/// The plan of `offer_dialog_config`, any product, shown when the paywall is closed without buying.
 /// Call only when `PremiumController.shouldShowOffer`.
 Future<void> showPremiumOfferDialog(PaywallFlow flow) {
   LogEventManager.logOfferDialog('show', _offerIds);
@@ -119,15 +119,18 @@ class _PremiumOfferDialogState extends State<PremiumOfferDialog>
     super.dispose();
   }
 
-  /// [source]: `close_button`, `no_thanks` or `timer`; null after buying.
-  Future<void> _close([String? source]) async {
-    if (_closing) return;
-    if (source != null) {
+  /// [source]: `close_button`, `no_thanks`, `timer` or `system` (the back
+  /// button of the phone).
+  void _logDismiss(String source) =>
       LogEventManager.logOfferDialog('dismiss_click', {
         ..._offerIds,
         'source': source,
       });
-    }
+
+  /// [source] is null after buying.
+  Future<void> _close([String? source]) async {
+    if (_closing) return;
+    if (source != null) _logDismiss(source);
     _closing = true;
     await _letter.reverse();
     if (mounted) Navigator.of(context).pop();
@@ -141,97 +144,104 @@ class _PremiumOfferDialogState extends State<PremiumOfferDialog>
 
   @override
   Widget build(BuildContext context) {
-    final offer = controller.offerPlan;
-    if (offer == null) return const SizedBox.shrink();
-
     // The letter has a fixed height, so very large text would not fit.
-    return MediaQuery.withClampedTextScaling(
-      maxScaleFactor: 1.1,
-      child: Dialog(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        insetPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              // Sizes below are drawn for a 370 x 650 envelope, made smaller
-              // on short screens so the button stays visible.
-              final s = math
-                  .min(constraints.maxWidth / 370, constraints.maxHeight / 650)
-                  .clamp(0.75, 1.2);
-              final width = 370 * s;
-              return SingleChildScrollView(
-                child: SizedBox(
-                  width: width,
-                  child: Stack(
-                    children: [
-                      Positioned(
-                        top: 166 * s,
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        child: _EnvelopeBack(scale: s),
-                      ),
-                      Positioned(
-                        top: 0,
-                        left: width * 0.07,
-                        width: width * 0.86,
-                        height: 292 * s,
-                        child: AnimatedBuilder(
-                          animation: _letterSlide,
-                          builder: (_, child) => Transform.translate(
-                            offset: Offset(0, 175 * s * _letterSlide.value),
-                            child: child,
-                          ),
-                          child: _Letter(
-                            scale: s,
-                            timeLeft: _timeLeft,
-                            onClose: _showClose
-                                ? () => _close('close_button')
-                                : null,
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop || _closing) return;
+        _closing = true;
+        _logDismiss('system');
+      },
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.1,
+        child: Dialog(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          insetPadding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // Sizes below are drawn for a 370 x 650 envelope, made smaller
+                // on short screens so the button stays visible.
+                final s = math
+                    .min(constraints.maxWidth / 370, constraints.maxHeight / 650)
+                    .clamp(0.75, 1.2);
+                final width = 370 * s;
+                return SingleChildScrollView(
+                  child: SizedBox(
+                    width: width,
+                    child: Stack(
+                      children: [
+                        Positioned(
+                          top: 166 * s,
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          child: _EnvelopeBack(scale: s),
+                        ),
+                        Positioned(
+                          top: 0,
+                          left: width * 0.07,
+                          width: width * 0.86,
+                          height: 292 * s,
+                          child: AnimatedBuilder(
+                            animation: _letterSlide,
+                            builder: (_, child) => Transform.translate(
+                              offset: Offset(0, 175 * s * _letterSlide.value),
+                              child: child,
+                            ),
+                            child: _Letter(
+                              scale: s,
+                              timeLeft: _timeLeft,
+                              onClose: _showClose
+                                  ? () => _close('close_button')
+                                  : null,
+                            ),
                           ),
                         ),
-                      ),
-                      Positioned(
-                        top: 198 * s,
-                        left: 0,
-                        right: 0,
-                        height: 120 * s,
-                        child: IgnorePointer(
-                          child: CustomPaint(
-                            painter: EnvelopePocketPainter(offerTint),
+                        Positioned(
+                          top: 198 * s,
+                          left: 0,
+                          right: 0,
+                          height: 120 * s,
+                          child: IgnorePointer(
+                            child: CustomPaint(
+                              painter: EnvelopePocketPainter(offerTint),
+                            ),
                           ),
                         ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.only(top: 192 * s),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            SizedBox(
-                              width: double.infinity,
-                              height: 50 * s,
-                              child: CustomPaint(
-                                painter: EnvelopePeakPainter(
-                                  AppColors.cardSurface,
+                        Padding(
+                          padding: EdgeInsets.only(top: 192 * s),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SizedBox(
+                                width: double.infinity,
+                                height: 50 * s,
+                                child: CustomPaint(
+                                  painter: EnvelopePeakPainter(
+                                    AppColors.cardSurface,
+                                  ),
                                 ),
                               ),
-                            ),
-                            _EnvelopeFront(
-                              scale: s,
-                              controller: controller,
-                              offer: offer,
-                              onLater: () => _close('no_thanks'),
-                            ),
-                          ],
+                              // The price can come while the offer is open.
+                              Obx(
+                                () => _EnvelopeFront(
+                                  scale: s,
+                                  controller: controller,
+                                  offer: controller.offerPlan,
+                                  onLater: () => _close('no_thanks'),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -446,7 +456,9 @@ class _EnvelopeFront extends StatelessWidget {
 
   final double scale;
   final PremiumController controller;
-  final PremiumPlanModel offer;
+
+  /// Null without a price from Google Play.
+  final PremiumPlanModel? offer;
   final VoidCallback onLater;
 
   @override
@@ -509,16 +521,23 @@ class _EnvelopeFront extends StatelessWidget {
               enabled: !busy,
               onTap: () {
                 LogEventManager.logOfferDialog('claim_click', _offerIds);
-                controller.buy(offer, source: 'offer_dialog');
+                final offer = this.offer;
+                offer == null
+                    ? controller.retryPrice(config.plan.productId)
+                    : controller.buy(offer, source: 'offer_dialog');
               },
             );
           }),
           SizedBox(height: 8 * s),
-          Text(
-            texts.terms,
-            textAlign: TextAlign.center,
-            style: TextStyle(color: AppColors.secondaryText, fontSize: 11 * s),
-          ),
+          if (texts.terms.isNotEmpty)
+            Text(
+              texts.terms,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppColors.secondaryText,
+                fontSize: 11 * s,
+              ),
+            ),
           TextButton(
             onPressed: onLater,
             child: Text(

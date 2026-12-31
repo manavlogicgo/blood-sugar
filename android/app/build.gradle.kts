@@ -14,13 +14,15 @@ android {
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // flutter_local_notifications needs it.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.bloodsugar.tracker.blood_sugar_tracker"
+        // The live app. Debug builds are another app, see androidComponents.
+        applicationId = "com.bloodsugar.diabetes.health"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -42,6 +44,15 @@ android {
     }
 }
 
+// Debug builds use the test Firebase project, all others the live one. Each
+// project knows one package name: src/<build type>/google-services.json, and the
+// same choice in lib/services/firebase_service.dart.
+androidComponents {
+    onVariants(selector().withBuildType("debug")) { variant ->
+        variant.applicationId.set("com.bloodsugar.tracker.blood_sugar_tracker")
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
@@ -53,6 +64,7 @@ flutter {
 }
 
 dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
     // Tells which campaign brought the user (MainActivity.kt).
     implementation("com.android.installreferrer:installreferrer:2.2")
 }

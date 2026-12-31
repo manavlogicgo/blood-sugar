@@ -3,14 +3,18 @@ import 'package:blood_sugar_tracker/controllers/home/home_controller.dart';
 import 'package:blood_sugar_tracker/data/models/uninstall_reason.dart';
 import 'package:blood_sugar_tracker/localization/app_translations.dart';
 import 'package:blood_sugar_tracker/routes/app_routes.dart';
+import 'package:blood_sugar_tracker/services/ad_service/ad_services.dart';
+import 'package:blood_sugar_tracker/services/ad_service/dynamic_ad_widget.dart';
 import 'package:blood_sugar_tracker/services/feedback_service.dart';
 import 'package:blood_sugar_tracker/services/log_event_manager.dart';
+import 'package:blood_sugar_tracker/services/shortcut_service.dart';
 import 'package:blood_sugar_tracker/utils/rate_us_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 
+import 'ads_test.dart' show FakeAdsSdk, adsConfig;
 import 'app_harness.dart';
 
 void main() {
@@ -104,6 +108,80 @@ void main() {
     await tester.pumpAndSettle();
     expect(Get.currentRoute, AppRoutes.home);
     expect(native.map((c) => c.method), contains('setUninstallShortcut'));
+  });
+
+  testWidgets('shortcut while the app is open: no ad covers the screen',
+      (tester) async {
+    mockChannels(tester);
+    final sdk = FakeAdsSdk(tester);
+    await startApp(
+      tester,
+      {...homePrefs, 'app_open_count': 5},
+      remoteConfig: adsConfig({
+        'background_open_app': {'ad_unit_id': 'open'},
+        'uninstall_reason_native': {'ad_unit_id': 'reason'},
+      }),
+    );
+    ShortcutService.init();
+    void go(List<AppLifecycleState> states) =>
+        states.forEach(tester.binding.handleAppLifecycleStateChanged);
+    go([
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ]);
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 1600)),
+    );
+    // Android delivers the tap before the app is in front again.
+    await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+      'blood_sugar_tracker/shortcuts',
+      const StandardMethodCodec()
+          .encodeMethodCall(const MethodCall('onShortcut', 'uninstall')),
+      (_) {},
+    );
+    go([
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]);
+    await sdk.pump();
+    await tester.pumpAndSettle();
+    expect(Get.currentRoute, AppRoutes.uninstallRetention);
+    expect(sdk.requested, ['open']);
+    expect(sdk.events, isNot(contains('open_ad_show')));
+    expect(ADService.isFullScreenAdShowing, isFalse);
+
+    // Typing on a small phone hides the ad, not the note.
+    tester.view.physicalSize = const Size(1080, 1920);
+    await tester.tap(find.text(AppStrings.uninstallContinue.tr));
+    await sdk.pump();
+    expect(sdk.requested, ['open', 'reason']);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 900);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.byType(DynamicAdWidget).hitTestable(), findsNothing);
+    tester.view.viewInsets = FakeViewPadding.zero;
+    await tester.pumpAndSettle();
+
+    // Two quick taps save one reason.
+    await tester.tap(find.text(AppStrings.reasonAds.tr));
+    await tester.pump();
+    await tester.tap(find.text(AppStrings.submitUninstall.tr));
+    await tester.tap(
+      find.text(AppStrings.submitUninstall.tr),
+      warnIfMissed: false,
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(saved, hasLength(1));
+    expect(Get.currentRoute, AppRoutes.uninstallThankYou);
+    await tester.tap(find.text(AppStrings.backToHome.tr));
+    await tester.pumpAndSettle();
+    expect(Get.currentRoute, AppRoutes.home);
+    // Left in time: the system page does not open any more.
+    await tester.pump(const Duration(seconds: 3));
+    expect(native.map((c) => c.method), isNot(contains('openAppInfo')));
+    ADService.disposeAds(); // While the fake SDK is still there.
   });
 
   testWidgets('back and perks lead to home', (tester) async {

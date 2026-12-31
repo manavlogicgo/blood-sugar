@@ -9,6 +9,11 @@ abstract final class AnalyticsScreen {
 
   /// Pages are numbered, so every page has its own events and ad placement.
   static const String onboarding1 = 'onboarding_1';
+  static const String onboarding2 = 'onboarding_2';
+  static const String onboarding3 = 'onboarding_3';
+
+  /// After onboarding. [unit] is the one in settings.
+  static const String unitScreen = 'unit_screen';
 
   // ── Home & tabs ─────────────────────────────────────────────────────────
   static const String home = 'home';

@@ -25,7 +25,7 @@ const offerOnClose = '"close_button_delay_seconds": 0, '
 void main() {
   tearDown(resetApp);
 
-  testWidgets('settings card opens paywall, closing shows the offer once',
+  testWidgets('settings card opens paywall, every close shows the offer',
       (tester) async {
     await startApp(
       tester,
@@ -46,13 +46,14 @@ void main() {
     expect(find.byType(PremiumOfferDialog), findsNothing);
     expect(Get.currentRoute, AppRoutes.home);
 
-    // Same day in a release build: closes without the offer.
-    Get.find<PremiumController>().showOfferEveryTime = false;
+    // Again on the same day.
     Get.toNamed(AppRoutes.paywall);
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.close_rounded));
     await tester.pumpAndSettle();
-    expect(find.byType(PremiumOfferDialog), findsNothing);
+    expect(find.byType(PremiumOfferDialog), findsOneWidget);
+    await tester.tap(find.text(AppStrings.noThanks.tr));
+    await tester.pumpAndSettle();
     expect(Get.currentRoute, AppRoutes.home);
   });
 

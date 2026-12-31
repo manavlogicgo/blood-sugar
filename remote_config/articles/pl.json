@@ -1,0 +1,281 @@
+{
+ "badge_text": "PORADNIK ZDROWOTNY",
+ "note_text": "To są ogólne informacje, a nie porada lekarska. Twoje wartości docelowe mogą być inne. Zawsze zapytaj lekarza, zanim zmienisz dietę, aktywność fizyczną lub leki.",
+ "sources_text": "Źródła",
+ "articles": [
+  {
+   "id": "normal_levels",
+   "title": "Prawidłowy poziom cukru we krwi",
+   "intro": "Poziom cukru we krwi rośnie i spada przez cały dzień. Zwykle jest najniższy przed śniadaniem, a wyższy po posiłku. Te liczby pomogą ci zrozumieć twoje wyniki.",
+   "sections": [
+    {
+     "heading": "Bez cukrzycy",
+     "body": "• Na czczo (co najmniej 8 godzin bez jedzenia): 99 mg/dL (5.5 mmol/L) lub mniej\n• 2 godziny po wypiciu glukozy w teście obciążenia glukozą: poniżej 140 mg/dL (7.8 mmol/L)"
+    },
+    {
+     "heading": "Typowe wartości docelowe w cukrzycy",
+     "body": "• Przed posiłkiem: od 80 do 130 mg/dL (od 4.4 do 7.2 mmol/L)\n• Od 1 do 2 godzin od rozpoczęcia posiłku: poniżej 180 mg/dL (10.0 mmol/L)\n\nTe wartości dotyczą wielu dorosłych, którzy nie są w ciąży. Dzieci, osoby starsze i kobiety w ciąży często mają inne wartości docelowe."
+    },
+    {
+     "heading": "Kiedy cukier jest za niski lub za wysoki",
+     "body": "• Za niski: poniżej 70 mg/dL (3.9 mmol/L)\n• Za wysoki dla większości osób z cukrzycą: powyżej 180 mg/dL (10.0 mmol/L)\n\nJeden wysoki wynik nie oznacza, że masz cukrzycę. Porozmawiaj z lekarzem, jeśli zdarza się to często."
+    }
+   ]
+  },
+  {
+   "id": "learn_diabetes",
+   "title": "Czym jest cukrzyca",
+   "intro": "Cukrzyca to przewlekła choroba, w której we krwi jest za dużo cukru. W 2022 roku żyło z nią na świecie około 830 milionów ludzi.",
+   "sections": [
+    {
+     "heading": "Co dzieje się w organizmie",
+     "body": "Organizm zamienia dużą część jedzenia w cukier, czyli glukozę. Insulina, hormon wytwarzany w trzustce, przenosi ten cukier z krwi do komórek, aby dać im energię.\n\nW cukrzycy organizm wytwarza za mało insuliny lub nie potrafi jej dobrze wykorzystać. Cukier pozostaje wtedy we krwi."
+    },
+    {
+     "heading": "Jak się ją wykrywa",
+     "body": "Lekarz potwierdza cukrzycę na podstawie badania krwi w laboratorium:\n• Cukier we krwi na czczo: 126 mg/dL (7.0 mmol/L) lub więcej\n• HbA1c: 6.5% lub więcej\n\nHbA1c pokazuje średni poziom cukru we krwi mniej więcej z ostatnich 3 miesięcy. Domowy glukometr nie może potwierdzić cukrzycy."
+    },
+    {
+     "heading": "Jak dobrze z nią żyć",
+     "body": "Zdrowe jedzenie, regularny ruch, odpowiednie leki i regularne kontrole pomagają wielu osobom z cukrzycą żyć długo i aktywnie."
+    }
+   ]
+  },
+  {
+   "id": "signs_diabetes",
+   "title": "Główne objawy cukrzycy",
+   "intro": "Objawy cukrzycy typu 2 mogą narastać powoli przez lata, a wiele osób nie ma ich wcale. Objawy typu 1 mogą pojawić się szybko, w ciągu dni lub tygodni.",
+   "sections": [
+    {
+     "heading": "Częste objawy",
+     "body": "• Bardzo silne pragnienie\n• Częstsze oddawanie moczu\n• Bardzo silny głód, nawet po jedzeniu\n• Duże zmęczenie\n• Niewyraźne widzenie\n• Rany, które się nie goją\n• Częste infekcje\n• Utrata wagi bez odchudzania się"
+    },
+    {
+     "heading": "Kiedy iść do lekarza",
+     "body": "Poproś o badanie cukru we krwi, jeśli zauważysz którykolwiek z tych objawów. Badanie warto zrobić także bez objawów, jeśli w twojej rodzinie występuje cukrzyca lub masz nadwagę."
+    },
+    {
+     "heading": "Natychmiast szukaj pomocy",
+     "body": "Od razu jedź do lekarza lub szpitala, jeśli wysokiemu cukrowi towarzyszą wymioty, ból brzucha, trudności z oddychaniem, oddech o owocowym zapachu lub splątanie."
+    }
+   ]
+  },
+  {
+   "id": "types_diabetes",
+   "title": "Najczęstsze typy cukrzycy",
+   "intro": "Są różne typy cukrzycy. Gdy znasz swój typ, łatwiej tobie i lekarzowi wybrać właściwe leczenie.",
+   "sections": [
+    {
+     "heading": "Typ 1",
+     "body": "Układ odpornościowy atakuje komórki, które wytwarzają insulinę. Choroba często zaczyna się u dzieci i młodych dorosłych, ale może pojawić się w każdym wieku. Osoby z typem 1 potrzebują insuliny codziennie."
+    },
+    {
+     "heading": "Typ 2",
+     "body": "To najczęstszy typ. Organizm nie wykorzystuje dobrze insuliny i może wytwarzać jej za mało. Zdrowe jedzenie, ruch i leki pomagają utrzymać go pod kontrolą."
+    },
+    {
+     "heading": "Cukrzyca w ciąży",
+     "body": "Nazywana też cukrzycą ciążową. Lekarze zwykle zlecają badanie w jej kierunku między 24 a 28 tygodniem ciąży. Często mija po porodzie, ale ryzyko cukrzycy typu 2 w późniejszym życiu jest wyższe."
+    }
+   ]
+  },
+  {
+   "id": "low_blood_sugar",
+   "title": "Niski cukier we krwi: co robić",
+   "intro": "Cukier we krwi poniżej 70 mg/dL (3.9 mmol/L) jest za niski dla większości osób z cukrzycą. Może to szybko stać się niebezpieczne, więc działaj od razu.",
+   "sections": [
+    {
+     "heading": "Objawy niskiego cukru we krwi",
+     "body": "• Drżenie lub pocenie się\n• Szybkie bicie serca\n• Głód\n• Ból lub zawroty głowy\n• Splątanie lub drażliwość"
+    },
+    {
+     "heading": "Zasada 15-15",
+     "body": "• Zjedz lub wypij 15 gramów szybko działającego cukru, na przykład pół szklanki soku owocowego (120 ml), 1 łyżkę stołową cukru lub miodu albo glukozę w tabletkach.\n• Odczekaj 15 minut i zmierz cukier ponownie.\n• Nadal poniżej 70 mg/dL (3.9 mmol/L)? Zrób to jeszcze raz.\n• Gdy wynik jest w normie, zjedz małą przekąskę lub kolejny posiłek.\n\nMałe dzieci potrzebują mniej cukru. Zapytaj lekarza, ile."
+    },
+    {
+     "heading": "Kiedy to nagły przypadek",
+     "body": "Jeśli ktoś straci przytomność, ma drgawki lub nie może przełykać, nie podawaj mu jedzenia ani picia. Natychmiast wezwij pogotowie. Podaj glukagon, jeśli go masz i wiesz, jak go użyć."
+    }
+   ]
+  },
+  {
+   "id": "high_blood_sugar",
+   "title": "Wysoki cukier we krwi: co robić",
+   "intro": "Dla większości osób z cukrzycą cukier we krwi powyżej 180 mg/dL (10.0 mmol/L) jest za wysoki. Jeśli długo pozostaje wysoki, może zaszkodzić organizmowi.",
+   "sections": [
+    {
+     "heading": "Dlaczego rośnie",
+     "body": "• Większy posiłek niż planowany\n• Mniej ruchu niż zwykle\n• Pominięcie leku lub insuliny\n• Choroba\n• Stres"
+    },
+    {
+     "heading": "Co możesz zrobić",
+     "body": "• Pij wodę.\n• Przyjmuj leki zgodnie z zaleceniami lekarza.\n• Zmierz cukier ponownie i zapisz wynik.\n• Idź na spacer, jeśli dobrze się czujesz.\n\nPowyżej 240 mg/dL (13.3 mmol/L) zbadaj mocz na obecność ketonów, jeśli tak zalecił ci lekarz. Nie ćwicz, jeśli masz ketony."
+    },
+    {
+     "heading": "Natychmiast szukaj pomocy",
+     "body": "Wymioty, ból brzucha, trudności z oddychaniem, oddech o owocowym zapachu lub silna senność mogą być objawami poważnego stanu zwanego kwasicą ketonową. Natychmiast jedź do szpitala."
+    }
+   ]
+  },
+  {
+   "id": "test_at_home",
+   "title": "Pomiar cukru we krwi w domu",
+   "intro": "Pomiary w domu pokazują, jak jedzenie, ruch, stres i leki zmieniają poziom cukru we krwi. Lekarz może ci powiedzieć, jak często mierzyć cukier.",
+   "sections": [
+    {
+     "heading": "Jak wykonać pomiar",
+     "body": "• Umyj ręce mydłem i dobrze je osusz.\n• Włóż nowy pasek testowy do glukometru.\n• Nakłuj bok opuszki palca. Tam mniej boli.\n• Przyłóż pasek do kropli krwi i poczekaj na wynik.\n• Zapisz wynik w tej aplikacji."
+    },
+    {
+     "heading": "Dobre pory na pomiar",
+     "body": "• Po przebudzeniu, przed jedzeniem\n• Przed posiłkiem\n• 2 godziny od rozpoczęcia posiłku\n• Przed snem"
+    },
+    {
+     "heading": "Aby wyniki były lepsze",
+     "body": "Sprawdzaj datę ważności pasków testowych i trzymaj je w suchym miejscu. Nigdy nie używaj lancetu ani nakłuwacza wspólnie z inną osobą."
+    },
+    {
+     "heading": "Korzystaj z historii",
+     "body": "Do każdego pomiaru wybierz w aplikacji właściwą sytuację. Dzięki temu zauważysz powtarzające się wzorce i pokażesz je lekarzowi."
+    }
+   ]
+  },
+  {
+   "id": "dietary_advice",
+   "title": "Jedzenie w cukrzycy: porady",
+   "intro": "Nie potrzebujesz specjalnego jedzenia. Proste posiłki, odpowiednia ilość i regularne pory pomagają utrzymać stały poziom cukru we krwi.",
+   "sections": [
+    {
+     "heading": "Metoda talerza",
+     "body": "Weź talerz o średnicy około 9 cali (23 cm):\n• Połowa: warzywa, na przykład zielone warzywa liściaste, papryka, marchew lub fasolka szparagowa\n• Jedna czwarta: białko, na przykład ryba, kurczak, jajka, tofu lub fasola\n• Jedna czwarta: węglowodany z błonnikiem, na przykład brązowy ryż, produkty pełnoziarniste lub owoce"
+    },
+    {
+     "heading": "Tego jedz mniej",
+     "body": "• Słodkie napoje i soki\n• Słodycze i ciasta\n• Białe pieczywo i biały ryż\n• Jedzenie smażone i bardzo słone"
+    },
+    {
+     "heading": "Małe nawyki, które pomagają",
+     "body": "• Pij wodę do posiłków.\n• Nie pomijaj posiłków, jeśli przyjmujesz insulinę lub leki, które mogą powodować niski cukier we krwi.\n• Zmierz cukier 2 godziny po posiłku, aby zobaczyć, jak dane jedzenie na ciebie działa."
+    }
+   ]
+  },
+  {
+   "id": "carb_intake",
+   "title": "Cukrzyca a węglowodany",
+   "intro": "Węglowodany wpływają na cukier we krwi bardziej niż inne składniki jedzenia. Nie musisz z nich rezygnować. Ważne są ich rodzaj i ilość.",
+   "sections": [
+    {
+     "heading": "Gdzie są węglowodany",
+     "body": "• Skrobia: pieczywo, ryż, makaron, ziemniaki, kukurydza\n• Cukier: słodycze, słodkie napoje, owoce, mleko\n• Błonnik: warzywa, fasola, produkty pełnoziarniste, orzechy"
+    },
+    {
+     "heading": "Lepszy wybór",
+     "body": "Wybieraj jedzenie z dużą ilością błonnika, na przykład fasolę, produkty pełnoziarniste i całe owoce. Dzięki błonnikowi cukier wolniej przenika do krwi. Całe owoce są lepsze niż sok."
+    },
+    {
+     "heading": "Liczenie węglowodanów",
+     "body": "Znajdź na etykiecie całkowitą ilość „węglowodanów” i sprawdź wielkość porcji. Jeśli przyjmujesz insulinę do posiłków, lekarz lub dietetyk może cię nauczyć, jak dopasować ją do zjadanych węglowodanów."
+    }
+   ]
+  },
+  {
+   "id": "prediabetes",
+   "title": "Czym jest stan przedcukrzycowy",
+   "intro": "W stanie przedcukrzycowym cukier we krwi jest wyższy niż w normie, ale nie na tyle wysoki, by była to cukrzyca. To ostrzeżenie i nadal możesz dużo zrobić.",
+   "sections": [
+    {
+     "heading": "Wartości",
+     "body": "• Cukier we krwi na czczo: od 100 do 125 mg/dL (od 5.6 do 6.9 mmol/L)\n• HbA1c: od 5.7% do 6.4%\n\nWiększość osób ze stanem przedcukrzycowym nie ma objawów, więc może go wykazać tylko badanie krwi."
+    },
+    {
+     "heading": "Jak zmniejszyć ryzyko",
+     "body": "W dużym badaniu z udziałem osób o wysokim ryzyku zdrowe jedzenie, więcej ruchu i niewielka utrata wagi zmniejszyły prawdopodobieństwo cukrzycy typu 2 o 58%.\n\n• Jeśli masz nadwagę, spróbuj schudnąć o 5% do 7% swojej wagi.\n• Ruszaj się 150 minut w tygodniu, na przykład po 30 minut szybkiego marszu przez 5 dni."
+    },
+    {
+     "heading": "Co zrobić dalej",
+     "body": "Zapytaj lekarza, jak często należy się badać. Nie pal i staraj się dobrze spać."
+    }
+   ]
+  },
+  {
+   "id": "sick_days",
+   "title": "Gdy chorujesz",
+   "intro": "Przeziębienie, grypa, COVID-19 lub inna infekcja może podnieść cukier we krwi, nawet jeśli jesz mniej. Ustal plan z lekarzem, zanim zachorujesz.",
+   "sections": [
+    {
+     "heading": "Co robić",
+     "body": "• Nie odstawiaj insuliny ani leków, chyba że zaleci to lekarz.\n• Mierz cukier we krwi częściej niż zwykle.\n• Pij dużo wody.\n• Staraj się jeść małe posiłki.\n• Odpoczywaj."
+    },
+    {
+     "heading": "Miej to w domu",
+     "body": "• Wystarczający zapas leków i pasków testowych\n• Paski do oznaczania ketonów, jeśli ich potrzebujesz\n• Coś słodkiego na wypadek niskiego cukru we krwi\n• Numer telefonu do lekarza"
+    },
+    {
+     "heading": "Zadzwoń do lekarza",
+     "body": "• Masz ciągłe wymioty lub biegunkę.\n• Masz gorączkę od 24 godzin.\n• Cukier we krwi pozostaje wysoki lub robi się za niski.\n• Wykryjesz u siebie ketony.\n\nJeśli trudno ci oddychać lub czujesz splątanie, natychmiast jedź do szpitala."
+    }
+   ]
+  },
+  {
+   "id": "complications",
+   "title": "Jak zapobiegać powikłaniom",
+   "intro": "Wysoki cukier we krwi przez wiele lat może uszkodzić naczynia krwionośne i nerwy. Dobra opieka znacznie zmniejsza to ryzyko.",
+   "sections": [
+    {
+     "heading": "Co może ucierpieć",
+     "body": "• Serce i mózg: zawał serca i udar mózgu\n• Oczy: utrata wzroku\n• Nerki: choroba nerek\n• Nerwy i stopy: ból, drętwienie, rany, które wolno się goją\n• Jama ustna: choroba dziąseł"
+    },
+    {
+     "heading": "Jak się chronić",
+     "body": "• Utrzymuj cukier we krwi, ciśnienie krwi i cholesterol w swoim zakresie docelowym.\n• Nie pal.\n• Bądź w ruchu co najmniej 150 minut w tygodniu.\n• Przyjmuj leki zgodnie z zaleceniami lekarza."
+    },
+    {
+     "heading": "Kontrole, o których warto pamiętać",
+     "body": "• Codziennie oglądaj swoje stopy.\n• Badaj oczy co najmniej raz w roku.\n• Zapytaj lekarza o badania nerek.\n• Regularnie chodź do dentysty."
+    }
+   ]
+  },
+  {
+   "id": "break_myths",
+   "title": "Mity o cukrzycy",
+   "intro": "Wiele osób wierzy w nieprawdziwe rzeczy o cukrzycy. Oto fakty.",
+   "sections": [
+    {
+     "heading": "Mit: Cukrzycę powoduje tylko cukier",
+     "body": "Fakt: Sam cukier nie jest przyczyną. Typ 1 zaczyna się, gdy układ odpornościowy atakuje komórki wytwarzające insulinę. W typie 2 znaczenie mają rodzina, waga i mała ilość ruchu. Duża ilość słodkich napojów i tak zwiększa ryzyko."
+    },
+    {
+     "heading": "Mit: Nigdy nie wolno jeść węglowodanów ani słodyczy",
+     "body": "Fakt: Możesz jeść węglowodany w odpowiedniej ilości. Coś małego i słodkiego od czasu do czasu może zmieścić się w zdrowym planie."
+    },
+    {
+     "heading": "Mit: Insulina oznacza twoją porażkę",
+     "body": "Fakt: Cukrzyca typu 2 może się z czasem zmieniać i wiele osób potrzebuje później insuliny. To leczenie, a nie kara."
+    },
+    {
+     "heading": "Mit: Cukrzycę zawsze się czuje",
+     "body": "Fakt: Wiele osób z typem 2 nie ma objawów. Tylko badanie krwi daje pewność."
+    }
+   ]
+  },
+  {
+   "id": "medicines",
+   "title": "Leki na cukrzycę",
+   "intro": "Niektóre osoby oprócz zdrowego jedzenia i ruchu potrzebują leków. Dobiera je lekarz.",
+   "sections": [
+    {
+     "heading": "Często stosowane leki",
+     "body": "• Metformina: często pierwszy lek w typie 2. Wątroba wytwarza mniej cukru, a organizm lepiej wykorzystuje insulinę.\n• Inhibitory SGLT2: pomagają nerkom usuwać cukier z moczem.\n• Leki GLP-1: spowalniają trawienie i mogą zmniejszać głód.\n• Inhibitory DPP-4: pomagają organizmowi wytwarzać więcej insuliny po posiłku.\n• Insulina: potrzebują jej wszystkie osoby z typem 1 i niektóre osoby z typem 2."
+    },
+    {
+     "heading": "Przyjmuj je bezpiecznie",
+     "body": "• Przyjmuj je dokładnie tak, jak zalecił lekarz.\n• Nie odstawiaj ich i nie zmieniaj dawki na własną rękę.\n• Insulina i niektóre tabletki mogą powodować niski cukier we krwi. Zawsze noś przy sobie coś słodkiego."
+    },
+    {
+     "heading": "Porozmawiaj z lekarzem",
+     "body": "Powiedz lekarzowi o skutkach ubocznych i o innych lekach, które przyjmujesz, a także jeśli jesteś w ciąży lub ją planujesz."
+    }
+   ]
+  }
+ ]
+}

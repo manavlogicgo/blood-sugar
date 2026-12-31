@@ -7,9 +7,14 @@ import 'package:blood_sugar_tracker/data/models/premium_plan_model.dart';
 import 'package:blood_sugar_tracker/main.dart';
 import 'package:blood_sugar_tracker/services/ad_service/ad_services.dart';
 import 'package:blood_sugar_tracker/services/ad_service/consent_service.dart';
+import 'package:blood_sugar_tracker/services/analytics/screen_analytics_mixin.dart';
 import 'package:blood_sugar_tracker/services/app_update_service.dart';
+import 'package:blood_sugar_tracker/services/connectivity_service.dart';
 import 'package:blood_sugar_tracker/services/log_event_manager.dart';
 import 'package:blood_sugar_tracker/services/marketing/attribution_service.dart';
+import 'package:blood_sugar_tracker/services/marketing/meta_service.dart';
+import 'package:blood_sugar_tracker/services/notification_permission_service.dart';
+import 'package:blood_sugar_tracker/services/notifications/local_notification_service.dart';
 import 'package:blood_sugar_tracker/services/remote_config_service.dart';
 import 'package:blood_sugar_tracker/theme/app_colors.dart';
 import 'package:blood_sugar_tracker/utils/pref_service.dart';
@@ -17,6 +22,8 @@ import 'package:blood_sugar_tracker/utils/rate_us_prompt.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+// ignore: implementation_imports
+import 'package:google_mobile_ads/src/ump/user_messaging_codec.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_purchase_service.dart';
@@ -43,6 +50,7 @@ Future<void> startApp(
   Map<String, Object> prefs, {
   Map<String, String> remoteConfig = noPaywallBeforeHome,
   bool ownsPremium = false,
+  Duration? playAnswersAfter,
   List<PremiumPlanModel>? plans,
   bool settle = true,
   VoidCallback? beforeHome,
@@ -52,6 +60,10 @@ Future<void> startApp(
     const MethodChannel('blood_sugar_tracker/shortcuts'),
     (call) async => shortcutHandler?.call(call),
   );
+  _answerConsent(tester);
+  _answerNotifications(tester);
+  ConnectivityService.testCheck ??= () async => true;
+  ConnectivityService.startForTest();
   tester.view.physicalSize = const Size(1125, 2436);
   tester.view.devicePixelRatio = 3;
   // The default test font is much wider than Roboto and would overflow rows.
@@ -63,9 +75,11 @@ Future<void> startApp(
   Get.put(ThemeController(), permanent: true);
   final store = FakePurchaseService()..plans = plans ?? fakePlans;
   if (ownsPremium) store.active = [fakePurchase('yearly_pro')];
+  if (playAnswersAfter != null) store.answer = Future.delayed(playAnswersAfter);
   Get.put(PremiumController(store), permanent: true);
   Get.put(TargetRangeController(), permanent: true);
   Get.put(TrackerController(), permanent: true);
+  SystemBackObserver.start();
   await tester.pumpWidget(const BloodSugarApp());
   beforeHome?.call();
   await tester.pump(const Duration(seconds: 2));
@@ -73,18 +87,53 @@ Future<void> startApp(
   settle ? await tester.pumpAndSettle() : await tester.pump();
 }
 
+/// The consent SDK has nothing to ask, unless a test has its own.
+void _answerConsent(WidgetTester tester) {
+  final channel = MethodChannel(
+    'plugins.flutter.io/google_mobile_ads/ump',
+    StandardMethodCodec(UserMessagingCodec()),
+  );
+  final messenger = tester.binding.defaultBinaryMessenger;
+  if (!messenger.checkMockMessageHandler(channel.name, null)) return;
+  messenger.setMockMethodCallHandler(
+    channel,
+    (call) async => switch (call.method.split('#').last) {
+      'canRequestAds' => false,
+      'getConsentStatus' || 'getPrivacyOptionsRequirementStatus' => 0,
+      _ => null,
+    },
+  );
+  addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+}
+
+/// Android has no local notifications, unless a test has its own answers.
+void _answerNotifications(WidgetTester tester) {
+  const channel = MethodChannel('dexterous.com/flutter/local_notifications');
+  final messenger = tester.binding.defaultBinaryMessenger;
+  if (!messenger.checkMockMessageHandler(channel.name, null)) return;
+  messenger.setMockMethodCallHandler(
+    channel,
+    (_) async => throw PlatformException(code: 'none'),
+  );
+  addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+}
+
 void resetApp() {
+  ConnectivityService.resetForTest();
+  MetaService.resetForTest();
   Get.reset();
   shortcutHandler = null;
   ADService.resetForTest();
   AppUpdateService.resetForTest();
   RateUsPrompt.resetForTest();
+  NotificationPermissionService.resetForTest();
+  LocalNotificationService.resetForTest();
   appVersion = '1.0.0';
   ConsentService.canRequestAds = false;
   ConsentService.testDeviceIds = const [];
   ConsentService.privacyOptionsRequired.value = false;
   LogEventManager.onEvent = null;
   AppColors.isDark = false;
-  RemoteConfigService.testValues = {};
+  RemoteConfigService.resetForTest();
   AttributionService.testSource = null;
 }

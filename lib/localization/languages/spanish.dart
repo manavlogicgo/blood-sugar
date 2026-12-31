@@ -17,6 +17,14 @@ const Map<String, String> es = {
   AppStrings.languageOptions: 'Opciones de idioma',
   AppStrings.chooseLanguage: 'Elige tu idioma',
   AppStrings.chooseLanguageDesc: 'Puedes cambiarlo más tarde en Ajustes',
+  AppStrings.skip: 'Omitir',
+  AppStrings.getStarted: 'EMPEZAR',
+  AppStrings.onboardingTitle1: 'Registra tu azúcar fácilmente',
+  AppStrings.onboardingSubtitle1: 'Guarda tus lecturas diarias con el estado de comida y notas en segundos',
+  AppStrings.onboardingTitle2: 'Sigue tendencias y rangos',
+  AppStrings.onboardingSubtitle2: 'Consulta gráficos claros y rangos de estado por color para ver tu progreso',
+  AppStrings.onboardingTitle3: 'Consejos y datos privados',
+  AppStrings.onboardingSubtitle3: 'Explora guías útiles de salud mientras guardas cada registro en tu dispositivo',
   AppStrings.selectUnitTitle: 'Selecciona la unidad de\nazúcar en sangre',
   AppStrings.selectUnitSubtitle:
       'También puedes cambiarla en "Ajustes"\nen cualquier momento',
@@ -43,6 +51,14 @@ const Map<String, String> es = {
   AppStrings.recordSaved: 'Registro guardado',
   AppStrings.recordUpdated: 'Registro actualizado',
   AppStrings.recordDeleted: 'Registro eliminado',
+  AppStrings.badgeAdded: 'Etiqueta añadida',
+  AppStrings.badgeRemoved: 'Etiqueta eliminada',
+  AppStrings.badgeExists: 'Esta etiqueta ya existe',
+  AppStrings.pressBackAgainToExit: 'Presiona atrás de nuevo para salir',
+  AppStrings.noInternetTitle: 'Sin conexión a Internet',
+  AppStrings.noInternetMsg:
+      'Activa el Wi-Fi o los datos móviles para continuar.',
+  AppStrings.stillNoInternet: 'Aún sin conexión a Internet',
   AppStrings.statusLow: 'Bajo',
   AppStrings.statusNormal: 'Normal',
   AppStrings.statusPreDiabetes: 'Prediabetes',
@@ -75,7 +91,7 @@ const Map<String, String> es = {
   AppStrings.version: 'Versión {version}',
   AppStrings.noRecordsToExport: 'Añade al menos 1 registro para exportar',
   AppStrings.goPremium: 'Hazte Premium',
-  AppStrings.premiumCardDesc: 'Quita los anuncios y exporta tus registros',
+  AppStrings.premiumCardDesc: 'Usa toda la aplicación sin anuncios',
   AppStrings.premiumActive: 'Premium está activo',
   AppStrings.premiumActiveDesc: '¡Gracias por tu apoyo!',
   AppStrings.continueBtn: 'CONTINUAR',
@@ -98,8 +114,6 @@ const Map<String, String> es = {
   AppStrings.shortcutUninstall: 'Desinstalar',
   AppStrings.uninstallWaitTitle: '¡Espera! Antes de irte',
   AppStrings.uninstallWaitDesc: 'Esto es lo que perderás si desinstalas:',
-  AppStrings.uninstallRecordsWarning:
-      'Registros guardados que se borrarán de este teléfono: {count}',
   AppStrings.perkTrack: 'Control de azúcar en sangre',
   AppStrings.perkTrackDesc: 'Guarda una medición en segundos',
   AppStrings.perkHistory: 'Gráficos e historial',
@@ -171,7 +185,29 @@ const Map<String, String> es = {
   AppStrings.tagMorning: 'Mañana',
   AppStrings.tagDaytime: 'Durante el día',
   AppStrings.tagEvening: 'Noche',
-  AppStrings.shareText: '¡Controla tu azúcar en sangre fácilmente con {app}!',
+  AppStrings.shareText: '🩸 ¡Controla tu azúcar en sangre fácilmente con {app}!\n\n'
+      'Guarda tus mediciones en segundos, mira tus gráficos e historial y lee guías de salud sencillas.\n\n'
+      'Descarga la aplicación aquí:',
+  AppStrings.articlesUnavailable:
+      'No se pudieron cargar los artículos. Inténtalo de nuevo.',
+
+  // Export
+  AppStrings.reportTitle: 'Informe de azúcar en sangre',
+  AppStrings.reportCreated: 'Creado',
+  AppStrings.reportPeriod: 'Periodo',
+  AppStrings.highest: 'Más alto',
+  AppStrings.lowest: 'Más bajo',
+  AppStrings.reportNumber: 'N.º',
+  AppStrings.date: 'Fecha',
+  AppStrings.time: 'Hora',
+  AppStrings.weekday: 'Día',
+  AppStrings.status: 'Estado',
+  AppStrings.normalRange: 'Rango normal',
+  AppStrings.madeWith: 'Creado con {app}',
+  AppStrings.exportShareText: '📊 Este es mi informe de azúcar en sangre.\n\n'
+      'Creado con {app}. Guarda tus mediciones, mira tus gráficos y comparte un informe como este.\n\n'
+      'Descarga la aplicación aquí:',
+
   AppStrings.updateReady: 'Actualización lista',
   AppStrings.restart: 'Reiniciar',
 };

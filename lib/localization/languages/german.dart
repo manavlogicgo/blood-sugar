@@ -18,6 +18,14 @@ const Map<String, String> de = {
   AppStrings.chooseLanguage: 'Wähle deine Sprache',
   AppStrings.chooseLanguageDesc:
       'Du kannst sie später in den Einstellungen ändern',
+  AppStrings.skip: 'Überspringen',
+  AppStrings.getStarted: 'LOS GEHT\'S',
+  AppStrings.onboardingTitle1: 'Blutzucker einfach erfassen',
+  AppStrings.onboardingSubtitle1: 'Trage deine täglichen Werte mit Mahlzeit und Notizen in Sekunden ein',
+  AppStrings.onboardingTitle2: 'Trends & Bereiche verfolgen',
+  AppStrings.onboardingSubtitle2: 'Sieh dir klare Diagramme und farbige Statusbereiche für deinen Fortschritt an',
+  AppStrings.onboardingTitle3: 'Wissen & private Daten',
+  AppStrings.onboardingSubtitle3: 'Entdecke hilfreiche Gesundheitsinfos und speichere alles sicher auf deinem Gerät',
   AppStrings.selectUnitTitle: 'Wähle die Einheit\nfür den Blutzucker',
   AppStrings.selectUnitSubtitle:
       'Du kannst sie jederzeit\nin den „Einstellungen“ ändern',
@@ -44,6 +52,14 @@ const Map<String, String> de = {
   AppStrings.recordSaved: 'Eintrag gespeichert',
   AppStrings.recordUpdated: 'Eintrag aktualisiert',
   AppStrings.recordDeleted: 'Eintrag gelöscht',
+  AppStrings.badgeAdded: 'Tag hinzugefügt',
+  AppStrings.badgeRemoved: 'Tag entfernt',
+  AppStrings.badgeExists: 'Dieser Tag ist schon vorhanden',
+  AppStrings.pressBackAgainToExit: 'Zum Beenden noch einmal Zurück drücken',
+  AppStrings.noInternetTitle: 'Keine Internetverbindung',
+  AppStrings.noInternetMsg:
+      'Schalte WLAN oder mobile Daten ein, um fortzufahren.',
+  AppStrings.stillNoInternet: 'Immer noch keine Internetverbindung',
   AppStrings.statusLow: 'Niedrig',
   AppStrings.statusNormal: 'Normal',
   AppStrings.statusPreDiabetes: 'Prädiabetes',
@@ -61,6 +77,7 @@ const Map<String, String> de = {
   AppStrings.forUnspecified: 'Für alle nicht festgelegten Situationen',
   AppStrings.specified: 'Festgelegt',
   AppStrings.unitLabel: 'Einheit: {unit}',
+  AppStrings.infoAndKnowledge: 'INFOS UND WISSEN',
   AppStrings.settings: 'Einstellungen',
   AppStrings.more: 'Mehr',
   AppStrings.sugarTargetRange: 'Blutzucker-Zielbereich',
@@ -76,7 +93,7 @@ const Map<String, String> de = {
   AppStrings.noRecordsToExport:
       'Füge mindestens 1 Eintrag zum Exportieren hinzu',
   AppStrings.goPremium: 'Premium holen',
-  AppStrings.premiumCardDesc: 'Werbung entfernen und Einträge exportieren',
+  AppStrings.premiumCardDesc: 'Nutze die ganze App ohne Werbung',
   AppStrings.premiumActive: 'Premium ist aktiv',
   AppStrings.premiumActiveDesc: 'Danke für deine Unterstützung!',
   AppStrings.continueBtn: 'WEITER',
@@ -99,8 +116,6 @@ const Map<String, String> de = {
   AppStrings.shortcutUninstall: 'Deinstallieren',
   AppStrings.uninstallWaitTitle: 'Warte! Bevor du gehst',
   AppStrings.uninstallWaitDesc: 'Das verlierst du, wenn du deinstallierst:',
-  AppStrings.uninstallRecordsWarning:
-      'Gespeicherte Einträge, die von diesem Handy gelöscht werden: {count}',
   AppStrings.perkTrack: 'Blutzucker-Tagebuch',
   AppStrings.perkTrackDesc: 'Messwert in Sekunden speichern',
   AppStrings.perkHistory: 'Diagramme und Verlauf',
@@ -172,8 +187,29 @@ const Map<String, String> de = {
   AppStrings.tagMorning: 'Morgens',
   AppStrings.tagDaytime: 'Tagsüber',
   AppStrings.tagEvening: 'Abends',
-  AppStrings.shareText:
-      'Behalte deinen Blutzucker ganz einfach im Blick mit {app}!',
+  AppStrings.shareText: '🩸 Behalte deinen Blutzucker mit {app} einfach im Blick!\n\n'
+      'Speichere Messwerte in Sekunden, sieh dir Diagramme und Verlauf an und lies einfache Gesundheitsratgeber.\n\n'
+      'Lade die App hier herunter:',
+  AppStrings.articlesUnavailable:
+      'Die Artikel konnten nicht geladen werden. Bitte versuche es noch einmal.',
+
+  // Export
+  AppStrings.reportTitle: 'Blutzuckerbericht',
+  AppStrings.reportCreated: 'Erstellt am',
+  AppStrings.reportPeriod: 'Zeitraum',
+  AppStrings.highest: 'Höchster Wert',
+  AppStrings.lowest: 'Niedrigster Wert',
+  AppStrings.reportNumber: 'Nr.',
+  AppStrings.date: 'Datum',
+  AppStrings.time: 'Uhrzeit',
+  AppStrings.weekday: 'Tag',
+  AppStrings.status: 'Status',
+  AppStrings.normalRange: 'Normalbereich',
+  AppStrings.madeWith: 'Erstellt mit {app}',
+  AppStrings.exportShareText: '📊 Hier ist mein Blutzuckerbericht.\n\n'
+      'Erstellt mit {app}. Speichere deine Messwerte, sieh dir deine Diagramme an und teile einen Bericht wie diesen.\n\n'
+      'Lade die App hier herunter:',
+
   AppStrings.updateReady: 'Update bereit',
   AppStrings.restart: 'Neu starten',
 };

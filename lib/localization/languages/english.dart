@@ -24,6 +24,17 @@ const Map<String, String> en = {
   AppStrings.chooseLanguageDesc: 'You can change it later in Settings',
 
   // Onboarding
+  AppStrings.skip: 'Skip',
+  AppStrings.getStarted: 'GET STARTED',
+  AppStrings.onboardingTitle1: 'Log Blood Sugar Easily',
+  AppStrings.onboardingSubtitle1:
+      'Record your daily readings with meal conditions and notes in seconds',
+  AppStrings.onboardingTitle2: 'Track Trends & Ranges',
+  AppStrings.onboardingSubtitle2:
+      'See clear charts and color-coded status ranges to understand your progress',
+  AppStrings.onboardingTitle3: 'Insights & Private Records',
+  AppStrings.onboardingSubtitle3:
+      'Explore helpful health guides while keeping every record safely on your device',
   AppStrings.selectUnitTitle: 'Select the unit of blood\nsugar concentration',
   AppStrings.selectUnitSubtitle: 'You can also modify it in "Settings"\nat any time',
 
@@ -54,6 +65,13 @@ const Map<String, String> en = {
   AppStrings.recordSaved: 'Record saved',
   AppStrings.recordUpdated: 'Record updated',
   AppStrings.recordDeleted: 'Record deleted',
+  AppStrings.badgeAdded: 'Badge added',
+  AppStrings.badgeRemoved: 'Badge removed',
+  AppStrings.badgeExists: 'This badge already exists',
+  AppStrings.pressBackAgainToExit: 'Press back again to exit',
+  AppStrings.noInternetTitle: 'No internet connection',
+  AppStrings.noInternetMsg: 'Turn on Wi-Fi or mobile data to continue.',
+  AppStrings.stillNoInternet: 'Still no internet connection',
 
   // Status
   AppStrings.statusLow: 'Low',
@@ -98,7 +116,7 @@ const Map<String, String> en = {
 
   // Premium
   AppStrings.goPremium: 'Go Premium',
-  AppStrings.premiumCardDesc: 'Remove ads and export your records',
+  AppStrings.premiumCardDesc: 'Use the whole app without ads',
   AppStrings.premiumActive: 'Premium is active',
   AppStrings.premiumActiveDesc: 'Thank you for your support!',
   AppStrings.continueBtn: 'CONTINUE',
@@ -123,8 +141,6 @@ const Map<String, String> en = {
   AppStrings.shortcutUninstall: 'Uninstall',
   AppStrings.uninstallWaitTitle: 'Wait! Before you go',
   AppStrings.uninstallWaitDesc: 'Here is what you will miss if you uninstall:',
-  AppStrings.uninstallRecordsWarning:
-      'Saved records that will be deleted from this phone: {count}',
   AppStrings.perkTrack: 'Blood sugar tracking',
   AppStrings.perkTrackDesc: 'Save a reading in a few seconds',
   AppStrings.perkHistory: 'Charts and history',
@@ -198,7 +214,29 @@ const Map<String, String> en = {
   AppStrings.tagMorning: 'Morning',
   AppStrings.tagDaytime: 'Daytime',
   AppStrings.tagEvening: 'Evening',
-  AppStrings.shareText: 'Track your blood sugar levels easily with {app}!',
+  AppStrings.shareText: '🩸 Track your blood sugar easily with {app}!\n\n'
+      'Save readings in seconds, see your charts and history, and read simple health guides.\n\n'
+      'Download the app here:',
+  AppStrings.articlesUnavailable:
+      'The articles could not be loaded. Please try again.',
+
+  // Export
+  AppStrings.reportTitle: 'Blood Sugar Report',
+  AppStrings.reportCreated: 'Created',
+  AppStrings.reportPeriod: 'Period',
+  AppStrings.highest: 'Highest',
+  AppStrings.lowest: 'Lowest',
+  AppStrings.reportNumber: 'No.',
+  AppStrings.date: 'Date',
+  AppStrings.time: 'Time',
+  AppStrings.weekday: 'Day',
+  AppStrings.status: 'Status',
+  AppStrings.normalRange: 'Normal range',
+  AppStrings.madeWith: 'Made with {app}',
+  AppStrings.exportShareText: '📊 Here is my blood sugar report.\n\n'
+      'Made with {app}. Save your readings, see your charts and share a report like this.\n\n'
+      'Download the app here:',
+
   AppStrings.updateReady: 'Update ready',
   AppStrings.restart: 'Restart',
 };

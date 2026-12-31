@@ -27,6 +27,9 @@ class AppDate {
   /// Dec 30, 2026
   static DateFormat get full => DateFormat.yMMMd(_locale);
 
+  /// Wed
+  static DateFormat get weekday => DateFormat.E(_locale);
+
   /// Dec 30, 18:01
   static String dateTime(DateTime date) =>
       '${monthDay.format(date)}, ${DateFormat('HH:mm').format(date)}';
