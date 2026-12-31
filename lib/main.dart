@@ -93,33 +93,38 @@ class BloodSugarApp extends StatelessWidget {
             // GetMaterialApp animates changes of its own theme, which rebuilds
             // the whole app on every frame for 200 ms. Applying the theme here
             // instead makes the switch happen in a single frame.
-            return Theme(
-              data: AppTheme.current,
-              child: NoInternetGate(
-                child: ValueListenableBuilder<Color?>(
-                  valueListenable: statusBarBgColor,
-                  child: SafeArea(child: child ?? const SizedBox.shrink()),
-                  builder: (context, requestedColor, safeChild) {
-                    final topColor = requestedColor ?? AppColors.appBackground;
-                    return AnnotatedRegion<SystemUiOverlayStyle>(
-                      value: AppTheme.overlayStyleFor(topColor),
-                      child: ColoredBox(
-                        color: AppColors.appBackground,
-                        child: Stack(
-                          children: [
-                            Positioned(
-                              top: 0,
-                              left: 0,
-                              right: 0,
-                              height: MediaQuery.paddingOf(context).top,
-                              child: ColoredBox(color: topColor),
-                            ),
-                            Positioned.fill(child: safeChild!),
-                          ],
+            // Text can be up to 1.3 times as large as normal, the largest size of
+            // most phones. More does not fit the cards.
+            return MediaQuery.withClampedTextScaling(
+              maxScaleFactor: 1.3,
+              child: Theme(
+                data: AppTheme.current,
+                child: NoInternetGate(
+                  child: ValueListenableBuilder<Color?>(
+                    valueListenable: statusBarBgColor,
+                    child: SafeArea(child: child ?? const SizedBox.shrink()),
+                    builder: (context, requestedColor, safeChild) {
+                      final topColor = requestedColor ?? AppColors.appBackground;
+                      return AnnotatedRegion<SystemUiOverlayStyle>(
+                        value: AppTheme.overlayStyleFor(topColor),
+                        child: ColoredBox(
+                          color: AppColors.appBackground,
+                          child: Stack(
+                            children: [
+                              Positioned(
+                                top: 0,
+                                left: 0,
+                                right: 0,
+                                height: MediaQuery.paddingOf(context).top,
+                                child: ColoredBox(color: topColor),
+                              ),
+                              Positioned.fill(child: safeChild!),
+                            ],
+                          ),
                         ),
-                      ),
-                    );
-                  },
+                      );
+                    },
+                  ),
                 ),
               ),
             );

@@ -105,21 +105,25 @@ class _SelectUnitScreenState extends State<SelectUnitScreen>
             SizedBox(height: gap),
             Obx(() {
               final unit = controller.selectedUnit.value;
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _UnitCircleButton(
-                    label: AppConstant.unitMmol,
-                    selected: unit == AppConstant.unitMmol,
-                    onTap: () => controller.selectUnit(AppConstant.unitMmol),
-                  ),
-                  const SizedBox(width: 24),
-                  _UnitCircleButton(
-                    label: AppConstant.unitMgDl,
-                    selected: unit == AppConstant.unitMgDl,
-                    onTap: () => controller.selectUnit(AppConstant.unitMgDl),
-                  ),
-                ],
+              // Smaller on a very narrow phone.
+              return FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _UnitCircleButton(
+                      label: AppConstant.unitMmol,
+                      selected: unit == AppConstant.unitMmol,
+                      onTap: () => controller.selectUnit(AppConstant.unitMmol),
+                    ),
+                    const SizedBox(width: 24),
+                    _UnitCircleButton(
+                      label: AppConstant.unitMgDl,
+                      selected: unit == AppConstant.unitMgDl,
+                      onTap: () => controller.selectUnit(AppConstant.unitMgDl),
+                    ),
+                  ],
+                ),
               );
             }),
           ],
@@ -163,13 +167,18 @@ class _UnitCircleButton extends StatelessWidget {
                 ]
               : [],
         ),
+        padding: const EdgeInsets.symmetric(horizontal: 14),
         child: Center(
-          child: Text(
-            label,
-            style: TextStyle(
-              color: selected ? AppColors.onAccent : AppColors.secondaryText,
-              fontSize: FontSizes.text22,
-              fontWeight: FontWeight.w700,
+          // Text is larger on a tablet, the circle is not.
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              style: TextStyle(
+                color: selected ? AppColors.onAccent : AppColors.secondaryText,
+                fontSize: FontSizes.text22,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
         ),

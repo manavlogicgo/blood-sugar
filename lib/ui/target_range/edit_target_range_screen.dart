@@ -281,12 +281,14 @@ class _RangeConditionCard extends StatelessWidget {
                   onTap: expanded ? onEdit : null,
                   child: Row(
                     children: [
-                      Text(
-                        title,
-                        style: TextStyle(
-                          color: AppColors.primaryText,
-                          fontSize: FontSizes.text16,
-                          fontWeight: FontWeight.w700,
+                      Flexible(
+                        child: Text(
+                          title,
+                          style: TextStyle(
+                            color: AppColors.primaryText,
+                            fontSize: FontSizes.text16,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
                       if (expanded) ...[

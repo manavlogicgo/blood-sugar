@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -62,11 +64,18 @@ class _LanguageScreenState extends State<LanguageScreen>
             Expanded(
               child: GridView.builder(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
-                  mainAxisExtent: 72,
+                  // Higher for large text and on tablets.
+                  mainAxisExtent: math.max(
+                    72,
+                    MediaQuery.textScalerOf(context)
+                                .scale(FontSizes.text15 + FontSizes.text12) *
+                            1.5 +
+                        14,
+                  ),
                 ),
                 itemCount: controller.languages.length,
                 itemBuilder: (context, index) {

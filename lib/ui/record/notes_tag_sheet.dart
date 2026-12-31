@@ -105,12 +105,14 @@ class _NotesTagSheetContentState extends State<_NotesTagSheetContent> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                AppStrings.notesTitle.tr,
-                style: TextStyle(
-                  color: AppColors.primaryText,
-                  fontSize: FontSizes.text19,
-                  fontWeight: FontWeight.w800,
+              Expanded(
+                child: Text(
+                  AppStrings.notesTitle.tr,
+                  style: TextStyle(
+                    color: AppColors.primaryText,
+                    fontSize: FontSizes.text19,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
               GestureDetector(

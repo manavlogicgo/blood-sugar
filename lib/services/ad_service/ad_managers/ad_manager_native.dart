@@ -54,8 +54,10 @@ class AdManagerNative {
       final ad = await _load(adLabel, unitId, index);
       if (ad == null) continue;
       final state = WidgetsBinding.instance.lifecycleState;
-      // Premium may have started while the ad was loading.
+      // Premium may have started while the ad was loading, or the app open ad
+      // of a return to the app may be on screen.
       if (!ADService.canShowAds ||
+          ADService.isFullScreenAdShowing ||
           (state != null && state != AppLifecycleState.resumed)) {
         ad.dispose();
         return false;

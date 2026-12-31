@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:blood_sugar_tracker/constant/app_strings.dart';
@@ -779,6 +780,34 @@ void main() {
     );
     expect(sdk.events.where((e) => e == 'onboarding_1_view'), hasLength(1));
   });
+
+  for (final openAdShowing in [true, false]) {
+    testWidgets('full native ad, app open ad on screen: $openAdShowing',
+        (tester) async {
+      final sdk = FakeAdsSdk(tester);
+      await startApp(
+        tester,
+        {...homePrefs, 'app_open_count': 5},
+        remoteConfig: adsConfig({}),
+      );
+      final before = sdk.requested.length;
+      bool? shown;
+      unawaited(
+        ADService.showPaywallCloseAd('full_native').then((v) => shown = v),
+      );
+      // The app open ad comes while the native ad is loading.
+      if (openAdShowing) ADService.setFullScreenAdShowing(true);
+      await sdk.pump();
+      expect(sdk.requested.length, greaterThan(before));
+      expect(
+        find.byType(SplashFullNativeAdScreen),
+        openAdShowing ? findsNothing : findsOneWidget,
+      );
+      expect(shown, openAdShowing ? isFalse : isNull);
+      // The lock still belongs to the ad that is on screen.
+      expect(ADService.isFullScreenAdShowing, isTrue);
+    });
+  }
 
   testWidgets('app open ad after coming back, but not from a link',
       (tester) async {

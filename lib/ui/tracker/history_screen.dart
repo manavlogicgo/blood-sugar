@@ -109,14 +109,18 @@ class _HistoryScreenState extends State<HistoryScreen>
                       Icons.arrow_drop_down_rounded,
                       color: AppColors.primaryText,
                     ),
-                    Text(
-                      filter == null
-                          ? AppStrings.allConditions.tr
-                          : filter.labelKey.tr,
-                      style: TextStyle(
-                        color: AppColors.primaryText,
-                        fontSize: FontSizes.text15,
-                        fontWeight: FontWeight.w600,
+                    Flexible(
+                      child: Text(
+                        filter == null
+                            ? AppStrings.allConditions.tr
+                            : filter.labelKey.tr,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: AppColors.primaryText,
+                          fontSize: FontSizes.text15,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 8),

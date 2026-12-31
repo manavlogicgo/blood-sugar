@@ -129,48 +129,55 @@ class _TrackerScreenState extends State<TrackerScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              GestureDetector(
-                                onTap: () {
-                                  LogEventManager.logClick(
-                                    'tracker',
-                                    'condition',
-                                  );
-                                  showConditionPickerSheet(
-                                    context: context,
-                                    selected: filter,
-                                    includeAll: true,
-                                    onSelect: controller.setFilter,
-                                  );
-                                },
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 12,
-                                    vertical: 6,
-                                  ),
-                                  decoration: AppTheme.card(20),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(
-                                        Icons.filter_alt_outlined,
-                                        color: AppColors.secondaryText,
-                                        size: 16,
-                                      ),
-                                      const SizedBox(width: 6),
-                                      Text(
-                                        filter == null
-                                            ? AppStrings.allConditions.tr
-                                            : filter.labelKey.tr,
-                                        style: TextStyle(
-                                          color: AppColors.primaryText,
-                                          fontSize: FontSizes.text13,
-                                          fontWeight: FontWeight.w500,
+                              Flexible(
+                                child: GestureDetector(
+                                  onTap: () {
+                                    LogEventManager.logClick(
+                                      'tracker',
+                                      'condition',
+                                    );
+                                    showConditionPickerSheet(
+                                      context: context,
+                                      selected: filter,
+                                      includeAll: true,
+                                      onSelect: controller.setFilter,
+                                    );
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 6,
+                                    ),
+                                    decoration: AppTheme.card(20),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Icon(
+                                          Icons.filter_alt_outlined,
+                                          color: AppColors.secondaryText,
+                                          size: 16,
                                         ),
-                                      ),
-                                    ],
+                                        const SizedBox(width: 6),
+                                        Flexible(
+                                          child: Text(
+                                            filter == null
+                                                ? AppStrings.allConditions.tr
+                                                : filter.labelKey.tr,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              color: AppColors.primaryText,
+                                              fontSize: FontSizes.text13,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
+                              const SizedBox(width: 8),
                               GestureDetector(
                                 onTap: () {
                                   LogEventManager.logClick('tracker', 'today');
@@ -618,29 +625,34 @@ class _StatCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
-                children: [
-                  Text(
-                    value,
-                    style: TextStyle(
-                      color: AppColors.primaryText,
-                      fontSize: FontSizes.text26,
-                      fontWeight: FontWeight.w800,
-                      height: 1.0,
+              // Large text makes it smaller instead of cutting the unit.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  mainAxisSize: MainAxisSize.min,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Text(
+                      value,
+                      style: TextStyle(
+                        color: AppColors.primaryText,
+                        fontSize: FontSizes.text26,
+                        fontWeight: FontWeight.w800,
+                        height: 1.0,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 5),
-                  Text(
-                    unit,
-                    style: TextStyle(
-                      color: AppColors.secondaryText,
-                      fontSize: FontSizes.text11,
-                      fontWeight: FontWeight.w500,
+                    const SizedBox(width: 5),
+                    Text(
+                      unit,
+                      style: TextStyle(
+                        color: AppColors.secondaryText,
+                        fontSize: FontSizes.text11,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),
@@ -667,12 +679,14 @@ Future<void> _showAverageDaysSheet({
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  AppStrings.averagePeriod.tr,
-                  style: TextStyle(
-                    color: AppColors.primaryText,
-                    fontSize: FontSizes.text19,
-                    fontWeight: FontWeight.w800,
+                Expanded(
+                  child: Text(
+                    AppStrings.averagePeriod.tr,
+                    style: TextStyle(
+                      color: AppColors.primaryText,
+                      fontSize: FontSizes.text19,
+                      fontWeight: FontWeight.w800,
+                    ),
                   ),
                 ),
                 GestureDetector(
@@ -1285,12 +1299,15 @@ class _RecordListCardState extends State<RecordListCard> {
                         ),
                       ),
                     ),
-                    Text(
-                      unit,
-                      style: TextStyle(
-                        color: AppColors.primaryText,
-                        fontSize: FontSizes.text11,
-                        fontWeight: FontWeight.w500,
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        unit,
+                        style: TextStyle(
+                          color: AppColors.primaryText,
+                          fontSize: FontSizes.text11,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ],

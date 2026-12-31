@@ -200,12 +200,16 @@ class _TagEditChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            noteTagLabel(label),
-            style: TextStyle(
-              color: AppColors.primaryText,
-              fontSize: FontSizes.text14,
-              fontWeight: FontWeight.w500,
+          Flexible(
+            child: Text(
+              noteTagLabel(label),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: AppColors.primaryText,
+                fontSize: FontSizes.text14,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
           const SizedBox(width: 8),
