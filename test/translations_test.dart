@@ -7,10 +7,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 
-/// English on purpose: the name on the paywall and the Info part.
+/// English on purpose: the Info part.
 const _englishOnly = {
-  AppStrings.paywallTitle,
-  AppStrings.paywallTitleHighlight,
   AppStrings.infoAndKnowledge,
 };
 

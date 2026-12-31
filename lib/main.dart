@@ -13,7 +13,9 @@ import 'controllers/theme/theme_controller.dart';
 import 'controllers/tracker/tracker_controller.dart';
 import 'localization/app_translations.dart';
 import 'routes/app_pages.dart';
+import 'services/ad_service/ad_managers/revenue_threshold_manager.dart';
 import 'services/analytics/screen_analytics_mixin.dart';
+import 'services/device_info_service.dart';
 import 'services/firebase_service.dart';
 import 'services/marketing/meta_service.dart';
 import 'services/remote_config_service.dart';
@@ -25,12 +27,14 @@ import 'utils/status_bar_color.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  RevenueThresholdManager.startSession();
   // First, so that errors during startup are reported too.
   await FirebaseService.init();
   await FirebaseService.trace('app_init', _initApp);
   ShortcutService.init();
   runApp(const BloodSugarApp());
   unawaited(MetaService.init());
+  unawaited(DeviceInfoService.logOnce());
 }
 
 Future<void> _initApp() async {

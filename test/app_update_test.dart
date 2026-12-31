@@ -67,6 +67,7 @@ class FakePlay extends UpdateStore {
 void main() {
   late FakePlay play;
   late List<String> events;
+  Map<String, dynamic>? lastParams;
 
   setUp(() => play = FakePlay());
   tearDown(resetApp);
@@ -78,8 +79,10 @@ void main() {
     bool settle = true,
   }) async {
     events = [];
-    LogEventManager.onEvent = (name, _) {
-      if (name.contains('_update_')) events.add(name);
+    LogEventManager.onEvent = (name, params) {
+      if (!name.contains('_update_')) return;
+      events.add(name);
+      lastParams = params;
     };
     AppUpdateService.store = play;
     await startApp(
@@ -187,6 +190,11 @@ void main() {
       'soft_update_accepted',
       'soft_update_downloaded',
     ]);
+    expect(lastParams, {
+      'current_version': '1.0.0',
+      'update_type': 'soft',
+      'latest_version': '1.0.1',
+    });
 
     // Only on the first tab.
     await tester.tap(find.byIcon(Icons.settings_outlined));
@@ -204,6 +212,11 @@ void main() {
     await tester.pump();
     AppUpdateService.logIfInstalled();
     expect(events, ['soft_update_installed']);
+    expect(lastParams, {
+      'current_version': '1.0.1',
+      'update_type': 'soft',
+      'from_version': '1.0.0',
+    });
   });
 
   testWidgets('soft: a refused version is not asked again', (tester) async {

@@ -71,7 +71,7 @@ class LogEventManager {
   }) =>
       _logEvent(
         isFirstTime ? firstTimeLanguageSelect : settingsLanguageSelect,
-        {'language_code': languageCode},
+        {'language': languageCode},
       );
 
   static void logLanguageSave({
@@ -80,7 +80,7 @@ class LogEventManager {
   }) =>
       _logEvent(
         isFirstTime ? firstTimeLanguageContinue : settingsLanguageSave,
-        {'language_code': languageCode},
+        {'language': languageCode},
       );
 
   // ── Onboarding ────────────────────────────────────────────────────────────
@@ -168,29 +168,76 @@ class LogEventManager {
       _logEvent('theme_change', {'theme': theme});
   static void logSettingsShareClick() => _logEvent(settingsShareClick);
   static void logSettingsRateClick() => _logEvent(settingsRateClick);
-  static void logFeedbackSubmit() => _logEvent(feedbackSubmitClick);
+  /// [rating] when the user came from the rate us sheet.
+  static void logFeedbackSubmit({required String topic, int? rating}) =>
+      _logEvent(feedbackSubmitClick, {'topic': topic, 'rating': ?rating});
 
   // ── Paywall & Offer Dialog ────────────────────────────────────────────────
-  /// `paywall_plan_select`, `paywall_purchase_success`, ...
-  static void logPaywall(String action, {String? planId, String? reason}) =>
-      _logEvent('paywall_$action', {'plan_id': ?planId, 'reason': ?reason});
+  /// `paywall_plan_select`, `paywall_purchase_success`, ... Plan events get
+  /// `PremiumController.planDetails`.
+  static void logPaywall(String action, [Map<String, dynamic>? params]) =>
+      _logEvent('paywall_$action', params);
 
-  static void logOfferDialog(String action, {String? source}) =>
-      _logEvent('offer_dialog_$action', {'source': ?source});
+  static void logOfferDialog(String action, [Map<String, dynamic>? params]) =>
+      _logEvent('offer_dialog_$action', params);
 
-  /// Standard GA4 purchase, for revenue reports.
-  static void logPurchase({
+  /// Every purchase, also a free trial, where [amount] is 0.
+  static void logPurchaseSuccess({
     required String planId,
+    required String productId,
+    required String purchaseType,
     required double amount,
     required String currency,
-    String? transactionId,
+    required bool isTrial,
+    required String source,
   }) {
-    onEvent?.call('purchase', {'plan_id': planId});
+    final params = {
+      'plan_id': planId,
+      'product_id': productId,
+      'purchase_type': purchaseType,
+      'coins': 0, // The app sells no coins.
+      'is_trial': isTrial,
+      'source': source,
+    };
+    onEvent?.call(
+      'purchase_success',
+      {...params, 'value': amount, 'currency': currency},
+    );
     FirebaseService.logRevenue(
-      'purchase',
+      'purchase_success',
       value: amount,
       currency: currency,
-      params: {'plan_id': planId, 'transaction_id': ?transactionId},
+      params: params,
+    );
+  }
+
+  /// Standard GA4 purchase, for revenue reports. Only when money was paid.
+  static void logPurchase({
+    required String planId,
+    required String productId,
+    required String planType,
+    required double amount,
+    required String currency,
+    required String source,
+    String? transactionId,
+  }) {
+    final params = {
+      'plan_id': planId,
+      'plan_type': planType,
+      'source': source,
+    };
+    onEvent?.call('purchase', {
+      ...params,
+      'value': amount,
+      'currency': currency,
+      'transaction_id': ?transactionId,
+    });
+    FirebaseService.logPurchase(
+      productId: productId,
+      amount: amount,
+      currency: currency,
+      transactionId: transactionId,
+      params: params,
     );
   }
 
@@ -201,9 +248,9 @@ class LogEventManager {
 
   static void logRateUsSheetShow() => _logEvent(rateUsSheetShow);
   static void logRateUsStarSelect(int stars) =>
-      _logEvent(rateUsStarSelect, {'stars': stars});
+      _logEvent(rateUsStarSelect, {'star_count': stars});
   static void logRateUsSubmit(int stars) =>
-      _logEvent(rateUsSubmitClick, {'stars': stars});
+      _logEvent(rateUsSubmitClick, {'star_count': stars});
 
   // ── Ads ───────────────────────────────────────────────────────────────────
   // Every step of an ad is logged on three levels:
@@ -347,9 +394,15 @@ class LogEventManager {
       currency: currency,
       params: params,
     );
-    if (RevenueThresholdManager.add(revenue) case (:final event, :final value)) {
-      onEvent?.call(event, {'value': value, 'currency': currency});
-      FirebaseService.logRevenue(event, value: value, currency: currency);
+    if (RevenueThresholdManager.add(revenue, format)
+        case (:final event, :final value, :final params)) {
+      onEvent?.call(event, {...params, 'value': value, 'currency': currency});
+      FirebaseService.logRevenue(
+        event,
+        value: value,
+        currency: currency,
+        params: params,
+      );
     }
   }
 }

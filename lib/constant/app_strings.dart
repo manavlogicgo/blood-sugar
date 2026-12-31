@@ -18,7 +18,6 @@ class AppStrings {
   static const String exitMsg = 'exit_msg';
 
   // Splash
-  static const String welcomeBack = 'welcome_back';
   static const String bloodSugar = 'blood_sugar';
 
   // Language
@@ -101,44 +100,16 @@ class AppStrings {
 
   // Premium
   static const String goPremium = 'go_premium';
-  static const String paywallTitle = 'paywall_title';
-  static const String paywallTitleHighlight = 'paywall_title_highlight';
-  static const String premiumDesc = 'premium_desc';
   static const String premiumCardDesc = 'premium_card_desc';
   static const String premiumActive = 'premium_active';
   static const String premiumActiveDesc = 'premium_active_desc';
-  static const String benefitNoAds = 'benefit_no_ads';
-  static const String benefitExport = 'benefit_export';
-  static const String benefitShare = 'benefit_share';
-  static const String planYearly = 'plan_yearly';
-  static const String planMonthly = 'plan_monthly';
-  static const String planLifetime = 'plan_lifetime';
-  static const String planPerMonth = 'plan_per_month';
-  static const String planMonthlyDesc = 'plan_monthly_desc';
-  static const String planLifetimeDesc = 'plan_lifetime_desc';
-  static const String savePercent = 'save_percent';
-  static const String termsYearly = 'terms_yearly';
-  static const String termsMonthly = 'terms_monthly';
-  static const String termsLifetime = 'terms_lifetime';
   static const String continueBtn = 'continue_btn';
   static const String pleaseWait = 'please_wait';
   static const String loadingAd = 'loading_ad';
   static const String adPrivacyOptions = 'ad_privacy_options';
-  static const String restorePurchase = 'restore_purchase';
   static const String manageSubscription = 'manage_subscription';
   static const String retry = 'retry';
-  static const String offerTitle = 'offer_title';
-  static const String offerDesc = 'offer_desc';
-  static const String claimOffer = 'claim_offer';
   static const String noThanks = 'no_thanks';
-  static const String featureExport = 'feature_export';
-  static const String featureShare = 'feature_share';
-  static const String featureCancel = 'feature_cancel';
-  static const String perYear = 'per_year';
-  static const String perMonth = 'per_month';
-  static const String offerBadge = 'offer_badge';
-  static const String offerTitleHighlight = 'offer_title_highlight';
-  static const String offerEndsIn = 'offer_ends_in';
   static const String purchaseFailed = 'purchase_failed';
   static const String purchasePending = 'purchase_pending';
   static const String premiumRestored = 'premium_restored';

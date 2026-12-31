@@ -8,6 +8,7 @@ import '../../controllers/settings/settings_controller.dart';
 import '../../controllers/tracker/tracker_controller.dart';
 import '../../routes/app_routes.dart';
 import '../../services/ad_service/ad_label_key.dart';
+import '../../services/ad_service/ad_services.dart';
 import '../../services/ad_service/consent_service.dart';
 import '../../services/ad_service/dynamic_ad_widget.dart';
 import '../../services/log_event_manager.dart';
@@ -156,7 +157,7 @@ class SettingsScreen extends StatelessWidget {
                                   'settings',
                                   'ad_privacy',
                                 );
-                                ConsentService.showPrivacyOptions();
+                                ADService.showPrivacyOptions();
                               },
                             ),
                           ],

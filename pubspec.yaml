@@ -1,5 +1,5 @@
 name: blood_sugar_tracker
-description: "Blood Sugar Tracker & Knowledge App built in Flutter."
+description: "Blood Sugar & Diabetes App built in Flutter."
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -53,4 +53,5 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/images/logo.webp
     - assets/images/paywall/paywall_hero.webp

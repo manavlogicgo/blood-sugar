@@ -66,6 +66,13 @@ private class AppNativeAdFactory(
 
         val textColor = color("text", Color.BLACK)
         val subTextColor = color("subText", Color.DKGRAY)
+        val buttonColor = color("button", 0xFF0663EC.toInt())
+        val buttonTextColor = color("buttonText", Color.WHITE)
+
+        adView.findViewById<TextView>(R.id.ad_badge).let {
+            it.background?.mutate()?.setTint(buttonColor)
+            it.setTextColor(buttonTextColor)
+        }
 
         adView.findViewById<TextView>(R.id.ad_headline).let {
             it.text = nativeAd.headline
@@ -82,10 +89,10 @@ private class AppNativeAdFactory(
 
         adView.findViewById<Button>(R.id.ad_call_to_action).let {
             it.text = nativeAd.callToAction
-            it.setTextColor(color("buttonText", Color.WHITE))
+            it.setTextColor(buttonTextColor)
             // Same look as the app's own buttons (common_button.dart).
             it.background = GradientDrawable().apply {
-                setColor(color("button", 0xFF0663EC.toInt()))
+                setColor(buttonColor)
                 cornerRadius =
                     dp(if (layoutId == R.layout.list_tile_native_ad) 8f else 12f)
             }

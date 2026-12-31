@@ -18,7 +18,7 @@ void main() {
   test('analytics params are strings or numbers', () {
     expect(
       FirebaseService.analyticsParams({'enabled': true, 'count': 3, 'x': null}),
-      {'enabled': 'true', 'count': 3},
+      {'enabled': 1, 'count': 3},
     );
   });
 

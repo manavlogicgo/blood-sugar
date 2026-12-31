@@ -48,7 +48,7 @@ class _UninstallReasonScreenState extends State<UninstallReasonScreen>
     LogEventManager.logClick(
       analyticsScreenName,
       'reason',
-      {'reason': reason.id},
+      {'reason': reason.id, 'index': UninstallReason.values.indexOf(reason)},
     );
     setState(() => _selected = reason);
   }

@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- For the network type in the device_info event. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <application
-        android:label="Blood Sugar Tracker"
+        android:label="Blood Sugar &amp; Diabetes App"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <!-- AdMob App ID (Google official TEST ID — replace with your live App ID for release) -->

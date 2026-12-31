@@ -6,6 +6,8 @@ class AppAssets {
   static const String iconsDir = 'assets/icons/';
   static const String animationsDir = 'assets/animations/';
 
+  static const String logo = '${imagesDir}logo.webp';
+
   // Paywall picture
   static const String paywallHero = '${paywallDir}paywall_hero.webp';
 }

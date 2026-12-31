@@ -10,6 +10,7 @@ import 'package:blood_sugar_tracker/services/ad_service/ad_managers/revenue_thre
 import 'package:blood_sugar_tracker/services/ad_service/ad_services.dart';
 import 'package:blood_sugar_tracker/services/ad_service/consent_service.dart';
 import 'package:blood_sugar_tracker/services/log_event_manager.dart';
+import 'package:blood_sugar_tracker/services/firebase_service.dart';
 import 'package:blood_sugar_tracker/services/remote_config_service.dart';
 import 'package:blood_sugar_tracker/ui/splash/splash_full_native_ad_screen.dart';
 import 'package:blood_sugar_tracker/utils/pref_service.dart';
@@ -343,20 +344,39 @@ void main() {
   test('ad revenue gives an event each time the amount is reached', () async {
     const key = 'repeatable_lifetime_revenue_values';
     await useConfig({key: '0.01'});
-    expect(RevenueThresholdManager.add(0.004), isNull);
-    expect(RevenueThresholdManager.add(0.004), isNull);
-    final first = RevenueThresholdManager.add(0.004)!;
+    expect(RevenueThresholdManager.add(0.004, AdFormat.native), isNull);
+    expect(RevenueThresholdManager.add(0.004, AdFormat.native), isNull);
+    final first = RevenueThresholdManager.add(0.004, AdFormat.native)!;
     expect(first.event, 'Total_Ads_Revenue_0_01');
     expect(first.value, closeTo(0.012, 1e-9));
+    expect(first.params, {
+      'total_session_ad_value': first.value,
+      'ad_impression_count': 3,
+      'rewarded_count': 0,
+      'interstitial_count': 0,
+      'app_open_count': 0,
+      'banner_count': 3,
+      'session_duration': isA<int>(),
+      'triggered_milestone': 0.01,
+      'total_lifetime_revenue': first.value,
+      'revenue_updated_time': isA<int>(),
+    });
+    // Nothing is dropped on the way to Firebase.
+    expect(FirebaseService.analyticsParams(first.params), hasLength(10));
 
     // Starts again from zero; one good ad is enough.
-    expect(RevenueThresholdManager.add(0.004), isNull);
-    expect(RevenueThresholdManager.add(0.05)!.value, closeTo(0.054, 1e-9));
+    expect(RevenueThresholdManager.add(0.004, AdFormat.native), isNull);
+    final second = RevenueThresholdManager.add(0.05, AdFormat.appOpen)!;
+    expect(second.value, closeTo(0.054, 1e-9));
+    // Counts and the lifetime sum go on.
+    expect(second.params['ad_impression_count'], 5);
+    expect(second.params['app_open_count'], 1);
+    expect(second.params['total_lifetime_revenue'], closeTo(0.066, 1e-9));
 
     // Yesterday's rest does not count.
     await PrefService.setValue(PrefService.adRevenueDate, '2020-01-01');
     await PrefService.setValue(PrefService.adRevenueToday, 0.009);
-    expect(RevenueThresholdManager.add(0.004), isNull);
+    expect(RevenueThresholdManager.add(0.004, AdFormat.native), isNull);
 
     for (final (raw, amount) in [
       ('0.012', 0.012),
@@ -369,7 +389,7 @@ void main() {
       expect(RemoteConfigService.revenueMilestone, amount, reason: raw);
     }
     RemoteConfigService.testValues = {key: '1'};
-    expect(RevenueThresholdManager.add(2)!.event, 'Total_Ads_Revenue_1');
+    expect(RevenueThresholdManager.add(2, AdFormat.native)!.event, 'Total_Ads_Revenue_1');
   });
 
   test('new and returning users can have different ads', () async {
@@ -438,10 +458,11 @@ void main() {
       'currencyCode': 'USD',
     });
     // Taichi event, with the same money.
-    expect(sdk.paramsOf['Total_Ads_Revenue_0_01'], {
-      'value': 0.12,
-      'currency': 'USD',
-    });
+    final taichi = sdk.paramsOf['Total_Ads_Revenue_0_01']!;
+    expect(taichi, containsPair('value', 0.12));
+    expect(taichi, containsPair('currency', 'USD'));
+    expect(taichi, containsPair('interstitial_count', 1));
+    expect(taichi, hasLength(12));
     await sdk.closeAd();
     expect(continued, 2);
     expect(sdk.adEvents, [

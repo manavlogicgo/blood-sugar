@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 
 import 'app_harness.dart';
+import 'published_config.dart';
 
 /// The in-app paywall with [flow], and none before home.
 Map<String, String> inappFlow(String flow) => {
@@ -84,9 +85,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(Get.currentRoute, AppRoutes.home);
 
-    RemoteConfigService.testValues = inappFlow(
+    RemoteConfigService.testValues = {
+      ...publishedPaywall,
+      ...inappFlow(
       '$offerOnClose, "special_offer_show_close_button": false',
-    );
+      ),
+    };
     await openOffer();
     await tester.pump(const Duration(seconds: 5));
     expect(offerClose, findsNothing);

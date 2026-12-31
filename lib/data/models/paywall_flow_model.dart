@@ -1,4 +1,3 @@
-import 'premium_plan_model.dart';
 import 'remote_json.dart';
 
 /// What opened the paywall.
@@ -112,48 +111,4 @@ class PaywallFlowConfig {
   final Map<PaywallEntry, PaywallFlow> _flows;
 
   PaywallFlow operator [](PaywallEntry entry) => _flows[entry]!;
-}
-
-/// Remote Config `<source>_paywall_config_v1_0_1`: which plans, in what order.
-/// Prices always come from Google Play.
-class PaywallConfig {
-  const PaywallConfig._(this.plans, this.defaultPlan);
-
-  final List<PremiumPlanType> plans;
-  final PremiumPlanType defaultPlan;
-
-  static const _listed = {
-    'yearly': PremiumPlanType.yearly,
-    'monthly': PremiumPlanType.monthly,
-    'lifetime': PremiumPlanType.lifetime,
-  };
-
-  factory PaywallConfig.fromJson(Map<String, dynamic> json) {
-    final asked = json['plans'];
-    final plans = <PremiumPlanType>{
-      if (asked is List)
-        for (final name in asked) ?_listed[name],
-    }.toList();
-    if (plans.isEmpty) plans.addAll(_listed.values);
-    final selected = _listed[json['default_selected_plan']];
-    return PaywallConfig._(
-      plans,
-      plans.contains(selected) ? selected! : plans.first,
-    );
-  }
-}
-
-/// Remote Config `<source>_offer_dialog_config_v1_0_1`.
-class OfferConfig {
-  OfferConfig.fromJson(Map<String, dynamic> json)
-    : enabled = json.flag('enabled', true),
-      timerSeconds = json.whole(
-        'timer_duration_seconds',
-        3600,
-        min: 60,
-        max: 86400,
-      );
-
-  final bool enabled;
-  final int timerSeconds;
 }

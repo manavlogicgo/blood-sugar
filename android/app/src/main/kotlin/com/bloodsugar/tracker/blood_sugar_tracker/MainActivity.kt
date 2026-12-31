@@ -62,6 +62,20 @@ class MainActivity : FlutterActivity() {
                 result.notImplemented()
             }
         }
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "blood_sugar_tracker/device_info",
+        ).setMethodCallHandler { call, result ->
+            if (call.method != "getDeviceInfo") {
+                result.notImplemented()
+                return@setMethodCallHandler
+            }
+            try {
+                result.success(DeviceInfo.read(this))
+            } catch (e: Exception) {
+                result.error("failed", e.message, null)
+            }
+        }
     }
 
     override fun onNewIntent(intent: Intent) {

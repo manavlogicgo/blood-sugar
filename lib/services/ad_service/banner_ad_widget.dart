@@ -3,6 +3,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'ad_format.dart';
 import 'ad_helper.dart';
+import 'ad_shimmer.dart';
 import 'inline_ad_state.dart';
 
 /// Banner ad. Remote Config `layout`: adaptive (default), standard, large,
@@ -28,10 +29,8 @@ class _BannerAdWidgetState extends InlineAdState<BannerAdWidget> {
   AdFormat get format => AdFormat.banner;
 
   @override
-  double get placeholderHeight => _fixedSize?.height.toDouble() ?? 60;
-
-  @override
-  double get radius => 0;
+  Widget get placeholder =>
+      BannerAdShimmer(height: _fixedSize?.height.toDouble() ?? 60);
 
   Future<AdSize> _size() async {
     final fixed = _fixedSize;

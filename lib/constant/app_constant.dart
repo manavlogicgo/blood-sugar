@@ -9,10 +9,17 @@ import '../services/ad_service/ad_services.dart';
 import 'app_strings.dart';
 
 const String appFontFamily = 'Roboto';
-const String appName = 'Blood Sugar Tracker';
+
+/// Never translated. The launcher name is in AndroidManifest.xml and Info.plist.
+const String appName = 'Blood Sugar & Diabetes App';
 
 String appVersion = '1.0.0';
 String dynamicAppVersion = '1.0.0';
+
+/// To see the consent message outside Europe: put the ID of the phone here.
+/// The app prints it in Logcat ("addTestDeviceHashedId"); an emulator can use
+/// any text. The message then comes on every start. Debug builds only.
+const List<String> consentTestDeviceIds = [];
 
 /// The installed package: the store page of any other ID does not exist.
 String appPackageName = 'com.bloodsugar.tracker.blood_sugar_tracker';
@@ -37,7 +44,6 @@ const Transition appDefaultTransition = Transition.noTransition;
 class AppConstant {
   AppConstant._();
 
-  static const String appName = 'Blood Sugar Tracker';
   static String get appVersion => _currentAppVersion();
 
   static String get playStoreWebUrl =>

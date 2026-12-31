@@ -3,6 +3,7 @@ import 'package:blood_sugar_tracker/controllers/premium/premium_controller.dart'
 import 'package:blood_sugar_tracker/controllers/target_range/target_range_controller.dart';
 import 'package:blood_sugar_tracker/controllers/theme/theme_controller.dart';
 import 'package:blood_sugar_tracker/controllers/tracker/tracker_controller.dart';
+import 'package:blood_sugar_tracker/data/models/premium_plan_model.dart';
 import 'package:blood_sugar_tracker/main.dart';
 import 'package:blood_sugar_tracker/services/ad_service/ad_services.dart';
 import 'package:blood_sugar_tracker/services/ad_service/consent_service.dart';
@@ -19,6 +20,7 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_purchase_service.dart';
+import 'published_config.dart';
 
 const homePrefs = <String, Object>{
   'is_language_done': true,
@@ -41,9 +43,11 @@ Future<void> startApp(
   Map<String, Object> prefs, {
   Map<String, String> remoteConfig = noPaywallBeforeHome,
   bool ownsPremium = false,
+  List<PremiumPlanModel>? plans,
   bool settle = true,
+  VoidCallback? beforeHome,
 }) async {
-  RemoteConfigService.testValues = remoteConfig;
+  RemoteConfigService.testValues = {...publishedPaywall, ...remoteConfig};
   tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
     const MethodChannel('blood_sugar_tracker/shortcuts'),
     (call) async => shortcutHandler?.call(call),
@@ -57,12 +61,13 @@ Future<void> startApp(
   SharedPreferences.setMockInitialValues(prefs);
   await PrefService.init();
   Get.put(ThemeController(), permanent: true);
-  final store = FakePurchaseService();
-  if (ownsPremium) store.active = [fakePurchase('premium_yearly')];
+  final store = FakePurchaseService()..plans = plans ?? fakePlans;
+  if (ownsPremium) store.active = [fakePurchase('yearly_pro')];
   Get.put(PremiumController(store), permanent: true);
   Get.put(TargetRangeController(), permanent: true);
   Get.put(TrackerController(), permanent: true);
   await tester.pumpWidget(const BloodSugarApp());
+  beforeHome?.call();
   await tester.pump(const Duration(seconds: 2));
   // Splash animates for ever, so a test that waits there cannot settle.
   settle ? await tester.pumpAndSettle() : await tester.pump();
@@ -76,6 +81,8 @@ void resetApp() {
   RateUsPrompt.resetForTest();
   appVersion = '1.0.0';
   ConsentService.canRequestAds = false;
+  ConsentService.testDeviceIds = const [];
+  ConsentService.privacyOptionsRequired.value = false;
   LogEventManager.onEvent = null;
   AppColors.isDark = false;
   RemoteConfigService.testValues = {};

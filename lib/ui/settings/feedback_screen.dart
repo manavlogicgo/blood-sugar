@@ -48,7 +48,7 @@ class _FeedbackScreenState extends State<FeedbackScreen>
       AppToast.show(AppStrings.feedbackEmpty.tr);
       return;
     }
-    LogEventManager.logFeedbackSubmit();
+    LogEventManager.logFeedbackSubmit(topic: _topic.id, rating: _stars);
     FocusScope.of(context).unfocus();
     setState(() => _sending = true);
     final saved = await FeedbackService.saveFeedback(

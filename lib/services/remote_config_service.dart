@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../data/models/firebase_ad_config_model.dart';
 import '../data/models/language_model.dart';
+import '../data/models/paywall_config_model.dart';
 import '../data/models/paywall_flow_model.dart';
 import '../data/models/rate_us_config_model.dart';
 import '../data/models/update_config_model.dart';
@@ -41,6 +42,10 @@ class RemoteConfigService {
 
   static PaywallConfig get paywall =>
       _read('paywall_config', PaywallConfig.fromJson);
+
+  /// The key [paywall] is read from, for events.
+  static String get paywallKey =>
+      '${AttributionService.source.name}_paywall_config_$_version';
 
   static OfferConfig get offer =>
       _read('offer_dialog_config', OfferConfig.fromJson);

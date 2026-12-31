@@ -9,7 +9,6 @@ import '../../constant/app_strings.dart';
 import '../../constant/font_sizes.dart';
 import '../../controllers/premium/premium_controller.dart';
 import '../../data/models/paywall_flow_model.dart';
-import '../../data/models/premium_plan_model.dart';
 import '../../routes/app_routes.dart';
 import '../../services/ad_service/ad_services.dart';
 import '../../services/analytics/analytics_screen.dart';
@@ -20,7 +19,9 @@ import '../../services/remote_config_service.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/pref_service.dart';
 import '../../utils/status_bar_color.dart';
+import 'paywall_buy_section.dart';
 import 'paywall_hero.dart';
+import 'paywall_texts.dart';
 import 'premium_button.dart';
 import 'premium_offer_dialog.dart';
 
@@ -52,10 +53,13 @@ class _PaywallScreenState extends State<PaywallScreen>
     'flow_source': _entry.name,
     'install_source': AttributionService.source.name,
     'paywall_type': _flow.paywallType,
+    'paywall_id': RemoteConfigService.paywall.id,
+    'rc_key': RemoteConfigService.paywallKey,
   };
 
   @override
   void initState() {
+    controller.paywallSource = _entry;
     super.initState();
     // After the first frame: loading changes state that build listens to.
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -87,12 +91,17 @@ class _PaywallScreenState extends State<PaywallScreen>
 
   /// Nobody may get stuck because Google Play has no plans to sell.
   bool get _nothingToBuy =>
-      controller.plans.isEmpty && !controller.isLoadingPlans.value;
+      controller.paywallPlans.isEmpty &&
+      controller.viewAllPlans.isEmpty &&
+      !controller.isLoadingPlans.value;
 
-  Future<void> _close() async {
+  Future<void> _close([BackSource source = BackSource.button]) async {
     if (_closing || !_canClose) return;
     _closing = true;
-    LogEventManager.logPaywall('close_click');
+    LogEventManager.logPaywall('close_click', {
+      'source': source.name,
+      'paywall_source': _entry.name,
+    });
     if (_flow.openOfferOnClose && controller.shouldShowOffer) {
       await controller.markOfferShown();
       // The status bar strip is outside the dialog's dark barrier.
@@ -108,7 +117,8 @@ class _PaywallScreenState extends State<PaywallScreen>
         return;
       }
     }
-    final firstCloseAd = _entry == PaywallEntry.inapp &&
+    final firstCloseAd =
+        _entry == PaywallEntry.inapp &&
         _flow.adsOnCloseFirstTime &&
         !PrefService.getBool(
           PrefService.paywallCloseAdShown,
@@ -140,61 +150,63 @@ class _PaywallScreenState extends State<PaywallScreen>
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
         if (_flow.blockSystemBack && !controller.isPremium.value) return;
-        _close();
+        _close(BackSource.system);
       },
       child: StatusBarColor(
         color: AppColors.paywallHeroBackground,
-        child: Scaffold(
-          backgroundColor: AppColors.appBackground,
-          body: Obx(() {
-            final premium = controller.isPremium.value;
-            return Column(
-              children: [
-                // Only this part scrolls; plans and the button stay visible.
-                Expanded(
-                  child: Stack(
-                    children: [
-                      LayoutBuilder(
-                        builder: (_, constraints) => SingleChildScrollView(
-                          physics: const ClampingScrollPhysics(),
-                          child: _Top(
-                            isPremium: premium,
-                            // The picture takes what the text leaves free.
-                            heroHeight: (constraints.maxHeight - 181.h).clamp(
-                              130.h,
-                              280.h,
+        child: PaywallDirection(
+          child: Scaffold(
+            backgroundColor: AppColors.appBackground,
+            body: Obx(() {
+              final premium = controller.isPremium.value;
+              // The texts may arrive from Remote Config together with the plans.
+              controller.isLoadingPlans.value;
+              return Column(
+                children: [
+                  // Only this part scrolls; plans and the button stay visible.
+                  Expanded(
+                    child: Stack(
+                      children: [
+                        LayoutBuilder(
+                          builder: (_, constraints) => SingleChildScrollView(
+                            physics: const ClampingScrollPhysics(),
+                            child: _Top(
+                              isPremium: premium,
+                              // The picture takes what the text leaves free.
+                              heroHeight: (constraints.maxHeight - 181.h).clamp(
+                                130.h,
+                                280.h,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      if (_showCloseButton)
-                        Positioned(
-                          top: 4.h,
-                          right: 8.w,
-                          child: _CloseButton(
-                            onTap: _close,
+                        if (_showCloseButton)
+                          Positioned(
+                            top: 4.h,
+                            right: 8.w,
+                            child: _CloseButton(onTap: _close),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 4.h),
-                  child: premium
-                      ? PremiumButton(
-                          text: AppStrings.manageSubscription.tr,
-                          onTap: () {
-                            LogEventManager.logPaywall('manage_click');
-                            openExternalUrl(
-                              AppConstant.manageSubscriptionsUrl,
-                            );
-                          },
-                        )
-                      : _BuySection(controller: controller),
-                ),
-              ],
-            );
-          }),
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 4.h),
+                    child: premium
+                        ? PremiumButton(
+                            text: paywallStatus(AppStrings.manageSubscription),
+                            onTap: () {
+                              LogEventManager.logPaywall('manage_click');
+                              openExternalUrl(
+                                AppConstant.manageSubscriptionsUrl,
+                              );
+                            },
+                          )
+                        : PaywallBuySection(controller: controller),
+                  ),
+                ],
+              );
+            }),
+          ),
         ),
       ),
     );
@@ -208,7 +220,7 @@ class _CloseButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      tooltip: AppStrings.close.tr,
+      tooltip: paywallStatus(AppStrings.close),
       onPressed: onTap,
       icon: Container(
         width: 30.r,
@@ -232,6 +244,10 @@ class _Top extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final config = RemoteConfigService.paywall;
+    final title = remoteText(config.text('screen_title'));
+    // The last word is colored.
+    final lastWord = title.lastIndexOf(' ') + 1;
     return Stack(
       children: [
         PaywallHero(height: heroHeight),
@@ -243,10 +259,10 @@ class _Top extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 child: Text.rich(
                   TextSpan(
-                    text: '${AppStrings.paywallTitle.tr} ',
+                    text: title.substring(0, lastWord),
                     children: [
                       TextSpan(
-                        text: AppStrings.paywallTitleHighlight.tr,
+                        text: title.substring(lastWord),
                         style: TextStyle(color: AppColors.accent),
                       ),
                     ],
@@ -261,8 +277,8 @@ class _Top extends StatelessWidget {
               SizedBox(height: 2.h),
               Text(
                 isPremium
-                    ? AppStrings.premiumActiveDesc.tr
-                    : AppStrings.premiumDesc.tr,
+                    ? paywallStatus(AppStrings.premiumActiveDesc)
+                    : remoteText(config.text('screen_subtitle')),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: AppColors.secondaryText,
@@ -270,19 +286,8 @@ class _Top extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 10.h),
-              // Only list what premium really unlocks in the app.
-              _BenefitRow(
-                icon: Icons.block_rounded,
-                text: AppStrings.benefitNoAds.tr,
-              ),
-              _BenefitRow(
-                icon: Icons.file_download_outlined,
-                text: AppStrings.benefitExport.tr,
-              ),
-              _BenefitRow(
-                icon: Icons.share_rounded,
-                text: AppStrings.benefitShare.tr,
-              ),
+              for (final text in config.benefits)
+                _BenefitRow(icon: featureIcon(text), text: text),
             ],
           ),
         ),
@@ -324,394 +329,6 @@ class _BenefitRow extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _PlansUnavailable extends StatelessWidget {
-  const _PlansUnavailable({required this.onRetry});
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 24),
-      child: Column(
-        children: [
-          Icon(Icons.wifi_off_rounded, color: AppColors.mutedText, size: 32),
-          const SizedBox(height: 8),
-          Text(
-            AppStrings.storeUnavailable.tr,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: AppColors.secondaryText,
-              fontSize: FontSizes.text14,
-            ),
-          ),
-          TextButton(
-            onPressed: onRetry,
-            child: Text(
-              AppStrings.retry.tr,
-              style: TextStyle(
-                color: AppColors.accent,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _PlanCard extends StatelessWidget {
-  const _PlanCard({
-    required this.plan,
-    required this.percentOff,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final PremiumPlanModel plan;
-  final int percentOff;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final (title, period) = premiumPlanLabels(plan.type);
-    final note = switch (plan.type) {
-      PremiumPlanType.yearly || PremiumPlanType.yearlyOffer =>
-        AppStrings.planPerMonth.trParams({'price': plan.pricePerMonth}),
-      PremiumPlanType.monthly => AppStrings.planMonthlyDesc.tr,
-      PremiumPlanType.lifetime => AppStrings.planLifetimeDesc.tr,
-    };
-    return Semantics(
-      selected: selected,
-      button: true,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: EdgeInsets.all(1.5.r),
-          decoration: BoxDecoration(
-            gradient: selected ? AppColors.premiumGradient : null,
-            color: selected ? null : AppColors.dividerColor,
-            borderRadius: BorderRadius.circular(16.r),
-          ),
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-            decoration: BoxDecoration(
-              color: selected
-                  ? AppColors.cardSurfaceElevated
-                  : AppColors.cardSurface,
-              borderRadius: BorderRadius.circular(14.5.r),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: AppColors.primaryText,
-                          fontSize: FontSizes.text14,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      SizedBox(height: 3.h),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text.rich(
-                          TextSpan(
-                            text: plan.price,
-                            children: [
-                              TextSpan(
-                                text: ' $period',
-                                style: TextStyle(
-                                  color: AppColors.secondaryText,
-                                  fontSize: FontSizes.text12,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
-                            ],
-                          ),
-                          style: TextStyle(
-                            color: AppColors.primaryText,
-                            fontSize: FontSizes.text17,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(width: 8.w),
-                ConstrainedBox(
-                  constraints: BoxConstraints(maxWidth: 145.w),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          note,
-                          style: TextStyle(
-                            color: AppColors.primaryText,
-                            fontSize: 11.5.sp,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      if (percentOff > 0) ...[
-                        SizedBox(height: 4.h),
-                        _SaveBadge(percent: percentOff),
-                      ],
-                    ],
-                  ),
-                ),
-                SizedBox(width: 12.w),
-                _RadioDot(selected: selected),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _RadioDot extends StatelessWidget {
-  const _RadioDot({required this.selected});
-  final bool selected;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 20.r,
-      height: 20.r,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(
-          color: selected ? AppColors.accent : AppColors.mutedText,
-          width: 1.5.r,
-        ),
-      ),
-      child: selected
-          ? Container(
-              width: 11.r,
-              height: 11.r,
-              decoration: BoxDecoration(
-                gradient: AppColors.premiumGradient,
-                shape: BoxShape.circle,
-              ),
-            )
-          : null,
-    );
-  }
-}
-
-class _SaveBadge extends StatelessWidget {
-  const _SaveBadge({required this.percent});
-  final int percent;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
-      decoration: BoxDecoration(
-        gradient: AppColors.premiumGradient,
-        borderRadius: BorderRadius.circular(20.r),
-      ),
-      child: Text(
-        AppStrings.savePercent.trParams({'percent': '$percent'}),
-        style: TextStyle(
-          color: AppColors.onAccent,
-          fontSize: FontSizes.text10,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    );
-  }
-}
-
-/// Name and billing period of a plan; the period is empty for lifetime.
-(String, String) premiumPlanLabels(PremiumPlanType type) => switch (type) {
-  PremiumPlanType.yearly || PremiumPlanType.yearlyOffer => (
-    AppStrings.planYearly.tr,
-    AppStrings.perYear.tr,
-  ),
-  PremiumPlanType.monthly => (
-    AppStrings.planMonthly.tr,
-    AppStrings.perMonth.tr,
-  ),
-  PremiumPlanType.lifetime => (AppStrings.planLifetime.tr, ''),
-};
-
-/// Price and renewal terms for [plan], shown next to every buy button.
-String premiumTermsText(PremiumPlanModel plan) => switch (plan.type) {
-  PremiumPlanType.yearly || PremiumPlanType.yearlyOffer =>
-    AppStrings.termsYearly.trParams({'price': plan.price}),
-  PremiumPlanType.monthly => AppStrings.termsMonthly.trParams({
-    'price': plan.price,
-  }),
-  PremiumPlanType.lifetime => AppStrings.termsLifetime.trParams({
-    'price': plan.price,
-  }),
-};
-
-/// Plans, buy button, terms and links, fixed at the bottom of the paywall.
-class _BuySection extends StatelessWidget {
-  const _BuySection({required this.controller});
-  final PremiumController controller;
-
-  @override
-  Widget build(BuildContext context) {
-    return Obx(() {
-      final plans = controller.paywallPlans;
-      final selected = controller.selectedPlan;
-      final monthly = controller.planOf(PremiumPlanType.monthly);
-      final busy = controller.isBusy.value;
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (plans.isEmpty)
-            controller.isLoadingPlans.value
-                ? Padding(
-                    padding: EdgeInsets.symmetric(vertical: 24.h),
-                    child: CircularProgressIndicator(color: AppColors.accent),
-                  )
-                : _PlansUnavailable(onRetry: () {
-                    LogEventManager.logPaywall('retry_click');
-                    controller.loadPlans();
-                  }),
-          for (final plan in plans)
-            Padding(
-              padding: EdgeInsets.only(bottom: 8.h),
-              child: _PlanCard(
-                plan: plan,
-                percentOff:
-                    plan.type == PremiumPlanType.yearly && monthly != null
-                    ? plan.percentOff(monthly.rawPrice * 12)
-                    : 0,
-                selected: selected?.type == plan.type,
-                onTap: () {
-                  LogEventManager.logPaywall(
-                    'plan_select',
-                    planId: plan.type.productId,
-                  );
-                  controller.selectedType.value = plan.type;
-                },
-              ),
-            ),
-          SizedBox(height: 2.h),
-          PremiumButton(
-            text: busy ? AppStrings.pleaseWait.tr : AppStrings.continueBtn.tr,
-            enabled: selected != null && !busy,
-            onTap: selected == null
-                ? null
-                : () {
-                    LogEventManager.logPaywall(
-                      'continue_click',
-                      planId: selected.type.productId,
-                    );
-                    controller.buy(selected);
-                  },
-          ),
-          if (selected != null) ...[
-            SizedBox(height: 6.h),
-            Text(
-              premiumTermsText(selected),
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: AppColors.secondaryText,
-                fontSize: FontSizes.text11,
-              ),
-            ),
-          ],
-          SizedBox(height: 4.h),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              _FooterLink(
-                text: AppStrings.restorePurchase.tr,
-                onTap: () {
-                  LogEventManager.logPaywall('restore_click');
-                  controller.restore();
-                },
-              ),
-              const _FooterDivider(),
-              _FooterLink(
-                text: AppStrings.termsOfUse.tr,
-                onTap: () {
-                  LogEventManager.logPaywall('terms_click');
-                  openExternalUrl(termsAndConditionsUrl);
-                },
-              ),
-              const _FooterDivider(),
-              _FooterLink(
-                text: AppStrings.privacyPolicy.tr,
-                onTap: () {
-                  LogEventManager.logPaywall('privacy_click');
-                  openExternalUrl(privacyPolicyUrl);
-                },
-              ),
-            ],
-          ),
-        ],
-      );
-    });
-  }
-}
-
-class _FooterLink extends StatelessWidget {
-  const _FooterLink({required this.text, required this.onTap});
-  final String text;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Flexible(
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 8.h),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              text,
-              style: TextStyle(
-                color: AppColors.accent,
-                fontSize: FontSizes.text11,
-                decoration: TextDecoration.underline,
-                decorationColor: AppColors.accent,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _FooterDivider extends StatelessWidget {
-  const _FooterDivider();
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 8.w),
-      child: Text(
-        '|',
-        style: TextStyle(
-          color: AppColors.mutedText,
-          fontSize: FontSizes.text11,
-        ),
       ),
     );
   }

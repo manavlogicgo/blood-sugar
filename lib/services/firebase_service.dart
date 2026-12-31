@@ -71,6 +71,33 @@ class FirebaseService {
     );
   }
 
+  /// GA4 needs `items` to report which product was bought.
+  static void logPurchase({
+    required String productId,
+    required double amount,
+    required String currency,
+    String? transactionId,
+    Map<String, dynamic>? params,
+  }) {
+    if (!_ready) return;
+    _guard(
+      FirebaseAnalytics.instance.logPurchase(
+        value: amount,
+        currency: currency,
+        transactionId: transactionId,
+        items: [
+          AnalyticsEventItem(
+            itemId: productId,
+            itemName: productId,
+            price: amount,
+            quantity: 1,
+          ),
+        ],
+        parameters: analyticsParams(params),
+      ),
+    );
+  }
+
   static void setUserProperty(String name, String value) {
     if (!_ready) return;
     _guard(
@@ -98,14 +125,18 @@ class FirebaseService {
   }
 
   /// Drops [_privateParams] and nulls; Analytics only accepts numbers and
-  /// strings of up to 100 characters.
+  /// strings of up to 100 characters, so true and false become 1 and 0.
   @visibleForTesting
   static Map<String, Object>? analyticsParams(Map<String, dynamic>? params) {
     if (params == null) return null;
     final result = <String, Object>{
       for (final MapEntry(:key, :value) in params.entries)
         if (value != null && !_privateParams.contains(key))
-          key: value is num ? value : _short(value.toString()),
+          key: switch (value) {
+            final num number => number,
+            final bool flag => flag ? 1 : 0,
+            _ => _short(value.toString()),
+          },
     };
     return result.isEmpty ? null : result;
   }

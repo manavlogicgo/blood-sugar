@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../constant/app_strings.dart';
+import '../../constant/app_assets.dart';
+import '../../constant/app_constant.dart';
 import '../../constant/font_sizes.dart';
 import '../../controllers/splash/splash_controller.dart';
 import '../../services/analytics/analytics_screen.dart';
@@ -34,52 +35,43 @@ class _SplashScreenState extends State<SplashScreen>
         child: Column(
           children: [
             const Spacer(flex: 3),
-            Container(
-              width: 84,
-              height: 84,
-              decoration: BoxDecoration(
-                color: AppColors.accent.withValues(alpha: 0.16),
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: AppColors.accent.withValues(alpha: 0.5),
-                  width: 2,
-                ),
-              ),
-              child: Icon(
-                Icons.water_drop_rounded,
-                color: AppColors.accent,
-                size: 44,
+            ClipRRect(
+              borderRadius: BorderRadius.circular(28),
+              child: Image.asset(
+                AppAssets.logo,
+                width: 124,
+                height: 124,
+                // The file is much larger than it is shown.
+                cacheWidth:
+                    (124 * MediaQuery.devicePixelRatioOf(context)).round(),
               ),
             ),
             const SizedBox(height: 24),
-            SizedBox(
-              width: 26,
-              height: 26,
-              child: CircularProgressIndicator(
-                strokeWidth: 2.6,
-                color: AppColors.accent,
-              ),
-            ),
-            const SizedBox(height: 18),
-            Text(
-              AppStrings.welcomeBack.tr,
-              style: TextStyle(
-                color: AppColors.primaryText,
-                fontSize: FontSizes.text16,
-                fontWeight: FontWeight.w500,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Text(
+                appName,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: AppColors.primaryText,
+                  fontSize: FontSizes.text24,
+                  fontWeight: FontWeight.w800,
+                  height: 1.25,
+                ),
               ),
             ),
             const Spacer(flex: 4),
-            Text(
-              AppStrings.bloodSugar.tr,
-              style: TextStyle(
-                color: AppColors.secondaryText,
-                fontSize: FontSizes.text13,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 1.6,
+            // Runs until the next screen opens.
+            SizedBox(
+              width: 170,
+              child: LinearProgressIndicator(
+                minHeight: 4,
+                borderRadius: BorderRadius.circular(2),
+                color: AppColors.accent,
+                backgroundColor: AppColors.accent.withValues(alpha: 0.18),
               ),
             ),
-            const SizedBox(height: 28),
+            const SizedBox(height: 40),
           ],
         ),
       ),

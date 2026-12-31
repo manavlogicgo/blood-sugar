@@ -44,6 +44,11 @@ class PrefService {
   static const String interDailyDate = 'inter_daily_date';
   static const String adRevenueToday = 'ad_revenue_today';
   static const String adRevenueDate = 'ad_revenue_date';
+  static const String isDeviceInfoLogged = 'is_device_info_logged';
+  static const String adRevenueLifetime = 'ad_revenue_lifetime';
+
+  /// Followed by the name of an `AdFormat`.
+  static const String paidAdCount = 'paid_ad_count_';
 
   static Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();

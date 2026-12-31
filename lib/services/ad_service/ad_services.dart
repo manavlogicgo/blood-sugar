@@ -18,6 +18,7 @@ import 'ad_managers/ad_manager_app_open.dart';
 import 'ad_managers/ad_manager_interstitial.dart';
 import 'ad_managers/ad_manager_native.dart';
 import 'ad_managers/full_screen_ad_manager.dart';
+import 'ad_shimmer.dart';
 import 'ads_logger.dart';
 import 'consent_service.dart';
 
@@ -46,13 +47,30 @@ class ADService {
       return;
     }
     await ConsentService.gather();
-    if (!canShowAds) return;
+    await _startSdk();
+  }
+
+  static bool _sdkStarted = false;
+
+  /// Only after consent: the SDK may read data of the device.
+  static Future<void> _startSdk() async {
+    if (_sdkStarted || !canShowAds) return;
+    _sdkStarted = true;
     try {
       await MobileAds.instance.initialize();
     } catch (e) {
       AdsLogger.log('SDK did not start: $e');
     }
     _appOpen.startWatching();
+  }
+
+  /// The consent message again, from Settings. Someone who allows ads only now
+  /// gets them without a restart.
+  static Future<void> showPrivacyOptions() async {
+    suppressBackgroundOpenAdFor(const Duration(minutes: 10));
+    await ConsentService.showPrivacyOptions();
+    suppressBackgroundOpenAdFor(const Duration(seconds: 2));
+    await _startSdk();
   }
 
   /// Frees the loaded ads when the user becomes premium.
@@ -215,6 +233,7 @@ class ADService {
   @visibleForTesting
   static void resetForTest() {
     disposeAds();
+    _sdkStarted = false;
     _clicks.clear();
     _lastShown.clear();
     _shownThisSession = 0;
@@ -235,7 +254,11 @@ class ADService {
   }) async {
     if (!canShowAds || _busy || _fullScreenAdShowing) return false;
     _busy = true;
-    final hideLoader = showLoader ? _showLoader() : () {};
+    final hideLoader = showLoader
+        ? _showLoader(
+            fullNative: steps.firstOrNull?.format == AdFormat.native,
+          )
+        : () {};
     try {
       for (final (:format, :unitIds) in steps) {
         if (!canShowAds) return false;
@@ -262,13 +285,19 @@ class ADService {
   }
 
   /// Blocks taps while an ad loads. Returns the function that removes it.
-  static VoidCallback _showLoader() {
+  /// [fullNative] already looks like the ad screen that follows.
+  static VoidCallback _showLoader({required bool fullNative}) {
     final navigator = Get.key.currentState;
     if (navigator == null) return () {};
     final route = DialogRoute<void>(
       context: navigator.context,
       barrierDismissible: false,
-      builder: (_) => const PopScope(canPop: false, child: _AdLoadingCard()),
+      builder: (_) => PopScope(
+        canPop: false,
+        child: fullNative
+            ? const FullNativeAdShimmer()
+            : const _AdLoadingCard(),
+      ),
     );
     unawaited(navigator.push(route));
     return () {

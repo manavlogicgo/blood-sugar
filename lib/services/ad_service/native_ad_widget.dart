@@ -4,6 +4,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'ad_format.dart';
 import 'ad_helper.dart';
 import 'ad_managers/ad_manager_native.dart';
+import 'ad_shimmer.dart';
 import 'inline_ad_state.dart';
 
 /// Native ad in one of the [NativeAdVariant] designs, chosen in Remote Config.
@@ -21,10 +22,7 @@ class _NativeAdWidgetState extends InlineAdState<NativeAdWidget> {
   AdFormat get format => AdFormat.native;
 
   @override
-  double get placeholderHeight => _variant.height;
-
-  @override
-  double get radius => _variant.radius;
+  Widget get placeholder => NativeAdShimmer(variant: _variant);
 
   @override
   Future<AdWithView> create(String unitId, InlineAdEvents events) async =>

@@ -2,9 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:shimmer/shimmer.dart';
 
-import '../../theme/app_colors.dart';
 import '../log_event_manager.dart';
 import 'ad_format.dart';
 import 'ad_helper.dart';
@@ -55,9 +53,8 @@ abstract class InlineAdState<W extends InlineAdWidget> extends State<W>
 
   AdFormat get format;
 
-  /// Size of the slot while the ad loads.
-  double get placeholderHeight;
-  double get radius;
+  /// Shown while the ad loads.
+  Widget get placeholder;
 
   /// Creates the ad without loading it.
   Future<AdWithView> create(String unitId, InlineAdEvents events);
@@ -181,75 +178,8 @@ abstract class InlineAdState<W extends InlineAdWidget> extends State<W>
     return Padding(
       padding: widget.padding,
       child: ad == null
-          ? _AdPlaceholder(height: placeholderHeight, radius: radius)
+          ? placeholder
           : wrapAd(ad, AdWidget(key: ObjectKey(ad), ad: ad)),
-    );
-  }
-}
-
-/// Shimmer in the shape of an ad.
-class _AdPlaceholder extends StatelessWidget {
-  const _AdPlaceholder({required this.height, required this.radius});
-
-  final double height;
-  final double radius;
-
-  Widget _box({double? width, double? height}) => Container(
-        width: width,
-        height: height,
-        decoration: BoxDecoration(
-          color: AppColors.whiteColor,
-          borderRadius: BorderRadius.circular(6),
-        ),
-      );
-
-  @override
-  Widget build(BuildContext context) {
-    final tall = height >= 180;
-    final icon = tall ? 40.0 : height - 22;
-    return Container(
-      height: height,
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: AppColors.cardSurface,
-        borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: AppColors.dividerColor),
-      ),
-      child: Shimmer.fromColors(
-        baseColor: AppColors.cardSurfaceElevated,
-        highlightColor: AppColors.dividerColor,
-        child: Column(
-          children: [
-            if (tall) ...[
-              Expanded(child: _box(width: double.infinity)),
-              const SizedBox(height: 8),
-            ],
-            SizedBox(
-              height: icon,
-              child: Row(
-                children: [
-                  _box(width: icon, height: icon),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _box(width: 130, height: 10),
-                        _box(height: 8),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            if (tall) ...[
-              const SizedBox(height: 8),
-              _box(width: double.infinity, height: 40),
-            ],
-          ],
-        ),
-      ),
     );
   }
 }

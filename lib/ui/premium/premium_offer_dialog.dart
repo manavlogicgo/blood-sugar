@@ -13,21 +13,28 @@ import '../../services/log_event_manager.dart';
 import '../../services/remote_config_service.dart';
 import '../../theme/app_colors.dart';
 import 'offer_envelope_painters.dart';
-import 'paywall_screen.dart';
+import 'offer_rosette_badge.dart';
+import 'paywall_texts.dart';
 import 'premium_button.dart';
 
 const offerBarrierColor = Colors.black54;
 
+Map<String, dynamic> get _offerIds {
+  final plan = RemoteConfigService.offer.plan;
+  return {'plan_id': plan.planId, 'product_id': plan.productId};
+}
+
 /// Discounted yearly plan, shown when the paywall is closed without buying.
 /// Call only when `PremiumController.shouldShowOffer`.
 Future<void> showPremiumOfferDialog(PaywallFlow flow) {
-  LogEventManager.logOfferDialog('show');
+  LogEventManager.logOfferDialog('show', _offerIds);
   return Get.generalDialog<void>(
     barrierDismissible: false,
     barrierLabel: 'PremiumOffer',
     barrierColor: offerBarrierColor,
     transitionDuration: const Duration(milliseconds: 380),
-    pageBuilder: (_, _, _) => PremiumOfferDialog(flow: flow),
+    pageBuilder: (_, _, _) =>
+        PaywallDirection(child: PremiumOfferDialog(flow: flow)),
     transitionBuilder: (_, animation, _, child) => SlideTransition(
       position: Tween(begin: const Offset(0, 1), end: Offset.zero).animate(
         CurvedAnimation(
@@ -72,9 +79,13 @@ class _PremiumOfferDialogState extends State<PremiumOfferDialog>
   int _secondsLeft = RemoteConfigService.offer.timerSeconds;
   bool _closing = false;
   Timer? _closeDelay;
+
+  /// Also without the "Maybe Later" text, so that nobody gets stuck.
+  late final bool _hasClose =
+      widget.flow.offerShowCloseButton ||
+      RemoteConfigService.offer.text('close_text') == null;
   late bool _showClose =
-      widget.flow.offerShowCloseButton &&
-      widget.flow.offerCloseButtonDelaySeconds == 0;
+      _hasClose && widget.flow.offerCloseButtonDelaySeconds == 0;
 
   @override
   void initState() {
@@ -83,7 +94,7 @@ class _PremiumOfferDialogState extends State<PremiumOfferDialog>
       if (premium) _close();
     });
     _letter.forward();
-    if (widget.flow.offerShowCloseButton && !_showClose) {
+    if (_hasClose && !_showClose) {
       _closeDelay = Timer(
         Duration(seconds: widget.flow.offerCloseButtonDelaySeconds),
         () => setState(() => _showClose = true),
@@ -112,7 +123,10 @@ class _PremiumOfferDialogState extends State<PremiumOfferDialog>
   Future<void> _close([String? source]) async {
     if (_closing) return;
     if (source != null) {
-      LogEventManager.logOfferDialog('dismiss_click', source: source);
+      LogEventManager.logOfferDialog('dismiss_click', {
+        ..._offerIds,
+        'source': source,
+      });
     }
     _closing = true;
     await _letter.reverse();
@@ -127,7 +141,7 @@ class _PremiumOfferDialogState extends State<PremiumOfferDialog>
 
   @override
   Widget build(BuildContext context) {
-    final offer = controller.planOf(PremiumPlanType.yearlyOffer);
+    final offer = controller.offerPlan;
     if (offer == null) return const SizedBox.shrink();
 
     // The letter has a fixed height, so very large text would not fit.
@@ -141,10 +155,10 @@ class _PremiumOfferDialogState extends State<PremiumOfferDialog>
           constraints: const BoxConstraints(maxWidth: 420),
           child: LayoutBuilder(
             builder: (context, constraints) {
-              // Sizes below are drawn for a 370 x 606 envelope, made smaller
+              // Sizes below are drawn for a 370 x 650 envelope, made smaller
               // on short screens so the button stays visible.
               final s = math
-                  .min(constraints.maxWidth / 370, constraints.maxHeight / 606)
+                  .min(constraints.maxWidth / 370, constraints.maxHeight / 650)
                   .clamp(0.75, 1.2);
               final width = 370 * s;
               return SingleChildScrollView(
@@ -264,6 +278,7 @@ class _Letter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final config = RemoteConfigService.offer;
     final s = scale;
     final titleStyle = TextStyle(
       color: AppColors.primaryText,
@@ -297,7 +312,7 @@ class _Letter extends StatelessWidget {
                       borderRadius: BorderRadius.circular(99),
                     ),
                     child: Text(
-                      AppStrings.offerBadge.tr,
+                      remoteText(config.text('badge_text')),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
@@ -313,17 +328,20 @@ class _Letter extends StatelessWidget {
                     child: Row(
                       children: [
                         Text(
-                          AppStrings.offerTitleHighlight.tr,
+                          remoteText(config.text('title_highlight')),
                           style: titleStyle.copyWith(color: AppColors.accent),
                         ),
                         SizedBox(width: 6 * s),
-                        Text(AppStrings.offerTitle.tr, style: titleStyle),
+                        Text(
+                          remoteText(config.text('title')),
+                          style: titleStyle,
+                        ),
                       ],
                     ),
                   ),
                   SizedBox(height: 5 * s),
                   Text(
-                    AppStrings.offerDesc.tr,
+                    remoteText(config.text('subtitle')),
                     textAlign: TextAlign.center,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -345,7 +363,7 @@ class _Letter extends StatelessWidget {
               top: 2 * s,
               right: 2 * s,
               child: IconButton(
-                tooltip: AppStrings.close.tr,
+                tooltip: paywallStatus(AppStrings.close),
                 onPressed: onClose,
                 icon: Container(
                   width: 30 * s,
@@ -396,7 +414,7 @@ class _TimerPill extends StatelessWidget {
         children: [
           Flexible(
             child: Text(
-              AppStrings.offerEndsIn.tr,
+              remoteText(RemoteConfigService.offer.text('timer_text')),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: style,
@@ -431,16 +449,15 @@ class _EnvelopeFront extends StatelessWidget {
   final PremiumPlanModel offer;
   final VoidCallback onLater;
 
-  static const _features = [
-    (Icons.block_rounded, AppStrings.benefitNoAds),
-    (Icons.file_download_outlined, AppStrings.featureExport),
-    (Icons.share_rounded, AppStrings.featureShare),
-    (Icons.event_available_rounded, AppStrings.featureCancel),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final s = scale;
+    final config = RemoteConfigService.offer;
+    final texts = PlanCardTexts(
+      config.plan,
+      offer,
+      controller.offerRegularPlan,
+    );
     return Container(
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(18 * s, 12 * s, 18 * s, 14 * s),
@@ -450,13 +467,13 @@ class _EnvelopeFront extends StatelessWidget {
       ),
       child: Column(
         children: [
-          _PlanPrice(scale: s, plan: offer),
+          _PlanPrice(scale: s, texts: texts),
           SizedBox(height: 20 * s),
           IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (final (index, (icon, label)) in _features.indexed) ...[
+                for (final (index, label) in config.features.indexed) ...[
                   if (index > 0)
                     Container(
                       width: 1,
@@ -464,35 +481,48 @@ class _EnvelopeFront extends StatelessWidget {
                       color: AppColors.dividerColor,
                     ),
                   Expanded(
-                    child: _Feature(scale: s, icon: icon, label: label.tr),
+                    child: _Feature(scale: s, icon: featureIcon(label), label: label),
                   ),
                 ],
               ],
             ),
           ),
-          SizedBox(height: 20 * s),
+          SizedBox(height: 16 * s),
+          // Such as "3 days free, then $11.99/year", as on the paywall.
+          if (texts.description.isNotEmpty) ...[
+            Text(
+              texts.description,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppColors.primaryText,
+                fontSize: 12 * s,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            SizedBox(height: 6 * s),
+          ],
           Obx(() {
             final busy = controller.isBusy.value;
             return PremiumButton(
-              text: busy ? AppStrings.pleaseWait.tr : AppStrings.claimOffer.tr,
+              text: busy ? paywallStatus(AppStrings.pleaseWait) : texts.button,
               height: 48 * s,
               enabled: !busy,
               onTap: () {
-                LogEventManager.logOfferDialog('claim_click');
-                controller.buy(offer);
+                LogEventManager.logOfferDialog('claim_click', _offerIds);
+                controller.buy(offer, source: 'offer_dialog');
               },
             );
           }),
           SizedBox(height: 8 * s),
           Text(
-            premiumTermsText(offer),
+            texts.terms,
             textAlign: TextAlign.center,
             style: TextStyle(color: AppColors.secondaryText, fontSize: 11 * s),
           ),
           TextButton(
             onPressed: onLater,
             child: Text(
-              AppStrings.noThanks.tr,
+              remoteText(config.text('close_text')),
               style: TextStyle(
                 color: AppColors.secondaryText,
                 fontSize: 14.5 * s,
@@ -508,18 +538,18 @@ class _EnvelopeFront extends StatelessWidget {
 
 /// Plan name with its Google Play price and period in large text.
 class _PlanPrice extends StatelessWidget {
-  const _PlanPrice({required this.scale, required this.plan});
+  const _PlanPrice({required this.scale, required this.texts});
 
   final double scale;
-  final PremiumPlanModel plan;
+  final PlanCardTexts texts;
 
   @override
   Widget build(BuildContext context) {
-    final (name, period) = premiumPlanLabels(plan.type);
-    return Column(
+    final badge = texts.badge;
+    final price = Column(
       children: [
         Text(
-          name,
+          texts.title,
           textAlign: TextAlign.center,
           style: TextStyle(
             color: AppColors.primaryText,
@@ -533,10 +563,10 @@ class _PlanPrice extends StatelessWidget {
           fit: BoxFit.scaleDown,
           child: Text.rich(
             TextSpan(
-              text: plan.price,
+              text: texts.price,
               children: [
                 TextSpan(
-                  text: ' $period',
+                  text: ' ${texts.priceNote}',
                   style: TextStyle(
                     color: AppColors.secondaryText,
                     fontSize: 20 * scale,
@@ -555,6 +585,32 @@ class _PlanPrice extends StatelessWidget {
         ),
       ],
     );
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Container(
+          width: double.infinity,
+          padding: EdgeInsetsDirectional.fromSTEB(
+            12 * scale,
+            10 * scale,
+            (badge == null ? 12 : 92) * scale,
+            10 * scale,
+          ),
+          decoration: BoxDecoration(
+            color: AppColors.accent.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(18 * scale),
+            border: Border.all(color: AppColors.accent.withValues(alpha: 0.3)),
+          ),
+          child: price,
+        ),
+        if (badge != null)
+          PositionedDirectional(
+            top: -14 * scale,
+            end: -6 * scale,
+            child: OfferRosetteBadge(text: badge, width: 92 * scale),
+          ),
+      ],
+    );
   }
 }
 
@@ -568,6 +624,18 @@ class _Feature extends StatelessWidget {
   final double scale;
   final IconData icon;
   final String label;
+
+  /// Breaks at the space nearest to the middle, so that short and long texts
+  /// next to each other look the same.
+  static String _onTwoLines(String text) {
+    final spaces = [
+      for (final match in RegExp(' ').allMatches(text)) match.start,
+    ];
+    if (spaces.isEmpty) return text;
+    int offCenter(int at) => (text.length - 1 - 2 * at).abs();
+    final at = spaces.reduce((a, b) => offCenter(b) < offCenter(a) ? b : a);
+    return text.replaceRange(at, at + 1, '\n');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -588,15 +656,18 @@ class _Feature extends StatelessWidget {
             child: Icon(icon, size: 23 * scale, color: AppColors.accent),
           ),
           SizedBox(height: 7 * scale),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: AppColors.primaryText,
-              fontSize: 11 * scale,
-              fontWeight: FontWeight.w600,
+          // A long word gets smaller instead of a third line.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              _onTwoLines(label),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: AppColors.primaryText,
+                fontSize: 11 * scale,
+                fontWeight: FontWeight.w600,
+                height: 1.25,
+              ),
             ),
           ),
         ],

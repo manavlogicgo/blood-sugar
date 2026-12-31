@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:blood_sugar_tracker/controllers/premium/premium_controller.dart';
 import 'package:blood_sugar_tracker/data/models/paywall_flow_model.dart';
-import 'package:blood_sugar_tracker/data/models/premium_plan_model.dart';
 import 'package:blood_sugar_tracker/routes/app_routes.dart';
 import 'package:blood_sugar_tracker/services/ad_service/ad_helper.dart';
 import 'package:blood_sugar_tracker/services/ad_service/ad_label_key.dart';
@@ -91,12 +90,15 @@ void main() {
     AttributionService.testSource = InstallSource.marketing;
     expect(RemoteConfigService.ads.showAds, isFalse);
     final paywall = RemoteConfigService.paywall;
-    expect(paywall.plans, [PremiumPlanType.lifetime, PremiumPlanType.monthly]);
-    expect(paywall.defaultPlan, PremiumPlanType.monthly);
+    expect(
+      paywall.main.plans.map((p) => p.productId),
+      ['lifetime_pro', 'weekly_pro', 'monthly_pro'],
+    );
+    expect(paywall.main.selectedOf(paywall.main.plans), 'monthly_pro');
 
     AttributionService.testSource = InstallSource.organic;
     expect(RemoteConfigService.ads.showAds, isFalse);
-    expect(RemoteConfigService.paywall.defaultPlan, PremiumPlanType.yearly);
+    expect(RemoteConfigService.paywall.main.plans, isEmpty);
   });
 
   test('debug builds prefer test_ads, live keys are the fallback', () {
@@ -134,8 +136,9 @@ void main() {
 
     // Every key of the template is read by the app.
     final code = [
-      for (final file in Directory('lib/data/models').listSync())
-        File(file.path).readAsStringSync(),
+      for (final folder in ['lib/data/models', 'lib/ui/premium'])
+        for (final file in Directory(folder).listSync())
+          File(file.path).readAsStringSync(),
     ].join();
     final names = {
       ...ADLabelKey.placements.keys,

@@ -225,11 +225,20 @@ class AppUpdateService {
   // ── Events ────────────────────────────────────────────────────────────────
 
   /// `force_update_shown`, `soft_update_refused`, ...
-  static void _log(UpdateKind kind, String action, {String? from}) =>
-      LogEventManager.logEvent(
-        '${kind.name}_update_$action',
-        {'from_version': from ?? appVersion},
-      );
+  /// [from] is the version before the update, once that is installed.
+  static void _log(UpdateKind kind, String action, {String? from}) {
+    final config = RemoteConfigService.update;
+    LogEventManager.logEvent('${kind.name}_update_$action', {
+      'current_version': appVersion,
+      'update_type': kind.name,
+      if (from != null)
+        'from_version': from
+      else if (kind == UpdateKind.force)
+        'min_version': config.forceVersion
+      else
+        'latest_version': config.softVersion,
+    });
+  }
 
   /// Installing closes the app before anything can be logged, so the offer is
   /// stored for the new version ([logIfInstalled]).
