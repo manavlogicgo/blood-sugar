@@ -38,12 +38,9 @@ class SplashController extends GetxController {
     await AppUpdateService.runForceUpdate();
     // Consent message (only where the law needs it), then the splash ad.
     await ADService.init();
-    if (await ShortcutService.takeUninstall()) {
-      ShortcutService.openUninstall(replace: true);
-      return;
-    }
+    // Also when the uninstall shortcut started the app.
     await ADService.showSplashAd();
-    // Tapped while splash was open.
+    // Asked after the ad: it can be tapped while splash is open too.
     if (await ShortcutService.takeUninstall()) {
       ShortcutService.openUninstall(replace: true);
       return;

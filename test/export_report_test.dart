@@ -112,7 +112,7 @@ void main() {
       'Records,3',
       '',
       ',mg/dL,mmol/l',
-      'Average,100.0,5.6',
+      'Average,100.0,5.5',
       'Highest,150.0,8.3',
       'Lowest,60.0,3.3',
       '',

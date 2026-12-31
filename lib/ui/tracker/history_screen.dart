@@ -81,11 +81,13 @@ class _HistoryScreenState extends State<HistoryScreen>
 
         return Column(
           children: [
-            const DynamicAdWidget(
-              adLabel: ADLabelKey.historyBottomAd,
-              position: AdPosition.top,
-              padding: EdgeInsets.fromLTRB(16, 4, 16, 4),
-            ),
+            // An empty list has no ad, and asks for none.
+            if (filtered.isNotEmpty)
+              const DynamicAdWidget(
+                adLabel: ADLabelKey.historyBottomAd,
+                position: AdPosition.top,
+                padding: EdgeInsets.fromLTRB(16, 4, 16, 4),
+              ),
             // Filter header
             GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -244,11 +246,12 @@ class _HistoryScreenState extends State<HistoryScreen>
                       },
                     ),
             ),
-            const DynamicAdWidget(
-              adLabel: ADLabelKey.historyBottomAd,
-              position: AdPosition.bottom,
-              padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
-            ),
+            if (filtered.isNotEmpty)
+              const DynamicAdWidget(
+                adLabel: ADLabelKey.historyBottomAd,
+                position: AdPosition.bottom,
+                padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
+              ),
           ],
         );
       }),

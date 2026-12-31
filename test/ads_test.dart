@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:blood_sugar_tracker/constant/app_strings.dart';
 import 'package:blood_sugar_tracker/controllers/premium/premium_controller.dart';
+import 'package:blood_sugar_tracker/controllers/tracker/tracker_controller.dart';
+import 'package:blood_sugar_tracker/data/models/blood_sugar_record_model.dart';
 import 'package:blood_sugar_tracker/routes/app_routes.dart';
 import 'package:blood_sugar_tracker/services/ad_service/ad_format.dart';
 import 'package:blood_sugar_tracker/services/ad_service/ad_helper.dart';
@@ -9,6 +11,7 @@ import 'package:blood_sugar_tracker/services/ad_service/ad_label_key.dart';
 import 'package:blood_sugar_tracker/services/ad_service/ad_managers/revenue_threshold_manager.dart';
 import 'package:blood_sugar_tracker/services/ad_service/ad_services.dart';
 import 'package:blood_sugar_tracker/services/ad_service/consent_service.dart';
+import 'package:blood_sugar_tracker/services/ad_service/dynamic_ad_widget.dart';
 import 'package:blood_sugar_tracker/services/log_event_manager.dart';
 import 'package:blood_sugar_tracker/services/firebase_service.dart';
 import 'package:blood_sugar_tracker/services/remote_config_service.dart';
@@ -650,8 +653,21 @@ void main() {
         'history_bottom_ad': {'adsType': 'native_medium', 'ad_unit_id': 'n'},
       }),
     );
-    expect(sdk.requested, isEmpty);
+    // An empty history has no ad and requests none.
     Get.toNamed(AppRoutes.history);
+    await sdk.pump();
+    await tester.pump(const Duration(seconds: 40));
+    expect(find.text(AppStrings.noRecordsFound.tr), findsOneWidget);
+    expect(sdk.requested, isEmpty);
+    expect(find.byType(DynamicAdWidget), findsNothing);
+    final records = Get.find<TrackerController>().records;
+    final record = BloodSugarRecordModel(
+      id: '1',
+      valueMgDl: 100,
+      condition: SugarCondition.defaultCondition,
+      dateTime: DateTime.now(),
+    );
+    records.add(record);
     await sdk.pump();
     expect(sdk.requested, ['n']);
     expect(find.byType(AdWidget), findsOneWidget);
@@ -678,6 +694,14 @@ void main() {
     await sdk.pump();
     expect(sdk.requested, ['n', 'n']);
     expect(find.byType(AdWidget), findsOneWidget);
+
+    // The last record was deleted: no ad and no refresh any more.
+    records.clear();
+    await sdk.pump();
+    expect(find.byType(AdWidget), findsNothing);
+    await tester.pump(const Duration(seconds: 60));
+    await sdk.pump();
+    expect(sdk.requested, ['n', 'n']);
   });
 
   testWidgets('a hidden tab requests no ad, and no fill leaves no gap',

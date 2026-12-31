@@ -210,6 +210,63 @@ void main() {
     expect(Get.currentRoute, AppRoutes.home);
   });
 
+  testWidgets('shortcut: the splash ads come first, one after the other',
+      (tester) async {
+    mockChannels(tester);
+    launchShortcut = 'uninstall';
+    final sdk = FakeAdsSdk(tester)..unitsWithoutAd.addAll(['one', 'two']);
+    await startApp(
+      tester,
+      {...homePrefs, 'app_open_count': 5},
+      settle: false,
+      remoteConfig: adsConfig({
+        'splash_start': {
+          'adsType': 'interstitial',
+          'ad_unit_list': ['one', 'two', 'three'],
+        },
+      }),
+    );
+    for (var i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(sdk.requested, ['one', 'two', 'three']);
+    expect(ADService.isFullScreenAdShowing, isTrue);
+    expect(Get.currentRoute, isNot(AppRoutes.uninstallRetention));
+    await sdk.send(sdk.lastAdId, 'onAdDismissedFullScreenContent');
+    await tester.pumpAndSettle();
+    expect(Get.currentRoute, AppRoutes.uninstallRetention);
+    expect(Get.isRegistered<HomeController>(), isFalse);
+  });
+
+  for (final (perk, route, tab) in [
+    (AppStrings.perkTrack, AppRoutes.addEditRecord, 0),
+    (AppStrings.perkHistory, AppRoutes.history, 0),
+    (AppStrings.perkRange, AppRoutes.editTargetRange, 0),
+    (AppStrings.perkGuide, AppRoutes.home, 1),
+    (AppStrings.uninstallKeep, AppRoutes.home, 0),
+  ]) {
+    testWidgets('started by the shortcut: $perk opens $route', (tester) async {
+      mockChannels(tester);
+      launchShortcut = 'uninstall';
+      await startApp(tester, homePrefs);
+      expect(Get.currentRoute, AppRoutes.uninstallRetention);
+      final button = find.text(perk.tr);
+      await tester.tap(button);
+      await tester.tap(button, warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(Get.currentRoute, route);
+      if (route != AppRoutes.home) {
+        // Back leads to home, never to the uninstall screens.
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+      }
+      expect(Get.currentRoute, AppRoutes.home);
+      expect(Get.find<HomeController>().currentIndex.value, tab);
+      expect(Navigator.of(Get.context!).canPop(), isFalse);
+    });
+  }
+
   testWidgets('1 to 3 stars open feedback, 4 and 5 Google Play',
       (tester) async {
     mockChannels(tester);

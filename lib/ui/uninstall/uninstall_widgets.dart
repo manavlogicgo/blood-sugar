@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -10,14 +12,18 @@ import '../../theme/app_colors.dart';
 import '../../utils/common_appbar.dart';
 
 /// Leaves the uninstall screens for [tab] of home, which is not open yet when
-/// the shortcut started the app.
-void goHome({int tab = 0}) {
+/// the shortcut started the app. [route] is opened above it.
+Future<void> goHome({int tab = 0, String? route}) async {
   if (Get.isRegistered<HomeController>()) {
     Get.until((route) => route.isFirst);
     Get.find<HomeController>().changeTab(tab);
   } else {
-    Get.offAllNamed(AppRoutes.home, arguments: {'tab': tab});
+    unawaited(Get.offAllNamed(AppRoutes.home, arguments: {'tab': tab}));
+    // Home must be there first. GetX would give its controller to [route] and
+    // delete it on the way back.
+    if (route != null) await WidgetsBinding.instance.endOfFrame;
   }
+  if (route != null) unawaited(Get.toNamed(route));
 }
 
 /// Layout of the uninstall screens: scrolling [children], a fixed [footer]

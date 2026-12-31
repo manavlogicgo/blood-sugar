@@ -27,10 +27,13 @@ class _UninstallRetentionScreenState extends State<UninstallRetentionScreen>
   @override
   String get analyticsScreenName => AnalyticsScreen.uninstallRetention;
 
+  bool _leaving = false;
+
   void _openPerk(String name, {int tab = 0, String? route}) {
+    if (_leaving) return;
+    _leaving = true;
     LogEventManager.logClick(analyticsScreenName, 'perk', {'perk': name});
-    goHome(tab: tab);
-    if (route != null) Get.toNamed(route);
+    goHome(tab: tab, route: route);
   }
 
   @override
