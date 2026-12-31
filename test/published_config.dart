@@ -9,8 +9,12 @@ Map<String, dynamic> published(String key) {
   final template = jsonDecode(
     File('remote_config/remote_config_template.json').readAsStringSync(),
   ) as Map<String, dynamic>;
-  for (final group in (template['parameterGroups'] as Map).values) {
-    final parameter = ((group as Map)['parameters'] as Map)[key] as Map?;
+  // Some are in no group, such as `test_ads`.
+  for (final group in [
+    template,
+    ...(template['parameterGroups'] as Map).values,
+  ]) {
+    final parameter = ((group as Map)['parameters'] as Map?)?[key] as Map?;
     if (parameter == null) continue;
     return jsonDecode((parameter['defaultValue'] as Map)['value'] as String)
         as Map<String, dynamic>;

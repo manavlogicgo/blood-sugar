@@ -29,6 +29,7 @@ import 'package:google_mobile_ads/src/ad_instance_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_harness.dart';
+import 'published_config.dart';
 
 /// Ads settings with everything off that a test does not ask for.
 Map<String, String> adsConfig(
@@ -284,6 +285,56 @@ void main() {
     expect(sdk.requested, ['open', 'inter']);
     await sdk.closeAd();
     await tester.pumpAndSettle();
+    expect(Get.currentRoute, AppRoutes.home);
+  });
+
+  testWidgets('published: every back button counts for the global rules',
+      (tester) async {
+    final sdk = FakeAdsSdk(tester);
+    for (final key in [
+      'organic_ads_v1_0_1',
+      'meta_ads_v1_0_1',
+      'marketing_ads_v1_0_1',
+      'test_ads',
+    ]) {
+      final data = published(key)['ads_data'] as Map;
+      final back = data['back_home_button_ad'] as Map;
+      expect((back['buttons'] as Map).values.map((b) => b['enable']).toSet(), {
+        true,
+      });
+    }
+    final config = published('organic_ads_v1_0_1')..['show_ads'] = true;
+    // Its ad would start the gap.
+    (config['ads_data'] as Map)['splash_start'] = {'enable_ads': false};
+    await startApp(
+      tester,
+      {...homePrefs, 'app_open_count': 5},
+      remoteConfig: {
+        ...noPaywallBeforeHome,
+        'organic_ads_v1_0_1': jsonEncode(config),
+      },
+      settle: false,
+    );
+    for (var i = 0; i < 20 && Get.currentRoute != AppRoutes.home; i++) {
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+    await sdk.pump();
+    expect(Get.currentRoute, AppRoutes.home);
+    final interstitial = (config['inter_ad_list'] as List).single;
+    final clicks = config['user_click_counter'] as int;
+    const screens = [AppRoutes.unit, AppRoutes.feedback];
+    for (var click = 1; click <= clicks; click++) {
+      Get.toNamed(screens[click % 2]);
+      await sdk.pump();
+      await tester.tap(find.byIcon(Icons.arrow_back_rounded));
+      await sdk.pump();
+      expect(
+        sdk.requested.where((unit) => unit == interstitial),
+        hasLength(click == clicks ? 1 : 0),
+        reason: 'back $click',
+      );
+    }
+    await sdk.closeAd();
     expect(Get.currentRoute, AppRoutes.home);
   });
 

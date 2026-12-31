@@ -110,9 +110,8 @@ class RemoteConfigService {
       await config.setConfigSettings(
         RemoteConfigSettings(
           fetchTimeout: const Duration(seconds: 10),
-          minimumFetchInterval: kDebugMode
-              ? Duration.zero
-              : const Duration(hours: 1),
+          // A published change is there at the next start of the app.
+          minimumFetchInterval: Duration.zero,
         ),
       );
       _ready = true;
