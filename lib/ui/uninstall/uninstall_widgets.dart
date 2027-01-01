@@ -51,14 +51,14 @@ class UninstallScaffold extends StatelessWidget {
     final canPop = !backToHome && Navigator.of(context).canPop();
     // While typing, the note needs the space of the ad.
     final typing = MediaQuery.viewInsetsOf(context).bottom > 0;
-    Widget ad(AdPosition position, EdgeInsets padding) => Visibility(
+    Widget ad(AdPosition position) => Visibility(
           visible: !typing,
           // Keeps the loaded ad.
           maintainState: true,
           child: DynamicAdWidget(
             adLabel: adLabel,
             position: position,
-            padding: padding,
+            padding: DynamicAdWidget.atEdge,
           ),
         );
     return PopScope(
@@ -79,7 +79,7 @@ class UninstallScaffold extends StatelessWidget {
           top: false,
           child: Column(
             children: [
-              ad(AdPosition.top, const EdgeInsets.fromLTRB(16, 4, 16, 4)),
+              ad(AdPosition.top),
               Expanded(
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
@@ -87,10 +87,10 @@ class UninstallScaffold extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 child: footer,
               ),
-              ad(AdPosition.bottom, const EdgeInsets.fromLTRB(16, 4, 16, 8)),
+              ad(AdPosition.bottom),
             ],
           ),
         ),

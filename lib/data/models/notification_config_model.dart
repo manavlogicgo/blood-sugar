@@ -154,7 +154,7 @@ class InactiveUserConfig extends ReminderConfig {
 }
 
 /// Remote Config `notif_paywall_close`: the paywall, or the offer after it,
-/// was closed without buying.
+/// was closed. Premium users get it only with `show_for_premium`.
 class PaywallCloseConfig extends ReminderConfig {
   PaywallCloseConfig.fromJson(super.json)
       : closeCount = json.whole('close_count', 1, min: 1, max: 50),

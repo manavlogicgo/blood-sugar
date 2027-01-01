@@ -121,7 +121,7 @@ class _TrackerScreenState extends State<TrackerScreen> {
                         const DynamicAdWidget(
                           adLabel: ADLabelKey.trackerMiddleAd,
                           position: AdPosition.top,
-                          padding: EdgeInsets.fromLTRB(16, 0, 16, 12),
+                          padding: DynamicAdWidget.between,
                         ),
                         // Filter pill + Today button above the graph
                         Padding(
@@ -336,11 +336,11 @@ class _TrackerScreenState extends State<TrackerScreen> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 18),
                         const DynamicAdWidget(
                           adLabel: ADLabelKey.trackerMiddleAd,
                           position: AdPosition.middle,
-                          padding: EdgeInsets.fromLTRB(16, 0, 16, 14),
+                          padding: DynamicAdWidget.between,
+                          spaceWithout: 18,
                         ),
 
                         // Section header below graph: Records (left) | View all (right)
@@ -471,7 +471,7 @@ class _TrackerScreenState extends State<TrackerScreen> {
                   const DynamicAdWidget(
                     adLabel: ADLabelKey.trackerMiddleAd,
                     position: AdPosition.bottom,
-                    padding: EdgeInsets.fromLTRB(16, 6, 16, 8),
+                    padding: DynamicAdWidget.atEdge,
                   ),
                 ],
               ),

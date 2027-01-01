@@ -20,9 +20,12 @@ Future<T?> showAppSheet<T>({
 /// The surface of every bottom sheet: touches the left, right and bottom edge
 /// of the screen, and stays above the keyboard and the system bar.
 class AppSheet extends StatelessWidget {
-  const AppSheet({super.key, required this.child, this.color});
+  const AppSheet({super.key, required this.child, this.footer, this.color});
 
   final Widget child;
+
+  /// Below [child] and as wide as the sheet. Brings its own space.
+  final Widget? footer;
 
   /// [AppColors.cardSurfaceElevated] when null.
   final Color? color;
@@ -43,8 +46,22 @@ class AppSheet extends StatelessWidget {
         child: SafeArea(
           top: false,
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
-            child: child,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    20,
+                    20,
+                    footer == null ? 20 : 0,
+                  ),
+                  child: child,
+                ),
+                ?footer,
+              ],
+            ),
           ),
         ),
       ),

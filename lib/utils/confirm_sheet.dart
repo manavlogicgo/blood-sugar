@@ -76,6 +76,15 @@ class _ConfirmSheet extends StatelessWidget {
     final color = isDestructive ? AppColors.danger : AppColors.accent;
     return AppSheet(
       color: AppColors.cardSurface,
+      footer: switch (adLabel) {
+        final label? => DynamicAdWidget(
+          adLabel: label,
+          position: AdPosition.bottom,
+          padding: DynamicAdWidget.atEdge,
+          spaceWithout: 20,
+        ),
+        null => null,
+      },
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -159,12 +168,6 @@ class _ConfirmSheet extends StatelessWidget {
               ),
             ],
           ),
-          if (adLabel case final label?)
-            DynamicAdWidget(
-              adLabel: label,
-              position: AdPosition.bottom,
-              padding: const EdgeInsets.only(top: 18),
-            ),
         ],
       ),
     );

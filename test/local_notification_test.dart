@@ -15,6 +15,7 @@ import 'package:blood_sugar_tracker/services/notifications/notification_state.da
 import 'package:blood_sugar_tracker/services/remote_config_service.dart';
 import 'package:blood_sugar_tracker/ui/premium/premium_offer_dialog.dart';
 import 'package:blood_sugar_tracker/utils/pref_service.dart';
+import 'package:blood_sugar_tracker/ui/record/add_edit_record_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -428,11 +429,37 @@ void main() {
       expect(Get.find<HomeController>().currentIndex.value, 2);
       await tap(tester, jsonEncode(one(daily).toJson()));
       expect(Get.currentRoute, AppRoutes.addEditRecord);
+      // Nothing was written there yet.
+      await tap(tester, jsonEncode(one(export).toJson()));
+      expect(Get.currentRoute, AppRoutes.home);
+      expect(Get.find<HomeController>().currentIndex.value, 2);
+      await tap(tester, jsonEncode(one(daily).toJson()));
+      await tap(tester, jsonEncode(one(daily).toJson()));
+      expect(find.byType(AddEditRecordScreen), findsOneWidget);
       // Nothing being written is lost.
-      await tap(tester, jsonEncode(one(inactive).toJson()));
+      await tester.enterText(find.byType(TextField).first, '123');
+      await tap(tester, jsonEncode(one(export).toJson()));
       expect(Get.currentRoute, AppRoutes.addEditRecord);
+      expect(find.text('123'), findsOneWidget);
       Get.back();
       await tester.pumpAndSettle();
+      // A sheet on top may hold something chosen.
+      await tap(tester, jsonEncode(one(daily).toJson()));
+      await tester.tap(find.byIcon(Icons.edit_rounded).first);
+      await tester.pumpAndSettle();
+      await tap(tester, jsonEncode(one(export).toJson()));
+      expect(find.byType(AddEditRecordScreen), findsOneWidget);
+      Get.until((route) => route.isFirst);
+      await tester.pumpAndSettle();
+      // The same for feedback.
+      Get.toNamed(AppRoutes.feedback);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Good');
+      await tap(tester, jsonEncode(one(export).toJson()));
+      expect(Get.currentRoute, AppRoutes.feedback);
+      await tester.enterText(find.byType(TextField), '');
+      await tap(tester, jsonEncode(one(export).toJson()));
+      expect(Get.currentRoute, AppRoutes.home);
       await tap(
         tester,
         jsonEncode(one(paywall, productId: 'weekly_pro').toJson()),
@@ -470,6 +497,47 @@ void main() {
       await tester.pumpAndSettle();
       expect(count(planned, paywall), 0);
       expect(count(planned, daily), greaterThan(0));
+    });
+
+    testWidgets('premium users get the paywall one with show_for_premium',
+        (tester) async {
+      final planned = android(tester);
+      await startApp(
+        tester,
+        homePrefs,
+        remoteConfig: {
+          ...noPaywallBeforeHome,
+          ...config({
+            ...always,
+            'notif_paywall_close': {'show_for_premium': true},
+          }),
+        },
+      );
+      final premium = Get.find<PremiumController>();
+      Future<void> close() async {
+        unawaited(LocalNotificationService.onPaywallClosed(fromOffer: false));
+        await tester.pumpAndSettle();
+      }
+
+      await close();
+      expect(count(planned, paywall), 1);
+      // Bought before its time: it still comes.
+      premium.isPremium.value = true;
+      await tester.pumpAndSettle();
+      expect(count(planned, paywall), 1);
+      await close();
+      expect(count(planned, paywall), 1);
+      // Nothing to buy: the tap stays on home.
+      await tap(
+        tester,
+        jsonEncode(one(paywall, productId: 'yearly_pro').toJson()),
+      );
+      expect(Get.currentRoute, AppRoutes.home);
+
+      // Switched off again.
+      RemoteConfigService.testValues.addAll(config(always));
+      await close();
+      expect(count(planned, paywall), 0);
     });
 
     testWidgets('closing the offer is about the plan of the offer',

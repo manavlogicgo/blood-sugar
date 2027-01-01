@@ -77,17 +77,14 @@ class _EditTargetRangeScreenState extends State<EditTargetRangeScreen>
   Widget _buildCondition(SugarCondition cond, String unit) {
     final model =
         rangeController.ranges[cond] ?? TargetRangeModel.defaults()[cond]!;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: _RangeConditionCard(
-        title: cond.labelKey.tr,
-        model: model,
-        unit: unit,
-        showToggle: true,
-        expanded: model.enabled,
-        onEdit: () => _showEditRangeDialog(model, unit),
-        onToggle: (val) => rangeController.toggleCondition(cond, val),
-      ),
+    return _RangeConditionCard(
+      title: cond.labelKey.tr,
+      model: model,
+      unit: unit,
+      showToggle: true,
+      expanded: model.enabled,
+      onEdit: () => _showEditRangeDialog(model, unit),
+      onToggle: (val) => rangeController.toggleCondition(cond, val),
     );
   }
 
@@ -121,14 +118,14 @@ class _EditTargetRangeScreenState extends State<EditTargetRangeScreen>
         ),
         // Not a ListView: that would load the ad again after scrolling.
         body: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          padding: const EdgeInsets.only(top: 8, bottom: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
+            children: DynamicAdWidget.withSideSpace([
               const DynamicAdWidget(
                 adLabel: ADLabelKey.targetRangeBottomAd,
                 position: AdPosition.top,
-                padding: EdgeInsets.only(bottom: 14),
+                padding: DynamicAdWidget.between,
               ),
               // Default card
               _RangeConditionCard(
@@ -159,14 +156,19 @@ class _EditTargetRangeScreenState extends State<EditTargetRangeScreen>
                   const DynamicAdWidget(
                     adLabel: ADLabelKey.targetRangeBottomAd,
                     position: AdPosition.middle,
-                    padding: EdgeInsets.only(bottom: 12),
-                  ),
+                    padding: DynamicAdWidget.between,
+                    spaceWithout: 12,
+                  )
+                else if (cond != specifiedConditions.last)
+                  const SizedBox(height: 12),
               ],
               const DynamicAdWidget(
                 adLabel: ADLabelKey.targetRangeBottomAd,
                 position: AdPosition.bottom,
+                padding: DynamicAdWidget.between,
+                spaceWithout: 12,
               ),
-            ],
+            ]),
           ),
         ),
       );

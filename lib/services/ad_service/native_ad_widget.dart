@@ -9,7 +9,12 @@ import 'inline_ad_state.dart';
 
 /// Native ad in one of the [NativeAdVariant] designs, chosen in Remote Config.
 class NativeAdWidget extends InlineAdWidget {
-  const NativeAdWidget({super.key, required super.adLabel, super.padding});
+  const NativeAdWidget({
+    super.key,
+    required super.adLabel,
+    super.padding,
+    super.spaceWithout,
+  });
 
   @override
   State<NativeAdWidget> createState() => _NativeAdWidgetState();

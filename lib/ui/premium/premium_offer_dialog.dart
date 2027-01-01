@@ -84,8 +84,10 @@ class _PremiumOfferDialogState extends State<PremiumOfferDialog>
   late final bool _hasClose =
       widget.flow.offerShowCloseButton ||
       RemoteConfigService.offer.text('close_text') == null;
-  late bool _showClose =
-      _hasClose && widget.flow.offerCloseButtonDelaySeconds == 0;
+
+  /// False until the delay of the X is over. "Maybe Later" and the back button
+  /// of the phone wait for it too.
+  late bool _canClose = widget.flow.offerCloseButtonDelaySeconds == 0;
 
   @override
   void initState() {
@@ -94,10 +96,10 @@ class _PremiumOfferDialogState extends State<PremiumOfferDialog>
       if (premium) _close();
     });
     _letter.forward();
-    if (_hasClose && !_showClose) {
+    if (!_canClose) {
       _closeDelay = Timer(
         Duration(seconds: widget.flow.offerCloseButtonDelaySeconds),
-        () => setState(() => _showClose = true),
+        () => setState(() => _canClose = true),
       );
     }
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
@@ -146,6 +148,7 @@ class _PremiumOfferDialogState extends State<PremiumOfferDialog>
   Widget build(BuildContext context) {
     // The letter has a fixed height, so very large text would not fit.
     return PopScope(
+      canPop: _canClose,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop || _closing) return;
         _closing = true;
@@ -193,7 +196,7 @@ class _PremiumOfferDialogState extends State<PremiumOfferDialog>
                             child: _Letter(
                               scale: s,
                               timeLeft: _timeLeft,
-                              onClose: _showClose
+                              onClose: _hasClose && _canClose
                                   ? () => _close('close_button')
                                   : null,
                             ),
@@ -230,7 +233,9 @@ class _PremiumOfferDialogState extends State<PremiumOfferDialog>
                                   scale: s,
                                   controller: controller,
                                   offer: controller.offerPlan,
-                                  onLater: () => _close('no_thanks'),
+                                  onLater: _canClose
+                                      ? () => _close('no_thanks')
+                                      : null,
                                 ),
                               ),
                             ],
@@ -459,7 +464,9 @@ class _EnvelopeFront extends StatelessWidget {
 
   /// Null without a price from Google Play.
   final PremiumPlanModel? offer;
-  final VoidCallback onLater;
+
+  /// Null while the offer cannot be closed yet.
+  final VoidCallback? onLater;
 
   @override
   Widget build(BuildContext context) {
@@ -543,7 +550,9 @@ class _EnvelopeFront extends StatelessWidget {
             child: Text(
               remoteText(config.text('close_text')),
               style: TextStyle(
-                color: AppColors.secondaryText,
+                color: AppColors.secondaryText.withValues(
+                  alpha: onLater == null ? 0.4 : 1,
+                ),
                 fontSize: 14.5 * s,
                 fontWeight: FontWeight.w500,
               ),

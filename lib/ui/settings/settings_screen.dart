@@ -29,13 +29,14 @@ class SettingsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.appBackground,
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
-        children: [
+        padding: const EdgeInsets.only(top: 18, bottom: 24),
+        children: DynamicAdWidget.withSideSpace([
           const PremiumCard(),
           const DynamicAdWidget(
             adLabel: ADLabelKey.settingsMiddleAd,
             position: AdPosition.top,
-            padding: EdgeInsets.only(bottom: 14),
+            // The card above has a space of its own.
+            padding: EdgeInsets.fromLTRB(10, 0, 10, 10),
           ),
           _SectionLabel(AppStrings.settings.tr),
           const SizedBox(height: 8),
@@ -87,12 +88,12 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
 
-          const SizedBox(height: 14),
           const DynamicAdWidget(
             adLabel: ADLabelKey.settingsMiddleAd,
             position: AdPosition.middle,
+            padding: DynamicAdWidget.between,
+            spaceWithout: 28,
           ),
-          const SizedBox(height: 14),
 
           _SectionLabel(AppStrings.more.tr),
           const SizedBox(height: 8),
@@ -170,9 +171,9 @@ class SettingsScreen extends StatelessWidget {
           const DynamicAdWidget(
             adLabel: ADLabelKey.settingsMiddleAd,
             position: AdPosition.bottom,
-            padding: EdgeInsets.only(top: 14),
+            padding: DynamicAdWidget.between,
+            spaceWithout: 20,
           ),
-          const SizedBox(height: 20),
           Center(
             child: Text(
               AppStrings.version.trParams({'version': appVersion}),
@@ -182,7 +183,7 @@ class SettingsScreen extends StatelessWidget {
               ),
             ),
           ),
-        ],
+        ]),
       ),
     );
   }

@@ -14,6 +14,7 @@ import '../../controllers/tracker/tracker_controller.dart';
 import '../../data/models/paywall_flow_model.dart';
 import '../../routes/app_routes.dart';
 import '../../ui/premium/premium_offer_dialog.dart';
+import '../../utils/unsaved_input.dart';
 import '../log_event_manager.dart';
 import '../remote_config_service.dart';
 import 'notification_planner.dart';
@@ -42,13 +43,10 @@ class LocalNotificationService {
     styleInformation: BigTextStyleInformation(''),
   );
 
-  /// Screens a tap does not take the user away from: something is being
-  /// written there, or it is the paywall.
-  static const _staysOn = {
-    AppRoutes.addEditRecord,
-    AppRoutes.feedback,
-    AppRoutes.paywall,
-  };
+  /// A tap does not take the user away from the paywall, or from something
+  /// that is being written.
+  static bool get _staysHere =>
+      Get.currentRoute == AppRoutes.paywall || UnsavedInput.isAnyOpen;
 
   static Future<void>? _starting;
   static bool _ready = false;
@@ -91,7 +89,7 @@ class LocalNotificationService {
     _ready = true;
     _workers.addAll([
       ever(_premium.isPremium, (bool premium) {
-        if (premium) _state.paywall = null;
+        if (premium && !_isPaywallForUser) _state.paywall = null;
         _planAgain();
       }),
       ever(_tracker.records, (_) => _planAgain()),
@@ -139,10 +137,15 @@ class LocalNotificationService {
     _planAgain();
   }
 
-  /// The paywall, or the offer after it, was closed without buying.
+  /// Premium users get the paywall one only with `show_for_premium`.
+  static bool get _isPaywallForUser =>
+      !_premium.isPremium.value ||
+      RemoteConfigService.notifPaywallClose.showForPremium;
+
+  /// The paywall, or the offer after it, was closed.
   static Future<void> onPaywallClosed({required bool fromOffer}) async {
     await init();
-    if (!_ready || _premium.isPremium.value) return;
+    if (!_ready) return;
     final closed = (at: DateTime.now(), fromOffer: fromOffer);
     await _run(() async {
       await _takeShown();
@@ -160,7 +163,6 @@ class LocalNotificationService {
     final closed = _state.closedEarly;
     if (closed == null || !RemoteConfigService.hasNotifPaywallClose) return;
     _state.closedEarly = null;
-    if (_premium.isPremium.value) return;
     if (DateTime.now().difference(closed.at) > const Duration(days: 1)) return;
     await _addPaywall(closed);
   }
@@ -168,6 +170,7 @@ class LocalNotificationService {
   static Future<void> _addPaywall(
     ({DateTime at, bool fromOffer}) closed,
   ) async {
+    if (!_isPaywallForUser) return _plan();
     final config = RemoteConfigService.notifPaywallClose;
     if (++_state.paywallCloses < config.closeCount) return _state.save();
     _state.paywallCloses = 0;
@@ -192,7 +195,8 @@ class LocalNotificationService {
       debugPrint('[LocalNotif] no price or text for $id');
       return _state.save();
     }
-    if (_premium.isPremium.value) return;
+    // Bought in the meantime.
+    if (!_isPaywallForUser) return _plan();
     // Replaces one that still waits: the last closed one counts.
     _state.paywall = PlannedNotification(
       type: NotificationType.paywallClose,
@@ -305,7 +309,7 @@ class LocalNotificationService {
   }
 
   static Future<void> _open(PlannedNotification tapped) async {
-    if (!_isHomeOpen || _staysOn.contains(Get.currentRoute)) return;
+    if (!_isHomeOpen || _staysHere) return;
     Get.until((route) => route.settings.name == AppRoutes.home || route.isFirst);
     final home = Get.find<HomeController>();
     switch (tapped.type) {
@@ -322,7 +326,8 @@ class LocalNotificationService {
     }
   }
 
-  /// Leads to the plan and the price that the notification was about.
+  /// Leads to the plan and the price that the notification was about. Premium
+  /// users have nothing to buy and stay on home.
   static Future<void> _openPaywall(PlannedNotification tapped) async {
     if (_premium.isPremium.value) return;
     if (tapped.fromOffer) {

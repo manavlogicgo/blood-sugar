@@ -19,11 +19,33 @@ class DynamicAdWidget extends StatelessWidget {
     required this.adLabel,
     required this.position,
     this.padding = EdgeInsets.zero,
+    this.spaceWithout = 0,
   });
+
+  /// Space around an ad that stays at the top or bottom of a screen.
+  static const atEdge = EdgeInsets.all(8);
+
+  /// Space around an ad between other content.
+  static const between = EdgeInsets.all(10);
+
+  /// Gives all [children] except the ads the normal space at the sides, which
+  /// is more than an ad has.
+  static List<Widget> withSideSpace(List<Widget> children) => [
+    for (final child in children)
+      child is DynamicAdWidget
+          ? child
+          : Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: child,
+            ),
+  ];
 
   final String adLabel;
   final AdPosition position;
   final EdgeInsets padding;
+
+  /// Height to take instead when there is no ad.
+  final double spaceWithout;
 
   @override
   Widget build(BuildContext context) {
@@ -33,13 +55,21 @@ class DynamicAdWidget extends StatelessWidget {
       if (premium.isPremium.value ||
           !ADHelper.isAdEnable(adLabel) ||
           ADHelper.positionOf(adLabel) != position) {
-        return const SizedBox.shrink();
+        return SizedBox(height: spaceWithout);
       }
       return switch (ADHelper.formatOf(adLabel)) {
-        AdFormat.banner => BannerAdWidget(adLabel: adLabel, padding: padding),
-        AdFormat.native => NativeAdWidget(adLabel: adLabel, padding: padding),
+        AdFormat.banner => BannerAdWidget(
+          adLabel: adLabel,
+          padding: padding,
+          spaceWithout: spaceWithout,
+        ),
+        AdFormat.native => NativeAdWidget(
+          adLabel: adLabel,
+          padding: padding,
+          spaceWithout: spaceWithout,
+        ),
         // A full-screen type does not fit inside a screen.
-        _ => const SizedBox.shrink(),
+        _ => SizedBox(height: spaceWithout),
       };
     });
   }

@@ -22,6 +22,7 @@ import '../../utils/common_button.dart';
 import '../../utils/common_textfield.dart';
 import '../../utils/confirm_sheet.dart';
 import '../../utils/rate_us_prompt.dart';
+import '../../utils/unsaved_input.dart';
 import 'condition_picker_sheet.dart';
 import 'notes_tag_sheet.dart';
 import '../../utils/app_date.dart';
@@ -34,7 +35,9 @@ class AddEditRecordScreen extends StatefulWidget {
 }
 
 class _AddEditRecordScreenState extends State<AddEditRecordScreen>
-    with ScreenAnalyticsMixin<AddEditRecordScreen> {
+    with
+        ScreenAnalyticsMixin<AddEditRecordScreen>,
+        UnsavedInput<AddEditRecordScreen> {
   final tracker = Get.find<TrackerController>();
   final rangeController = Get.find<TargetRangeController>();
 
@@ -72,8 +75,24 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
     _selectedTags = List<String>.from(_editing?.tags ?? const []);
     _showDescriptionField = _noteController.text.isNotEmpty;
     _showNoteSection = _selectedTags.isNotEmpty || _showDescriptionField;
+    _atStart = _input;
     super.initState();
   }
+
+  late final Object _atStart;
+
+  /// Everything the user can change here.
+  Object get _input => (
+        _valueController.text,
+        _unit,
+        _condition,
+        _dateTime,
+        _noteController.text,
+        _selectedTags.join('\n'),
+      );
+
+  @override
+  bool get hasUnsavedInput => _saving || _input != _atStart;
 
   void _logClick(String element) =>
       LogEventManager.logClick(analyticsScreenName, element);
@@ -686,14 +705,14 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
 
           // Pinned SAVE button
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 18),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
             child: CommonButton(
               text: AppStrings.save.tr,
               backgroundColor: AppColors.accentFill,
               onTap: _save,
             ),
           ),
-          const _RecordAd(AdPosition.bottom),
+          const _RecordAd(AdPosition.bottom, spaceWithout: 18),
         ],
       ),
     );
@@ -701,21 +720,30 @@ class _AddEditRecordScreenState extends State<AddEditRecordScreen>
 }
 
 class _RecordAd extends StatelessWidget {
-  const _RecordAd(this.position);
+  const _RecordAd(this.position, {this.spaceWithout = 0});
 
   final AdPosition position;
+  final double spaceWithout;
 
   @override
   Widget build(BuildContext context) {
     // Hidden, not removed, while typing: the same ad comes back afterwards.
-    return Visibility(
-      visible: MediaQuery.viewInsetsOf(context).bottom == 0,
-      maintainState: true,
-      child: DynamicAdWidget(
-        adLabel: ADLabelKey.recordBottomAd,
-        position: position,
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-      ),
+    final typing = MediaQuery.viewInsetsOf(context).bottom > 0;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Visibility(
+          visible: !typing,
+          maintainState: true,
+          child: DynamicAdWidget(
+            adLabel: ADLabelKey.recordBottomAd,
+            position: position,
+            padding: DynamicAdWidget.atEdge,
+            spaceWithout: spaceWithout,
+          ),
+        ),
+        if (typing) SizedBox(height: spaceWithout),
+      ],
     );
   }
 }

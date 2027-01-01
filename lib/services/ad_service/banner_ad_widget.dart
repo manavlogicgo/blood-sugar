@@ -9,7 +9,12 @@ import 'inline_ad_state.dart';
 /// Banner ad. Remote Config `layout`: adaptive (default), standard, large,
 /// medium_rectangle or collapsible.
 class BannerAdWidget extends InlineAdWidget {
-  const BannerAdWidget({super.key, required super.adLabel, super.padding});
+  const BannerAdWidget({
+    super.key,
+    required super.adLabel,
+    super.padding,
+    super.spaceWithout,
+  });
 
   @override
   State<BannerAdWidget> createState() => _BannerAdWidgetState();

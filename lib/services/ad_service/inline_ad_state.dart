@@ -17,12 +17,16 @@ abstract class InlineAdWidget extends StatefulWidget {
     super.key,
     required this.adLabel,
     this.padding = EdgeInsets.zero,
+    this.spaceWithout = 0,
   });
 
   final String adLabel;
 
   /// Space around the ad. Gone together with the ad when there is none.
   final EdgeInsets padding;
+
+  /// Height to take instead when no ad came.
+  final double spaceWithout;
 }
 
 /// What the ad reports back, for the listener of each format.
@@ -173,7 +177,7 @@ abstract class InlineAdState<W extends InlineAdWidget> extends State<W>
 
   @override
   Widget build(BuildContext context) {
-    if (_failed) return const SizedBox.shrink();
+    if (_failed) return SizedBox(height: widget.spaceWithout);
     final ad = _ad;
     return Padding(
       padding: widget.padding,

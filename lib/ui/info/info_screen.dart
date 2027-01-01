@@ -64,62 +64,62 @@ class _ArticleList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
+      padding: const EdgeInsets.only(top: 4, bottom: 20),
       itemCount: articles.length,
       separatorBuilder: (_, index) => index == 1
-          ? const Padding(
-              padding: EdgeInsets.only(top: 12),
-              child: _InfoAd(AdPosition.middle),
-            )
+          ? const _InfoAd(AdPosition.middle)
           : const SizedBox(height: 12),
       itemBuilder: (context, index) {
         final article = articles[index];
         final titleColor = article.darkTitleText
             ? AppColors.darkText
             : AppColors.whiteColor;
-        return Material(
-          color: article.cardColor,
-          borderRadius: BorderRadius.circular(16),
-          child: InkWell(
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Material(
+            color: article.cardColor,
             borderRadius: BorderRadius.circular(16),
-            onTap: () {
-              ADService.showInterstitial(
-                ADLabelKey.infoItemTap,
-                onComplete: () => controller.openArticle(article),
-              );
-            },
-            child: Container(
-              height: 98,
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      article.title,
-                      // Some languages need more room.
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: titleColor,
-                        fontSize: FontSizes.text17,
-                        fontWeight: FontWeight.w800,
-                        height: 1.25,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(16),
+              onTap: () {
+                ADService.showInterstitial(
+                  ADLabelKey.infoItemTap,
+                  onComplete: () => controller.openArticle(article),
+                );
+              },
+              child: Container(
+                height: 98,
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        article.title,
+                        // Some languages need more room.
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: titleColor,
+                          fontSize: FontSizes.text17,
+                          fontWeight: FontWeight.w800,
+                          height: 1.25,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Container(
-                    width: 66,
-                    height: 66,
-                    decoration: BoxDecoration(
-                      color: article.darkTitleText
-                          ? Colors.black.withValues(alpha: 0.1)
-                          : Colors.white.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(16),
+                    const SizedBox(width: 12),
+                    Container(
+                      width: 66,
+                      height: 66,
+                      decoration: BoxDecoration(
+                        color: article.darkTitleText
+                            ? Colors.black.withValues(alpha: 0.1)
+                            : Colors.white.withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Icon(article.icon, color: titleColor, size: 36),
                     ),
-                    child: Icon(article.icon, color: titleColor, size: 36),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -199,7 +199,8 @@ class _InfoAd extends StatelessWidget {
     adLabel: ADLabelKey.infoMiddleAd,
     position: position,
     padding: position == AdPosition.middle
-        ? const EdgeInsets.only(bottom: 12)
-        : const EdgeInsets.fromLTRB(16, 4, 16, 8),
+        ? DynamicAdWidget.between
+        : DynamicAdWidget.atEdge,
+    spaceWithout: position == AdPosition.middle ? 12 : 0,
   );
 }

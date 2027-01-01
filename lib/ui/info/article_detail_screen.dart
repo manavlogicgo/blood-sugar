@@ -192,16 +192,16 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen>
               const DynamicAdWidget(
                 adLabel: ADLabelKey.articleDetailBottomAd,
                 position: AdPosition.top,
-                padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
+                padding: DynamicAdWidget.atEdge,
               ),
 
               // Article body
               Expanded(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
+                  padding: const EdgeInsets.only(top: 18, bottom: 24),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                    children: DynamicAdWidget.withSideSpace([
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(16),
@@ -215,11 +215,11 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen>
                           ),
                         ),
                       ),
-                      const SizedBox(height: 14),
                       const DynamicAdWidget(
                         adLabel: ADLabelKey.articleDetailBottomAd,
                         position: AdPosition.middle,
-                        padding: EdgeInsets.only(bottom: 14),
+                        padding: DynamicAdWidget.between,
+                        spaceWithout: 14,
                       ),
                       ...article.sections.map((section) {
                         return Padding(
@@ -283,14 +283,14 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen>
                             ),
                           ),
                         ),
-                    ],
+                    ]),
                   ),
                 ),
               ),
               const DynamicAdWidget(
                 adLabel: ADLabelKey.articleDetailBottomAd,
                 position: AdPosition.bottom,
-                padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
+                padding: DynamicAdWidget.atEdge,
               ),
             ],
           ),

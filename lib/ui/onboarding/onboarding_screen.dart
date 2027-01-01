@@ -33,12 +33,13 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   }
 
   /// Every page has its own ad, above or below everything else.
-  Widget _buildAd(AdPosition position, EdgeInsets padding) => Obx(
+  Widget _buildAd(AdPosition position, {double spaceWithout = 0}) => Obx(
         () => DynamicAdWidget(
           key: ValueKey(controller.page.adLabel),
           adLabel: controller.page.adLabel,
           position: position,
-          padding: padding,
+          padding: DynamicAdWidget.atEdge,
+          spaceWithout: spaceWithout,
         ),
       );
 
@@ -53,10 +54,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       body: SafeArea(
         child: Column(
           children: [
-            _buildAd(
-              AdPosition.top,
-              const EdgeInsets.fromLTRB(16, 12, 16, 0),
-            ),
+            _buildAd(AdPosition.top),
             // Top bar with Skip button (hidden on the final slide)
             SizedBox(
               height: 48,
@@ -149,11 +147,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               ),
             ),
 
-            _buildAd(
-              AdPosition.bottom,
-              const EdgeInsets.fromLTRB(16, 16, 16, 0),
-            ),
-            const SizedBox(height: 24),
+            _buildAd(AdPosition.bottom, spaceWithout: 24),
           ],
         ),
       ),

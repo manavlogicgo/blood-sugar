@@ -86,7 +86,7 @@ class _HistoryScreenState extends State<HistoryScreen>
               const DynamicAdWidget(
                 adLabel: ADLabelKey.historyBottomAd,
                 position: AdPosition.top,
-                padding: EdgeInsets.fromLTRB(16, 4, 16, 4),
+                padding: DynamicAdWidget.atEdge,
               ),
             // Filter header
             GestureDetector(
@@ -254,7 +254,7 @@ class _HistoryScreenState extends State<HistoryScreen>
               const DynamicAdWidget(
                 adLabel: ADLabelKey.historyBottomAd,
                 position: AdPosition.bottom,
-                padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
+                padding: DynamicAdWidget.atEdge,
               ),
           ],
         );

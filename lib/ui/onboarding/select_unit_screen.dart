@@ -37,7 +37,7 @@ class _SelectUnitScreenState extends State<SelectUnitScreen>
             const DynamicAdWidget(
               adLabel: ADLabelKey.unitScreen,
               position: AdPosition.top,
-              padding: EdgeInsets.fromLTRB(16, 12, 16, 0),
+              padding: DynamicAdWidget.atEdge,
             ),
             // Scrolls on small phones when a large ad takes the space.
             Expanded(
@@ -69,9 +69,9 @@ class _SelectUnitScreenState extends State<SelectUnitScreen>
             const DynamicAdWidget(
               adLabel: ADLabelKey.unitScreen,
               position: AdPosition.bottom,
-              padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
+              padding: DynamicAdWidget.atEdge,
+              spaceWithout: 36,
             ),
-            const SizedBox(height: 36),
           ],
         ),
       ),

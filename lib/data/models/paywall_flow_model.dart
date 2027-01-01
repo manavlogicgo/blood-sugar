@@ -46,6 +46,8 @@ class PaywallFlow {
 
   /// Without the X the offer still has its "No thanks" button.
   final bool offerShowCloseButton;
+
+  /// Until then nothing closes the offer: no X, no "Maybe Later", no back.
   final int offerCloseButtonDelaySeconds;
 
   /// `home` or `onboarding`. Only used for [PaywallEntry.reopen]: in-app goes

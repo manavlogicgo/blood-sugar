@@ -492,6 +492,8 @@ void main() {
     await premium.loadPlans();
     await tester.pumpAndSettle();
     expect(inOffer(r'$11.99'), findsWidgets);
+    // The delay of the X is for this button too.
+    await tester.pump(const Duration(seconds: 2));
     await tester.tap(find.text('Maybe Later'));
     await tester.pumpAndSettle();
     expect(Get.currentRoute, AppRoutes.home);

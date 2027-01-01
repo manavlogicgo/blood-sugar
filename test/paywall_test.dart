@@ -41,6 +41,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.close_rounded));
     await tester.pumpAndSettle();
     expect(find.byType(PremiumOfferDialog), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
     await tester.tap(find.text(AppStrings.noThanks.tr));
     await tester.pumpAndSettle();
     expect(find.byType(PremiumOfferDialog), findsNothing);
@@ -52,6 +53,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.close_rounded));
     await tester.pumpAndSettle();
     expect(find.byType(PremiumOfferDialog), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
     await tester.tap(find.text(AppStrings.noThanks.tr));
     await tester.pumpAndSettle();
     expect(Get.currentRoute, AppRoutes.home);
@@ -80,11 +82,30 @@ void main() {
     );
     await openOffer();
     expect(offerClose, findsNothing);
-    await tester.pump(const Duration(seconds: 3));
+    // Nothing else closes it before that.
+    await tester.tap(find.text(AppStrings.noThanks.tr));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.binding.handlePopRoute();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byType(PremiumOfferDialog), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
     expect(offerClose, findsOneWidget);
     await tester.tap(offerClose);
     await tester.pumpAndSettle();
     expect(Get.currentRoute, AppRoutes.home);
+
+    // After the delay the others work as well.
+    for (final close in [
+      () => tester.tap(find.text(AppStrings.noThanks.tr)),
+      tester.binding.handlePopRoute,
+    ]) {
+      await openOffer();
+      await tester.pump(const Duration(seconds: 3));
+      await close();
+      await tester.pumpAndSettle();
+      expect(find.byType(PremiumOfferDialog), findsNothing);
+      expect(Get.currentRoute, AppRoutes.home);
+    }
 
     RemoteConfigService.testValues = {
       ...publishedPaywall,

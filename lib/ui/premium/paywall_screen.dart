@@ -123,9 +123,7 @@ class _PaywallScreenState extends State<PaywallScreen>
         return;
       }
     }
-    if (!controller.isPremium.value) {
-      unawaited(LocalNotificationService.onPaywallClosed(fromOffer: hasOffer));
-    }
+    unawaited(LocalNotificationService.onPaywallClosed(fromOffer: hasOffer));
     final firstCloseAd =
         _entry == PaywallEntry.inapp &&
         _flow.adsOnCloseFirstTime &&

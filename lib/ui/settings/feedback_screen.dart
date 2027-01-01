@@ -12,6 +12,7 @@ import '../../utils/app_toast.dart';
 import '../../utils/common_appbar.dart';
 import '../../utils/common_button.dart';
 import '../../utils/common_textfield.dart';
+import '../../utils/unsaved_input.dart';
 
 /// Feedback, saved in Firestore. The rate us sheet opens it with
 /// `{'stars': 1..3}`.
@@ -23,7 +24,7 @@ class FeedbackScreen extends StatefulWidget {
 }
 
 class _FeedbackScreenState extends State<FeedbackScreen>
-    with ScreenAnalyticsMixin<FeedbackScreen> {
+    with ScreenAnalyticsMixin<FeedbackScreen>, UnsavedInput<FeedbackScreen> {
   final _textController = TextEditingController();
   final int? _stars = switch (Get.arguments) {
     {'stars': final int stars} => stars,
@@ -34,6 +35,9 @@ class _FeedbackScreenState extends State<FeedbackScreen>
 
   @override
   String get analyticsScreenName => AnalyticsScreen.feedback;
+
+  @override
+  bool get hasUnsavedInput => _textController.text.trim().isNotEmpty;
 
   @override
   void dispose() {

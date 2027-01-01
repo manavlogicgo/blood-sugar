@@ -59,7 +59,7 @@ class _LanguageScreenState extends State<LanguageScreen>
             DynamicAdWidget(
               adLabel: controller.adLabel,
               position: AdPosition.top,
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+              padding: DynamicAdWidget.atEdge,
             ),
             Expanded(
               child: GridView.builder(
@@ -91,7 +91,7 @@ class _LanguageScreenState extends State<LanguageScreen>
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
               child: CommonButton(
                 text: isFirstTime ? AppStrings.next.tr : AppStrings.save.tr,
                 height: 52,
@@ -102,7 +102,8 @@ class _LanguageScreenState extends State<LanguageScreen>
             DynamicAdWidget(
               adLabel: controller.adLabel,
               position: AdPosition.bottom,
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              padding: DynamicAdWidget.atEdge,
+              spaceWithout: 16,
             ),
           ],
         ),
